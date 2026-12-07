@@ -1208,7 +1208,8 @@ final class IdentityTest extends TestCase
         $this->getJson('/api/v1/admin/templates/'.$template->id)->assertOk()->assertJsonPath('data.thumbnail_url','/images/catalog-covers/garden-muslim-v1.webp');
         $this->get('/admin/templates/'.$template->id)->assertOk()->assertHeader('X-Robots-Tag','noindex');
         $this->get('/admin/templates/'.$template->id.'/edit')->assertOk();
-        $this->get('/admin/templates/'.$template->id.'/preview')->assertOk()->assertHeader('X-Robots-Tag','noindex')->assertSee('garden-muslim-v1');
+        $this->get('/admin/templates/'.$template->id.'/preview')->assertOk()->assertHeader('X-Robots-Tag','noindex')
+            ->assertSee('garden-muslim-v1')->assertDontSee('property="og:image"', false);
         $other=\App\Modules\Catalog\Infrastructure\TemplateVersion::query()->where('renderer_key','romantic-christian-v1')->sole();
         $this->get('/admin/templates/'.$template->id.'/preview?version='.$other->id)->assertNotFound();
         $this->get('/templates/garden-muslim/demo')->assertNotFound();

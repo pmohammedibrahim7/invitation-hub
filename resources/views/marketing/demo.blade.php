@@ -13,12 +13,14 @@
     <meta property="og:title" content="{{ $template->name }} · {{ $spa['brand'] }}">
     <meta property="og:description" content="{{ $spa['description'] }}">
     <meta property="og:url" content="{{ $spa['canonical'] }}">
-    <meta property="og:image" content="{{ $spa['image'] }}">
-    <meta property="og:image:alt" content="{{ $template->name }} invitation preview">
-    <meta name="twitter:card" content="summary_large_image">
+    @if(!empty($spa['image']))
+        <meta property="og:image" content="{{ $spa['image'] }}">
+        <meta property="og:image:alt" content="{{ $template->name }} invitation preview">
+        <meta name="twitter:image" content="{{ $spa['image'] }}">
+    @endif
+    <meta name="twitter:card" content="{{ empty($spa['image']) ? 'summary' : 'summary_large_image' }}">
     <meta name="twitter:title" content="{{ $spa['title'] }}">
     <meta name="twitter:description" content="{{ $spa['description'] }}">
-    <meta name="twitter:image" content="{{ $spa['image'] }}">
     @include('invitations.loading-head')
     @include('invitations.renderer-styles')
     @viteReactRefresh
