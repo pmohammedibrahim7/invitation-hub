@@ -71,49 +71,72 @@
 .royal-site .sp-card-actions { display:flex; flex-wrap:wrap; gap:8px; margin:0 clamp(12px,2vw,22px) 18px; padding:12px 0 0; border-top:1px solid var(--sp-line); }
 .royal-site .sp-card-actions a { flex:1 1 auto; width:max-content; max-width:100%; min-width:0; padding:8px 12px; background:white; border:1px solid #c8a45d; border-radius:999px; color:#1f1b15; }
 .royal-site .sp-card-actions a:last-child { color:white; background:#0d4f3c; border-color:#0d4f3c; }
-.template-carousel-controls { display:none; }
+.royal-site .royal-gallery.template-carousel-track {
+    position:relative;
+    grid-template-columns:none;
+    grid-auto-flow:column;
+    grid-auto-columns:calc((100% - 2 * var(--carousel-gap)) / 3);
+    align-items:stretch;
+    --carousel-gap:24px;
+    gap:var(--carousel-gap);
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:none;
+    padding:6px 0;
+}
+.template-carousel-track::-webkit-scrollbar { display:none; }
+.royal-site .royal-gallery:is(.template-carousel-track,.template-catalog-grid) > .sp-card {
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    margin-bottom:0;
+}
+.template-carousel-track > .sp-card { scroll-snap-align:start; }
+.royal-site :is(.template-carousel-track,.template-catalog-grid) .sp-card-actions { margin-top:auto; }
+.template-carousel-controls {
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:8px;
+    margin-bottom:6px;
+}
+.template-carousel-controls span { margin-inline-end:auto; font-size:.8rem; font-variant-numeric:tabular-nums; }
+.template-carousel-controls button {
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    padding:0;
+    border:1px solid var(--gold,#c8a45d);
+    border-radius:50%;
+    background:transparent;
+    color:var(--sp-ink);
+    cursor:pointer;
+}
+.template-carousel-controls button:disabled { opacity:.4; cursor:default; }
+
+.royal-site .sp-section.sp-catalog { padding-block-start:clamp(32px,5vw,72px); }
+.royal-site .sp-catalog .sp-section-heading h1 {
+    font:600 clamp(2rem,2.8vw,3rem)/1.12 var(--serif);
+    letter-spacing:-.035em;
+    margin:0;
+}
+.royal-site .royal-gallery.template-catalog-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:stretch;
+    gap:clamp(16px,1.7vw,26px);
+}
+@media(min-width:1240px) {
+    .royal-site .royal-gallery.template-catalog-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media(max-width:940px) {
+    .royal-site .royal-gallery.template-carousel-track { grid-auto-columns:calc((100% - var(--carousel-gap)) / 2); --carousel-gap:16px; }
+    .royal-site .royal-gallery.template-catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 @media(max-width:600px) {
-    .royal-site .royal-gallery.template-carousel-track {
-        position:relative;
-        grid-template-columns:none;
-        grid-auto-flow:column;
-        grid-auto-columns:92%;
-        align-items:stretch;
-        gap:12px;
-        overflow-x:auto;
-        overscroll-behavior-x:contain;
-        scroll-snap-type:x mandatory;
-        scrollbar-width:none;
-        padding:6px 0;
-    }
-    .template-carousel-track::-webkit-scrollbar { display:none; }
-    .template-carousel-track > .sp-card {
-        display:flex;
-        flex-direction:column;
-        scroll-snap-align:start;
-    }
-    .template-carousel-track .sp-card-actions { margin-top:auto; }
-    .template-carousel-controls {
-        display:flex;
-        align-items:center;
-        justify-content:flex-end;
-        gap:8px;
-        margin-bottom:6px;
-    }
-    .template-carousel-controls span { margin-inline-end:auto; font-size:.8rem; font-variant-numeric:tabular-nums; }
-    .template-carousel-controls button {
-        display:grid;
-        place-items:center;
-        width:44px;
-        height:44px;
-        padding:0;
-        border:1px solid var(--gold,#c8a45d);
-        border-radius:50%;
-        background:transparent;
-        color:var(--sp-ink);
-        cursor:pointer;
-    }
-    .template-carousel-controls button:disabled { opacity:.4; cursor:default; }
+    .royal-site .royal-gallery.template-carousel-track { grid-auto-columns:92%; --carousel-gap:12px; }
+    .royal-site .royal-gallery.template-catalog-grid { grid-template-columns:1fr; }
 }
 .royal-site .atelier-process,.royal-site .sp-footer { background:var(--obsidian); color:var(--ivory); }
 .atelier-process .atelier-heading small,.atelier-process li>small { color:var(--champagne); }

@@ -149,7 +149,11 @@ function Studio(){
   return()=>{observer.disconnect();nodes.forEach(node=>node.classList.remove('sp-reveal-ready','sp-in-view'))};
  },[page]);
  const d=page.siteDesign??defaults;
- const cards=page.templates.filter(card=>(card.name+' '+card.category).toLowerCase().includes(search.toLowerCase()));const isHome=page.page==='home';const CollectionHeading=isHome?'h2':'h1';
+ const cards=page.templates.filter(card=>(card.name+' '+card.category).toLowerCase().includes(search.toLowerCase()));
+ const isHome=page.page==='home';
+ const CollectionHeading=isHome?'h2':'h1';
+ const templateCards=cards.map((card,index)=><TemplateCard key={card.id} card={card} d={d} index={index}
+     preview={design=>{void trackPublicAction('template_preview',design.id);setPreview(design)}}/>);
 
  if(page.page==='demo'&&window.self!==window.top&&new URLSearchParams(location.search).get('embedded')==='1')return <div className="royal-embedded"><Demo page={page}/></div>;
  if(page.page==='demo')return <><Demo key={page.preview?.rendererKey} page={page}/><ContactFloat url={page.whatsapp} instagram={page.instagram}/>{busy&&<div className="sp-progress" role="status" aria-label="Loading page"/>}{error&&<div className="sp-route-error" role="alert">{error}<button onClick={()=>setError('')}>Dismiss</button></div>}</>;
@@ -162,7 +166,18 @@ function Studio(){
  {(isHome||page.page==='categories')&&(d.occasions_show||!isHome)&&<OccasionShowcase key={location.search} d={d} items={page.categories}/>}
 
 
- {(['templates','category'].includes(page.page)||(isHome&&d.collection_show))&&<section className="sp-section sp-collection" id="sample-invites"><div className="sp-section-heading"><div><span className="sp-eyebrow">{d.collection_label}</span><CollectionHeading>{isHome?d.collection_title:page.category??d.collection_page_title}</CollectionHeading></div><div><p>{d.collection_description}</p>{isHome?<a className="sp-text-link" href="/templates">{d.collection_button}</a>:<label className="sp-search"><Search size={16}/><input type="search" aria-label="Search this page of designs" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Find a design on this page"/></label>}</div></div>{!isHome&&<Categories items={page.categories} active={page.category??undefined}/>}<TemplateCarousel key={cards.map(card=>card.id).join(",")} count={cards.length}>{cards.map((card,i)=><TemplateCard key={card.id} card={card} d={d} index={i} preview={card=>{void trackPublicAction('template_preview',card.id);setPreview(card)}}/>)}</TemplateCarousel>{!cards.length&&<div className="sp-empty"><Flower2/><h3>{search?'No designs match your search.':d.collection_empty_title}</h3><p>{search?'Try another name or browse a wedding tradition.':d.collection_empty_copy}</p><a href="/contact">Talk to the studio </a></div>}{page.pagination&&page.pagination.last>1&&<PublicPagination current={page.pagination.page} last={page.pagination.last} total={page.pagination.total}/>}</section>}
+ {(['templates','category'].includes(page.page)||(isHome&&d.collection_show))&&<section className={isHome?'sp-section sp-collection':'sp-section sp-collection sp-catalog'} id="sample-invites">
+     <div className="sp-section-heading">
+         <div>{isHome&&<span className="sp-eyebrow">{d.collection_label}</span>}<CollectionHeading>{isHome?d.collection_title:page.category??d.collection_page_title}</CollectionHeading></div>
+         <div><p>{d.collection_description}</p>{isHome?<a className="sp-text-link" href="/templates">{d.collection_button}</a>
+             :<label className="sp-search"><Search size={16}/><input type="search" aria-label="Search this page of designs" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Find a design on this page"/></label>}</div>
+     </div>
+     {!isHome&&<Categories items={page.categories} active={page.category??undefined}/>}
+     {isHome?<TemplateCarousel count={cards.length}>{templateCards}</TemplateCarousel>
+         :<div className="sp-cards royal-gallery template-catalog-grid" id="pricing">{templateCards}</div>}
+     {!cards.length&&<div className="sp-empty"><Flower2/><h3>{search?'No designs match your search.':d.collection_empty_title}</h3><p>{search?'Try another name or browse a wedding tradition.':d.collection_empty_copy}</p><a href="/contact">Talk to the studio</a></div>}
+     {page.pagination&&page.pagination.last>1&&<PublicPagination current={page.pagination.page} last={page.pagination.last} total={page.pagination.total}/>}
+ </section>}
 
  {isHome&&d.process_show&&<Timeline d={d}/>}
  {isHome&&d.features_show&&<section className="sp-features" data-reveal>

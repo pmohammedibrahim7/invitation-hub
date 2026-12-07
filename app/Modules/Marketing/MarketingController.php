@@ -174,7 +174,7 @@ final class MarketingController
         $page = filter_var($request->query('page', '1'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 100000000]]);
         abort_if($page === false, 404);
         $templates = $this->cards()->when($category, fn ($query) => $query->inWebsiteCategory($category->id))
-            ->orderBy('name')->orderBy('id')->paginate(12, ['*'], 'page', $page);
+            ->orderBy('name')->orderBy('id')->paginate(24, ['*'], 'page', $page);
         abort_if($page > $templates->lastPage(), 404);
         $route = $category ? 'category' : 'templates';
         $params = $category ? ['slug' => $category->slug] : [];
