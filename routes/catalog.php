@@ -8,6 +8,7 @@ Route::controller(CatalogController::class)->group(function (): void {
     Route::get('templates', 'index');
     Route::get('templates/counts', 'counts');
     Route::get('templates/choices', 'choices');
+    Route::get('templates/categories', 'templateCategories');
     Route::get('templates/renderers', 'renderers');
     Route::get('templates/{template}', 'show')->where('template', '[1-9][0-9]{0,17}');
     Route::get('templates/{template}/versions', 'versions')->where('template', '[1-9][0-9]{0,17}');

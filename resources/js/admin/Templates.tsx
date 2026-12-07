@@ -1,5 +1,5 @@
 import TemplatePrice from '../TemplatePrice';
-import { adminPath } from './adminPath';
+import { adminPath, adminRecordRoute } from './adminPath';
 import { useEffect, useState, type FormEvent } from 'react';
 import { type InvitationRenderData } from '../invitations/templates/renderer';
 import TemplateTable,{TemplateThumb,type TemplateRow} from './TemplateTable';
@@ -19,9 +19,8 @@ type Renderer = { key: string; name: string };
 const base = '/api/v1/admin';
 
 export default function Templates({pathname,can}:{pathname:string;can:(key:string)=>boolean}) {
-    const route=pathname.split('?')[0].match(/^\/admin\/templates\/(new|[1-9][0-9]*)(?:\/(edit))?$/);
-    const mode=route?.[1]==='new'?'new':route?(route[2]?'edit':'view'):'list';
-    const id=route&&route[1]!=='new'?Number(route[1]):null;
+    const {mode, id} = adminRecordRoute(pathname, 'templates');
+    const maySave = mode === 'new' ? can('templates.create') : can('templates.update');
     const [phone,setPhone]=useState(false);
     const [selectedCategory,setSelectedCategory]=useState('');
     useEffect(()=>{if(mode==='new'){setTemplate('new');return}if(!id)return;let active=true;setError('');void Promise.all([read<{data:Template}>(`${base}/templates/${id}`),read<{data:Version[]}>(`${base}/templates/${id}/versions`),read<{data:Renderer[]}>(base+'/templates/renderers')]).then(([item,history,registry])=>{if(active){setTemplate(item.data);setSelectedCategory(String(item.data.category_id));setVersions(history.data);setRenderers(registry.data);setPreview(mode==='view'?history.data[0]:undefined)}}).catch(e=>{if(active)setError(errorMessage(e))});return()=>{active=false}},[id,mode]);
@@ -38,7 +37,14 @@ export default function Templates({pathname,can}:{pathname:string;can:(key:strin
     const [showFeatures, setShowFeatures] = useState(false);
     const [showMedia, setShowMedia] = useState(false);
 
-    useEffect(()=>{let active=true;void read<{data:Category[]}>(base+'/categories').then(result=>{if(active)setCategories(result.data)}).catch(e=>{if(active)setError(errorMessage(e))});return()=>{active=false}},[reload]);
+    useEffect(()=>{
+        if (mode === 'view') return;
+        let active = true;
+        void read<{data:Category[]}>(base+'/templates/categories')
+            .then(result=>{if(active)setCategories(result.data)})
+            .catch(e=>{if(active)setError(errorMessage(e))});
+        return ()=>{active=false};
+    },[mode]);
 
     async function run(action: () => Promise<void>) {
         if (busy) return;
@@ -65,6 +71,7 @@ export default function Templates({pathname,can}:{pathname:string;can:(key:strin
 
     function saveTemplate(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+        if (!maySave) return;
         const form = new FormData(event.currentTarget);
         const id = typeof template === 'object' ? template.id : null;
         const data = {
@@ -102,19 +109,20 @@ export default function Templates({pathname,can}:{pathname:string;can:(key:strin
 
     const record = typeof template === 'object' ? template : undefined;
 
-    if(mode==='view')return <>{error&&<p role="alert" className="message error">{error}</p>}<div className="catalog-detail-nav"><a href={adminPath('/templates')}><ArrowLeft size={15}/>Back to templates</a>{record&&<a className="primary" href={adminPath('/templates/')+record.id+'/edit'}><Pencil size={15}/>Edit template</a>}</div>{record?<><section className="panel template-overview"><TemplateThumb item={record}/><div><span className="admin-eyebrow">{record.category.name}</span><h2>{record.name}</h2><p>/{record.slug}</p></div><div><span className={'catalog-badge '+(record.active?'is-active':'')}>{record.active?'Enabled':'Disabled'}</span><TemplatePrice price={record.price_display} listPrice={record.list_price_display}/></div></section><section className="panel template-preview-panel"><div className="section-header"><div><h2>Invitation preview</h2><p className="muted">Sample wedding details · opens inside your studio</p></div><div className="form-actions"><label>Version<select aria-label="Preview version" value={preview?.id??''} onChange={e=>setPreview(versions.find(v=>v.id===Number(e.target.value)))}>{versions.map(v=><option value={v.id} key={v.id}>Version {v.version} · {v.renderer_key}</option>)}</select></label><button className="secondary" aria-pressed={phone} onClick={()=>setPhone(v=>!v)}>{phone?<Monitor size={15}/>:<Smartphone size={15}/>}{phone?'Desktop':'Phone'}</button></div></div>{preview?<div className={'admin-preview-stage '+(phone?'is-phone':'')}><iframe key={preview.id} src={adminPath('/templates/')+record.id+'/preview?version='+preview.id} title={record.name+' invitation preview'}/></div>:<p className="catalog-state">This template has no published version. Open Edit to publish one.</p>}</section></>:!error&&<p role="status">Loading template…</p>}</>;
+    if(mode==='view')return <>{error&&<p role="alert" className="message error">{error}</p>}<div className="catalog-detail-nav"><a href={adminPath('/templates')}><ArrowLeft size={15}/>Back to templates</a>{record&&maySave&&<a className="primary" href={adminPath('/templates/')+record.id+'/edit'}><Pencil size={15}/>Edit template</a>}</div>{record?<><section className="panel template-overview"><TemplateThumb item={record}/><div><span className="admin-eyebrow">{record.category.name}</span><h2>{record.name}</h2><p>/{record.slug}</p></div><div><span className={'catalog-badge '+(record.active?'is-active':'')}>{record.active?'Enabled':'Disabled'}</span><TemplatePrice price={record.price_display} listPrice={record.list_price_display}/></div></section><section className="panel template-preview-panel"><div className="section-header"><div><h2>Invitation preview</h2><p className="muted">Sample wedding details · opens inside your studio</p></div><div className="form-actions"><label>Version<select aria-label="Preview version" value={preview?.id??''} onChange={e=>setPreview(versions.find(v=>v.id===Number(e.target.value)))}>{versions.map(v=><option value={v.id} key={v.id}>Version {v.version} · {v.renderer_key}</option>)}</select></label><button className="secondary" aria-pressed={phone} onClick={()=>setPhone(v=>!v)}>{phone?<Monitor size={15}/>:<Smartphone size={15}/>}{phone?'Desktop':'Phone'}</button></div></div>{preview?<div className={'admin-preview-stage '+(phone?'is-phone':'')}><iframe key={preview.id} src={adminPath('/templates/')+record.id+'/preview?version='+preview.id} title={record.name+' invitation preview'}/></div>:<p className="catalog-state">This template has no published version. Open Edit to publish one.</p>}</section></>:!error&&<p role="status">Loading template…</p>}</>;
 
     return <>
         {error && <p className="message error" role="alert">{error}</p>}
         {notice && <p className="message success" role="status">{notice}</p>}
-        {mode==='list'&&<><div className="catalog-heading"><div><h2>Your design collection</h2><p>Find a design, preview it, or manage its details.</p></div><div className="form-actions"><a className="secondary" href={adminPath('/categories')}>Manage categories</a><a className="primary" href={adminPath('/templates/new')}><Plus size={15}/>Add template</a></div></div><TemplateTable can={can} categories={categories} reload={reload}/></>}
+        {mode==='list'&&<><div className="catalog-heading"><div><h2>Your design collection</h2><p>Find a design, preview it, or manage its details.</p></div><div className="form-actions">{can('categories.view')&&<a className="secondary" href={adminPath('/categories')}>Manage categories</a>}{can('templates.create')&&<a className="primary" href={adminPath('/templates/new')}><Plus size={15}/>Add template</a>}</div></div><TemplateTable can={can} categories={categories} reload={reload}/></>}
         {mode!=='list'&&!template&&!error&&<p role="status">Loading template…</p>}
         {mode!=='list'&&<div className="catalog-detail-nav"><a href={adminPath('/templates')}><ArrowLeft size={15}/>Back to templates</a>{record&&<a className="secondary" href={adminPath('/templates/')+record.id+(mode==='edit'?'':'/edit')}>{mode==='edit'?<Eye size={15}/>:<Pencil size={15}/>}{mode==='edit'?'View template':'Edit template'}</a>}</div>}
 
         {mode!=='list'&&template && <section className="panel form-panel">
             <h2>{record ? 'Edit template' : 'Add template'}</h2>
             {record&&<div className="template-edit-cover"><TemplateThumb item={record}/><p>Manage the thumbnail and preview image in Template artwork below.</p></div>}
-            <form noValidate key={record?.id ?? 'new'} onSubmit={saveTemplate}><fieldset disabled={busy}>
+            {!maySave&&<p className="muted">Your role has read-only access to this form.</p>}
+            <form noValidate key={record?.id ?? 'new'} onSubmit={saveTemplate}><fieldset disabled={busy||!maySave}>
                 <label>Template name<input name="name" data-required="true" maxLength={160} defaultValue={record?.name} /></label>
                 {record ? <p>Slug <code>{record.slug}</code></p> : <label>Template slug<input name="slug" data-required="true" maxLength={120} pattern="[a-z0-9]+(-[a-z0-9]+)*" /></label>}
                 <div className="lead-filter">

@@ -85,6 +85,11 @@ final class CatalogController
         return $this->json(['data' => Category::query()->withCount(['templates'=>fn($q)=>$q->whereNull('templates.deleted_at')])->orderBy('name')->orderBy('id')->get(['id', 'name', 'slug','active','parent_id'])]);
     }
 
+    public function templateCategories(): JsonResponse
+    {
+        return $this->json(['data' => Category::query()->orderBy('name')->orderBy('id')->get(['id', 'name', 'slug'])]);
+    }
+
     public function createCategory(Request $request): JsonResponse
     {
         $data = $request->validate([

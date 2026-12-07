@@ -1,4 +1,4 @@
-import { adminPath } from './adminPath';
+import { adminPath, adminRecordRoute } from './adminPath';
 import AdminBrand from './AdminBrand';
 import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent } from 'react';
 import { ApiError, errorMessage, read, write } from './api';
@@ -86,7 +86,13 @@ export default function Workspace() {
     const [pathname,setPathname]=useState(location.pathname+location.search);
     const [mobileNav,setMobileNav]=useState(false);
     const page = pages.find(entry => entry.path === pathname.split('?')[0] || (['Templates','Testimonials'].includes(entry.title)&&pathname.startsWith(entry.path+'/'))) ?? pages[0];
-    const pageLabel=page.title==='Website'?'Public website':page.title==='Templates'&&pathname.startsWith(adminPath('/templates/'))?(pathname.split('?')[0].endsWith('/new')?'Add template':pathname.split('?')[0].endsWith('/edit')?'Edit template':'View template'):page.title==='Testimonials'&&pathname.startsWith(adminPath('/testimonials/'))?(pathname.includes('/new')?'Add testimonial':'Edit testimonial'):page.title;
+    const detailMode = page.title === 'Templates' || page.title === 'Testimonials'
+        ? adminRecordRoute(pathname, page.title === 'Templates' ? 'templates' : 'testimonials').mode
+        : 'list';
+    const pageLabel = page.title === 'Website' ? 'Public website'
+        : detailMode === 'list' ? page.title
+        : page.title === 'Templates' ? {new:'Add template', edit:'Edit template', view:'View template'}[detailMode]
+        : detailMode === 'new' ? 'Add testimonial' : 'Edit testimonial';
     const [access, setAccess] = useState<Access | null>(null);
     const can=(key:string)=>access?.effective_permissions.includes(key)??false;
     const visible=(entry:typeof pages[number])=>entry.title==='Configuration'?can('admin.access')&&['settings.manage','business.view','seo.view','privacy.view','maintenance.view'].some(can):can(pagePermissions[entry.title]);
@@ -249,8 +255,8 @@ export default function Workspace() {
             {page.title==='Dashboard'&&can('analytics.view')&&<div className="dashboard-privacy"><Suspense fallback={null}><PrivacyAdmin compact/></Suspense></div>}
             {page.title==='Dashboard'&&can('invitations.create')&&<div className="dashboard-lower"><section className="studio-welcome-card"><span className="admin-eyebrow">FROM A FIRST HELLO TO THE BIG DAY</span><h2>A beautiful celebration<br/>starts in your studio.</h2><p>Bring a couple’s story to life. Choose a design, add the details and prepare an invitation worth opening.</p><a href={adminPath('/invitations')}>Start a new invitation <ArrowUpRight size={17}/></a><Flower2 className="dashboard-flower"/></section><section className="panel studio-shortcuts"><div className="section-header"><h2>Your next step</h2><span className="muted">QUICK LINKS</span></div>{[[adminPath('/leads'),'Follow up on inquiries','Turn a first conversation into a beautiful beginning.'],[adminPath('/templates'),'Curate your collection','Designs, categories, prices and published versions.'],[adminPath('/settings/business'),'Keep your studio connected','Update the WhatsApp number customers use to order.']].map(([href,title,copy])=><a key={href} href={href}><div><strong>{title}</strong><p>{copy}</p></div><ArrowUpRight size={17}/></a>)}</section><section className="panel studio-overview"><div><CheckCircle2 size={22}/><div><h2>One studio. Every detail.</h2><p>Content, media, RSVP responses and publishing — all in one workspace.</p></div></div><a href={adminPath('/media')}>Open media library <ArrowUpRight size={16}/></a></section></div>}
 
-            {page.title === 'Categories' && <Suspense fallback={<p>Loading categories…</p>}><Categories/></Suspense>}
-            {page.title === 'Testimonials' && <Suspense fallback={<p>Loading testimonials…</p>}><Testimonials key={pathname.split('?')[0]} pathname={pathname}/></Suspense>}
+            {page.title === 'Categories' && <Suspense fallback={<p>Loading categories…</p>}><Categories manage={can('categories.manage')}/></Suspense>}
+            {page.title === 'Testimonials' && <Suspense fallback={<p>Loading testimonials…</p>}><Testimonials key={pathname.split('?')[0]} pathname={pathname} manage={can('testimonials.manage')}/></Suspense>}
             {page.title==='Analytics'&&<Suspense fallback={<p>Loading analytics…</p>}><Analytics canExport={can('analytics.export')}/></Suspense>}
             {page.title==='SEO'&&<Suspense fallback={<p>Loading SEO…</p>}><SeoConfiguration manage={can('seo.manage')}/></Suspense>}
             {page.title==='Audit'&&<Suspense fallback={<p>Loading activity…</p>}><Audit/></Suspense>}
