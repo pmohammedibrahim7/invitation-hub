@@ -10,6 +10,7 @@ use App\Modules\Catalog\Infrastructure\TemplateVersion;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 final class CatalogController
 {
@@ -34,9 +35,9 @@ final class CatalogController
             ->orderBy($sort==='category'?'categories.name':'templates.'.$sort,$direction)->orderBy('templates.id');
         if($filters['export']??false){
             return response()->streamDownload(function()use($query):void{
-                $output=fopen('php://output','w');fputcsv($output,['Template','Slug','Category','Price','Version','Status','Featured order'],',','"','');
+                $output=fopen('php://output','w');fputcsv($output,['Template','Slug','Category','List price','Final price','Version','Status','Featured order'],',','"','');
                 foreach($query->lazy(100) as $item){
-                    $row=[$item->name,$item->slug,$item->category->name,$item->price_text??'',$item->latestVersion?->version??'',$item->active?'Enabled':'Disabled',$item->featured_order??''];
+                    $row=[$item->name,$item->slug,$item->category->name,$item->list_price_display??'',$item->price_text??'',$item->latestVersion?->version??'',$item->active?'Enabled':'Disabled',$item->featured_order??''];
                     fputcsv($output,array_map(fn($v)=>preg_match('/\A[\s]*[=+@-]/u',(string)$v)?"'".$v:$v,$row),',','"','');
                 }fclose($output);
             },'invitation-templates.csv',['Content-Type'=>'text/csv; charset=UTF-8','Cache-Control'=>'private, no-store']);
@@ -124,14 +125,17 @@ final class CatalogController
 
     public function createTemplate(Request $request): JsonResponse
     {
-        $template = Template::query()->whereNull('templates.deleted_at')->create($request->validate([
+        $fields = $request->validate([
             'name' => ['required', 'string', 'max:160'],
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')],
             'slug' => ['required', 'string', 'max:120', 'regex:/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/', Rule::unique('templates')],
             'featured_order' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
             'showcase_url' => ['nullable', 'string', 'max:2048', 'url:https', new \App\Rules\PublicHttpsUrl],
             'price_text' => ['nullable', 'string', 'max:80'],
-        ]));
+            'list_price' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:99999999'],
+        ]);
+        $this->validateListPrice(new Template($fields));
+        $template = Template::create($fields);
 
         return $this->json(['data' => $this->record($template->load(['category','latestVersion','artwork']))], 201);
     }
@@ -146,14 +150,25 @@ final class CatalogController
             'featured_order' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
             'showcase_url' => ['nullable', 'string', 'max:2048', 'url:https', new \App\Rules\PublicHttpsUrl],
             'price_text' => ['nullable', 'string', 'max:80'],
+            'list_price' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:99999999'],
             'active' => ['required', 'boolean'],
         ]);
 
         abort_if($fields['active'] && ! $record->versions()->exists(), 409, 'Publish a version before enabling this template.');
-        if(array_key_exists('price_text',$fields)&&trim($fields['price_text']??'')==='')$fields['price_text']='349';
-        $record->update($fields);
+        $record->fill($fields);
+        $this->validateListPrice($record);
+        $record->save();
 
         return $this->json(['data' => $this->record($record->load(['category','latestVersion','artwork']))]);
+    }
+
+    private function validateListPrice(Template $template): void
+    {
+        if ($template->list_price !== null && $template->list_price_display === null) {
+            throw ValidationException::withMessages([
+                'list_price' => 'Enter a list price higher than the final price. Use one amount for the final price.',
+            ]);
+        }
     }
 
     public function status(Request $request,int $template): JsonResponse

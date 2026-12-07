@@ -2,6 +2,25 @@
 namespace App\Modules\Catalog;
 final class Price
 {
+    public static function amount(?string $value): ?float
+    {
+        if (! preg_match('/\A(?:₹|INR|Rs\.?)?\s*(\d+(?:,\d+)*(?:\.\d{1,2})?)\z/iu', trim($value ?? ''), $matches)) {
+            return null;
+        }
+
+        return (float) str_replace(',', '', $matches[1]);
+    }
+
+    public static function defaultListPrice(?float $finalPrice): ?int
+    {
+        return match ($finalPrice) {
+            349.0 => 999,
+            399.0 => 1099,
+            449.0 => 1199,
+            default => null,
+        };
+    }
+
     public static function display(?string $value): string
     {
         $value = trim($value ?? '');

@@ -1,3 +1,4 @@
+import TemplatePrice from '../TemplatePrice';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Flower2, Sparkles, BadgeCheck, CirclePlay, MessageCircle, ArrowRight, X, Layers, PenLine, Send, Palette, ChevronDown, Menu} from 'lucide-react';
 import type {Card, Category, Page} from './main';
@@ -145,7 +146,7 @@ export function QuickPreview({card,onClose}:{card:Card;onClose:()=>void}){
         return()=>{node.close();document.body.style.overflow=overflow};
     },[]);
     return <dialog className="royal-dialog" ref={dialog} aria-label={card.name+' live preview'} onCancel={onClose} onClick={e=>{if(e.target===dialog.current)onClose()}}>
-        <header><div><strong>{card.name}</strong><span>{card.price}</span></div><a href={'/templates/'+card.slug}>Design details</a><button aria-label="Close preview" autoFocus onClick={onClose}><X/></button></header>
+        <header><div><strong>{card.name}</strong><TemplatePrice price={card.price} listPrice={card.listPrice}/></div><a href={'/templates/'+card.slug}>Design details</a><button aria-label="Close preview" autoFocus onClick={onClose}><X/></button></header>
         <iframe src={'/templates/'+card.slug+'/demo?embedded=1'} title={card.name+' sample invitation'}/>
     </dialog>
 }

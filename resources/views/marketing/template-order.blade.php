@@ -1,6 +1,8 @@
 @php($orderUrl = \App\Modules\Marketing\WebsiteSettings::orderUrl($template, $channels['WhatsApp'] ?? null))
 <div class="site-template-order">
-    <p class="site-template-price">{{ $template->price_display }}</p>
+    @unless($priceShown ?? false)
+        <p class="site-template-price">@include('marketing.template-price')</p>
+    @endunless
     @if($orderUrl)
         <a class="site-whatsapp-order" href="{{ $orderUrl }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp to order {{ $template->name }} (opens in a new tab)">
             @include('marketing.whatsapp-icon')<span>WhatsApp to order</span>

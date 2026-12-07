@@ -14,8 +14,9 @@
             <span aria-hidden="true">↗</span>
         </div>
     </a>
+    <p class="site-template-price">@include('marketing.template-price')</p>
     <a class="site-text-link" href="{{ route('site.demo', ['slug' => $template->slug]) }}" target="_blank" rel="noopener noreferrer"
         aria-label="Preview template {{ $template->name }} (opens in a new tab)">Preview template</a>
-    @include('marketing.template-order')
+    @include('marketing.template-order', ['priceShown' => true])
 </article>
 

@@ -2,6 +2,7 @@
 
 namespace App\Modules\Catalog\Infrastructure;
 
+use App\Modules\Catalog\Price;
 use App\Modules\Media\Infrastructure\MediaAsset;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -12,25 +13,33 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 
 final class Template extends Model
 {
-    protected $fillable = ['category_id', 'name', 'slug', 'active', 'featured_order', 'showcase_url', 'price_text'];
+    protected $fillable = ['category_id', 'name', 'slug', 'active', 'featured_order', 'showcase_url', 'price_text', 'list_price'];
 
     public function setPriceTextAttribute(?string $value):void
     {
         $this->attributes['price_text']=trim($value??'')===''?'349':$value;
     }
 
-    protected $appends = ['price_display'];
+    protected $appends = ['price_display', 'list_price_display'];
 
     public function getPriceDisplayAttribute(): string
     {
-        return \App\Modules\Catalog\Price::display(trim($this->price_text??'')===''?'349':$this->price_text);
+        return Price::display(trim($this->price_text??'')===''?'349':$this->price_text);
+    }
+
+    public function getListPriceDisplayAttribute(): ?string
+    {
+        $final = Price::amount($this->price_display);
+        $list = $this->list_price ?? Price::defaultListPrice($final);
+
+        return $final !== null && $list !== null && $list > $final ? '₹'.number_format($list) : null;
     }
 
     protected $attributes = ['active' => false,'price_text'=>'349'];
 
     protected function casts(): array
     {
-        return ['active' => 'boolean'];
+        return ['active' => 'boolean', 'list_price' => 'integer'];
     }
 
     public function category(): BelongsTo

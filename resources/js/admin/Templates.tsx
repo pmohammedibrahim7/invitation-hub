@@ -1,3 +1,4 @@
+import TemplatePrice from '../TemplatePrice';
 import { adminPath } from './adminPath';
 import { useEffect, useState, type FormEvent } from 'react';
 import { type InvitationRenderData } from '../invitations/templates/renderer';
@@ -72,6 +73,7 @@ export default function Templates({pathname,can}:{pathname:string;can:(key:strin
             featured_order: form.get('featured_order') === '' ? null : Number(form.get('featured_order')),
             showcase_url: form.get('showcase_url') || null,
             price_text: String(form.get('price_text') ?? '').trim() || null,
+            list_price: form.get('list_price') || null,
             ...(id ? { active: form.get('active') === 'on' } : { slug: form.get('slug') }),
         };
         void run(async () => {
@@ -100,7 +102,7 @@ export default function Templates({pathname,can}:{pathname:string;can:(key:strin
 
     const record = typeof template === 'object' ? template : undefined;
 
-    if(mode==='view')return <>{error&&<p role="alert" className="message error">{error}</p>}<div className="catalog-detail-nav"><a href={adminPath('/templates')}><ArrowLeft size={15}/>Back to templates</a>{record&&<a className="primary" href={adminPath('/templates/')+record.id+'/edit'}><Pencil size={15}/>Edit template</a>}</div>{record?<><section className="panel template-overview"><TemplateThumb item={record}/><div><span className="admin-eyebrow">{record.category.name}</span><h2>{record.name}</h2><p>/{record.slug}</p></div><div><span className={'catalog-badge '+(record.active?'is-active':'')}>{record.active?'Enabled':'Disabled'}</span><strong>{record.price_display}</strong></div></section><section className="panel template-preview-panel"><div className="section-header"><div><h2>Invitation preview</h2><p className="muted">Sample wedding details · opens inside your studio</p></div><div className="form-actions"><label>Version<select aria-label="Preview version" value={preview?.id??''} onChange={e=>setPreview(versions.find(v=>v.id===Number(e.target.value)))}>{versions.map(v=><option value={v.id} key={v.id}>Version {v.version} · {v.renderer_key}</option>)}</select></label><button className="secondary" aria-pressed={phone} onClick={()=>setPhone(v=>!v)}>{phone?<Monitor size={15}/>:<Smartphone size={15}/>}{phone?'Desktop':'Phone'}</button></div></div>{preview?<div className={'admin-preview-stage '+(phone?'is-phone':'')}><iframe key={preview.id} src={adminPath('/templates/')+record.id+'/preview?version='+preview.id} title={record.name+' invitation preview'}/></div>:<p className="catalog-state">This template has no published version. Open Edit to publish one.</p>}</section></>:!error&&<p role="status">Loading template…</p>}</>;
+    if(mode==='view')return <>{error&&<p role="alert" className="message error">{error}</p>}<div className="catalog-detail-nav"><a href={adminPath('/templates')}><ArrowLeft size={15}/>Back to templates</a>{record&&<a className="primary" href={adminPath('/templates/')+record.id+'/edit'}><Pencil size={15}/>Edit template</a>}</div>{record?<><section className="panel template-overview"><TemplateThumb item={record}/><div><span className="admin-eyebrow">{record.category.name}</span><h2>{record.name}</h2><p>/{record.slug}</p></div><div><span className={'catalog-badge '+(record.active?'is-active':'')}>{record.active?'Enabled':'Disabled'}</span><TemplatePrice price={record.price_display} listPrice={record.list_price_display}/></div></section><section className="panel template-preview-panel"><div className="section-header"><div><h2>Invitation preview</h2><p className="muted">Sample wedding details · opens inside your studio</p></div><div className="form-actions"><label>Version<select aria-label="Preview version" value={preview?.id??''} onChange={e=>setPreview(versions.find(v=>v.id===Number(e.target.value)))}>{versions.map(v=><option value={v.id} key={v.id}>Version {v.version} · {v.renderer_key}</option>)}</select></label><button className="secondary" aria-pressed={phone} onClick={()=>setPhone(v=>!v)}>{phone?<Monitor size={15}/>:<Smartphone size={15}/>}{phone?'Desktop':'Phone'}</button></div></div>{preview?<div className={'admin-preview-stage '+(phone?'is-phone':'')}><iframe key={preview.id} src={adminPath('/templates/')+record.id+'/preview?version='+preview.id} title={record.name+' invitation preview'}/></div>:<p className="catalog-state">This template has no published version. Open Edit to publish one.</p>}</section></>:!error&&<p role="status">Loading template…</p>}</>;
 
     return <>
         {error && <p className="message error" role="alert">{error}</p>}
@@ -123,8 +125,11 @@ export default function Templates({pathname,can}:{pathname:string;can:(key:strin
                     </select>
                 </div>
                 <label>Featured order<input name="featured_order" type="number" min={0} max={2147483647} defaultValue={record?.featured_order ?? ''} /></label>
-                <label>Price (₹)<input name="price_text" maxLength={80} defaultValue={record?.price_text ?? ''} placeholder="e.g. ₹1,499 or From ₹2,500" /></label>
-                <p className="muted">Shown on this template’s cards and preview page. Leave blank to display “Price on request”.</p>
+                <div className="template-price-fields">
+                    <label>List price (₹)<input name="list_price" type="number" min={1} max={99999999} step={1} defaultValue={record?.list_price ?? ''} placeholder={record?.list_price_display ?? 'Automatic'}/></label>
+                    <label>Final price (₹)<input name="price_text" maxLength={80} defaultValue={record?.price_text ?? ''} placeholder="349" /></label>
+                </div>
+                <p className="muted">Leave the list price blank to use the standard comparison price for ₹349, ₹399 or ₹449. A blank final price defaults to ₹349.</p>
                 <label>External showcase URL (optional)<input name="showcase_url" type="url" placeholder="https://" maxLength={2048} defaultValue={record?.showcase_url ?? ''} /></label>
                 <p className="muted">Leave blank to use the built-in invitation demo. No separate website or deployment is needed.</p>
                 <p className="muted">Adding a URL lists this enabled design on the public homepage. Use a demo or an invitation approved for public display.</p>

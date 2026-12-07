@@ -46,4 +46,42 @@ final class EventDateAndPricingTest extends TestCase
         $template->update(['price_text'=>'149']);$migration->up();self::assertSame('149',$template->fresh()->price_text);
         $this->travelBack();
     }
+
+    public function test_website_templates_expose_standard_and_custom_list_prices(): void
+    {
+        $this->setupInvitation();
+        $template = Template::sole();
+        $endpoint = '/api/v1/admin/templates/'.$template->id;
+        $fields = ['name' => $template->name, 'category_id' => $template->category_id, 'active' => true];
+        foreach (['349' => '₹999', '399' => '₹1,099', '449' => '₹1,199'] as $final => $list) {
+            $this->putJson($endpoint, $fields + ['price_text' => (string) $final])->assertOk()
+                ->assertJsonPath('data.price_display', '₹'.$final)
+                ->assertJsonPath('data.list_price_display', $list);
+        }
+
+        $this->putJson($endpoint, $fields + ['list_price' => 449])->assertUnprocessable()->assertJsonValidationErrors('list_price');
+        $this->putJson($endpoint, $fields + ['list_price' => 1299])->assertOk()
+            ->assertJsonPath('data.list_price', 1299)->assertJsonPath('data.list_price_display', '₹1,299');
+        $this->get('/templates/'.$template->slug, ['X-Public-Spa' => '1'])->assertOk()
+            ->assertJsonPath('template.price', '₹449')->assertJsonPath('template.listPrice', '₹1,299');
+        $this->putJson($endpoint, $fields + ['list_price' => null])->assertOk()
+            ->assertJsonPath('data.list_price_display', '₹1,199');
+    }
+
+    public function test_named_animated_templates_have_premium_prices_on_install_and_upgrade(): void
+    {
+        $this->withoutVite();
+        $this->artisan('catalog:install-templates', ['keys' => ['palace-muslim-v2', 'moonlit-pavilion-v1', 'palace-hindu-v2']])
+            ->assertSuccessful();
+        $this->assertDatabaseCount('templates', 3);
+        foreach (Template::all() as $template) {
+            self::assertSame('₹449', $template->price_display);
+            self::assertSame('₹1,199', $template->list_price_display);
+        }
+        DB::table('templates')->update(['price_text' => '399']);
+        $migration = require database_path('migrations/2026_12_07_000027_add_template_list_prices.php');
+        $migration->down();
+        $migration->up();
+        self::assertSame(3, Template::where('price_text', '449')->count());
+    }
 }

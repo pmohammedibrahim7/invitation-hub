@@ -2942,6 +2942,7 @@
             },
             "catalog": {
                 "slug": "palace-hindu",
+                "price_text": "449",
                 "category_slug": "hindu-weddings",
                 "category_name": "Hindu Weddings",
                 "featured_order": 1
@@ -3230,6 +3231,7 @@
             },
             "catalog": {
                 "slug": "palace-muslim",
+                "price_text": "449",
                 "category_slug": "muslim-wedding",
                 "category_name": "Muslim Wedding",
                 "featured_order": 2
@@ -3512,6 +3514,7 @@
             },
             "catalog": {
                 "slug": "palace-hindu",
+                "price_text": "449",
                 "category_slug": "hindu-weddings",
                 "category_name": "Hindu Weddings",
                 "featured_order": 1
@@ -3800,6 +3803,7 @@
             },
             "catalog": {
                 "slug": "palace-muslim",
+                "price_text": "449",
                 "category_slug": "muslim-wedding",
                 "category_name": "Muslim Wedding",
                 "featured_order": 2
@@ -12763,6 +12767,7 @@
             },
             "catalog": {
                 "slug": "moonlit-pavilion",
+                "price_text": "449",
                 "category_slug": "muslim-wedding",
                 "category_name": "Muslim Wedding",
                 "featured_order": 2

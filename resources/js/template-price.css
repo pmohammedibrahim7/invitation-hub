@@ -1,0 +1,4 @@
+.template-price { display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:.35em .55em; font-variant-numeric:tabular-nums; }
+.template-price .template-price-list { color:#695d58; font-weight:500; font-size:.86em; }
+.template-price .template-price-final { color:#9b2936; font-weight:750; }
+.template-price .template-price-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

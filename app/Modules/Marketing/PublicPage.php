@@ -15,6 +15,7 @@ final class PublicPage
             'category'=>$template->category->name, 'categorySlug'=>$template->category->slug,
             'image'=>$template->artworkUrl('thumbnail','thumb'),
             'price'=>$template->price_display,
+            'listPrice'=>$template->list_price_display,
             'orderUrl'=>WebsiteSettings::orderUrl($template,$whatsapp),
             'showcaseUrl'=>$template->showcase_url,
         ];
