@@ -77,7 +77,7 @@
         position:relative;
         grid-template-columns:none;
         grid-auto-flow:column;
-        grid-auto-columns:minmax(0,92%);
+        grid-auto-columns:92%;
         align-items:stretch;
         gap:12px;
         overflow-x:auto;
