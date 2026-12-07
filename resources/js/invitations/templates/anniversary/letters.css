@@ -1,0 +1,37 @@
+.pi-record{--accent:#792e42;--tone:#bd9087;--gold:#81613b;--paper:#fff7eb;--tint:#f8ebe1}
+.pi-rail{--accent:#285452;--tone:#91ada4;--gold:#856440;--paper:#faf6e9;--tint:#ebf1e9}
+.pi-vellum{--accent:#695071;--tone:#bba4c1;--gold:#746578;--paper:#fcfaf7;--tint:#f2edf4}
+.al-stage{width:min(260px,65vw);display:grid;place-items:center;padding:12px 0;perspective:820px}
+.al-model{position:relative;display:block;width:72%;aspect-ratio:1.3;transform-style:preserve-3d;transform:rotateX(12deg) rotateY(-14deg) rotateZ(-5deg);transition:transform .35s}
+.pi-open:enabled:hover .al-model,.pi-open:focus-visible .al-model{transform:rotateX(5deg) rotateY(-5deg) rotateZ(-2deg)}
+.al-insert,.al-jacket,.al-mail,.al-strip,.al-pocket,.al-vellum,.al-pin{position:absolute;box-sizing:border-box}
+.al-insert{inset:3%;display:grid;place-items:center;border:3px double #ba9e71;background:#fff8e6;color:var(--accent);font:32px 'Great Vibes',cursive;box-shadow:2px 3px #d4c5a9,4px 12px 18px #3b332136}
+.pi-record .al-model{width:62%;aspect-ratio:1}
+.pi-record .al-insert{border-radius:50%;inset:1% -7% 1% 9%;border:2px solid #323334;background:repeating-radial-gradient(circle,#27292d 0 2px,#45464a 3px,#181b1d 4px);color:#722b40}
+.pi-record .al-insert span{display:grid;place-items:center;width:43%;aspect-ratio:1;border-radius:50%;background:#dbc299;font-size:21px}
+.al-jacket{inset:0 8% 0 0;display:grid;place-items:center;transform:translateZ(4px);background:repeating-linear-gradient(135deg,transparent 0 14px,#f2d19955 15px,transparent 16px),linear-gradient(110deg,#9d5361,#502738);border:3px double #d0a877;box-shadow:-2px 3px #673545}
+.al-jacket svg{padding:9px;width:40%;height:40%;color:#efdcb7;background:#703348;border:1px solid;border-radius:50%;stroke-width:1}
+.pi-record[data-phase=opening] .al-insert{animation:al-play 1.25s .1s both}
+@keyframes al-play{65%{transform:translateX(51%) rotate(23deg)}to{transform:translateX(54%) rotate(45deg) rotateY(-13deg)}}
+.pi-rail .al-model{aspect-ratio:1.65}
+.al-mail{inset:0;background:linear-gradient(150deg,#386765,#214540);border:6px solid;border-image:repeating-linear-gradient(45deg,#ad634f 0 8px,#eadcb9 8px 16px,#496d67 16px 24px,#eadcb9 24px 32px) 6;transform:translateZ(3px);transform-origin:bottom;box-shadow:1px 4px #4b544f}
+.al-strip{inset:24% -5% 24% -1%;display:grid;place-items:center;background:#ead6ac;color:#315451;border-block:2px dashed #b39e78;transform:translateZ(6px);box-shadow:0 3px 4px #26392d36}
+.pi-rail[data-phase=opening] .al-strip{animation:al-ticket .67s both}
+.pi-rail[data-phase=opening] .al-mail{animation:al-drop .75s .47s both}
+@keyframes al-ticket{to{transform:translateX(87%) translateZ(12px) rotateZ(-9deg);opacity:0}}
+@keyframes al-drop{to{transform:rotateX(-143deg)}}
+.pi-vellum .al-model{width:58%;aspect-ratio:.88;transform:rotateX(9deg) rotateY(12deg) rotateZ(4deg)}
+.al-pocket{inset:0;background:linear-gradient(48deg,#d4c7dfeb,transparent 53%),linear-gradient(-48deg,#c9bdd8e8,transparent 54%);border:1px solid #b4a3b5;transform:translateZ(4px)}
+.al-vellum{inset:0 0 26%;clip-path:polygon(0 0,100% 0,100% 52%,50% 100%,0 52%);display:grid;place-items:center;color:#775981;background:linear-gradient(125deg,#e5dcecde,#cbbdd7bf);transform:translateZ(5px);transform-origin:top}
+.al-vellum svg{width:45%;height:45%;stroke-width:.85}
+.al-pin{width:29%;height:6%;top:58%;left:37%;border:2px solid #8f8796;border-radius:999px;background:linear-gradient(#fff,#a3a2af);transform:translateZ(7px) rotate(-14deg)}
+.pi-vellum[data-phase=opening] .al-pin{animation:al-unpin .42s both}
+.pi-vellum[data-phase=opening] .al-vellum{transition:transform .65s .23s;transform:translateZ(5px) rotateX(166deg)}
+.pi-vellum[data-phase=opening] .al-insert{animation:al-draw .7s .58s both}
+@keyframes al-unpin{to{transform:translate(80%,-75%) rotate(-36deg) translateZ(15px);opacity:0}}
+@keyframes al-draw{to{transform:translateY(-65%) rotateZ(-6deg)}}
+:is(.pi-record,.pi-rail,.pi-vellum)[data-phase=opening] .pi-cover{animation-duration:1.68s}
+:is(.pi-record,.pi-rail,.pi-vellum) .an-milestone{font:italic 20px Georgia;color:var(--accent);margin:5px 0}
+.pi-record .pi-event{border-left:5px solid #a36b66;border-radius:2px;background:#faf0e4}
+.pi-rail .pi-event{border:1px dashed #889e93;border-radius:6px;background:#f2f4e9}
+.pi-vellum .pi-event{border:3px double #cbbbd1;background:#f6f1f6}

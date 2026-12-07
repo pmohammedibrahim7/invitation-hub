@@ -1,0 +1,198 @@
+
+
+    
+    <canvas id="particles-canvas"></canvas>
+
+    
+    <div id="cover-page" class="cover-page" role="dialog" aria-label="Open wedding invitation">
+        
+        <div class="envelope-top-ornament">
+            <svg width="400" height="80" viewBox="0 0 400 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                
+                <path d="M 40 45 Q 80 15 120 45 T 160 45" stroke="var(--gold)" stroke-width="1" fill="none" opacity="0.6"></path>
+                <path d="M 360 45 Q 320 15 280 45 T 240 45" stroke="var(--gold)" stroke-width="1" fill="none" opacity="0.6"></path>
+                <circle cx="40" cy="45" r="2" fill="var(--gold)" opacity="0.6"></circle>
+                <circle cx="360" cy="45" r="2" fill="var(--gold)" opacity="0.6"></circle>
+
+                
+                <text x="200" y="52" font-family="'Amiri', serif" font-size="32" fill="var(--navy-mid)" text-anchor="middle" data-section-feature="bismillah">{{bismillah}}</text>
+            </svg>
+        </div>
+
+        <div class="cover-content">
+            <h4 class="cover-pre-title-script">The Wedding Of</h4>
+
+            <div class="logo-wrapper">
+                <div class="logo-circle-ornament">
+                    <span class="logo-initials">{{initials}}</span>
+                </div>
+            </div>
+
+            <div class="elegant-names-script">
+                {{groom}} &amp; {{bride}}
+            </div>
+
+            <button id="view-invitation-btn" class="view-btn-simple" data-open-invitation="">
+                View Invitation <i class="fas fa-long-arrow-alt-right"></i>
+            </button>
+        </div>
+
+        
+        <div class="envelope-bottom-ornament">
+            <svg width="100%" height="40" viewBox="0 0 800 40" preserveAspectRatio="none">
+                <path d="M 0 20 L 350 20 Q 400 0 450 20 L 800 20" stroke="var(--navy-mid)" stroke-width="1" fill="none" opacity="0.5"></path>
+                <circle cx="400" cy="20" r="4" fill="var(--gold)"></circle>
+                <circle cx="400" cy="20" r="1.5" fill="var(--navy-deep)"></circle>
+            </svg>
+        </div>
+    </div>
+
+    
+    <div id="main-content" class="main-content hidden">
+
+        
+        <section id="home" class="hero section">
+            <h2 class="hero-title reveal-up">Wedding Invitation</h2>
+
+            <div class="hero-image-wrapper reveal-zoom" style="transition-delay: 0.2s;">
+                <img src="/images/templates/sujjad-v1/couple.png" alt="Couple Illustration" class="circle-illustration" loading="eager" decoding="async">
+            </div>
+
+            <h1 class="couple-names reveal-up" style="transition-delay: 0.4s;">{{groom}} &amp; {{bride}}</h1>
+            <p class="wedding-date reveal-up gold-text" style="transition-delay: 0.6s;">{{date}}</p>
+
+            <div class="reveal-up" style="transition-delay: 0.8s; margin-bottom: 2rem;">
+                <a href="{{calendarUrl}}" target="_blank" class="btn-primary" data-calendar="" rel="noopener noreferrer">
+                    <i class="far fa-calendar-plus" style="margin-right: 8px;"></i> Save The Date
+                </a>
+            </div>
+
+
+        </section>
+
+        
+        <section id="bride" class="couple-section section">
+            <div class="glass-panel text-center reveal-up" style="max-width: 900px; margin-bottom: 3rem; width: 100%;">
+                <h2 class="arabic-text" data-section-feature="bismillah">{{bismillah}}</h2>
+                <h3 class="assalamualaikum">Assalamualaikum Warahmatullahi Wabarakatuh</h3>
+                <p class="greeting-desc" data-section-feature="invitation_message">{{message}}</p>
+            </div>
+
+            <div class="couple-grid">
+                <div class="person-card glass-panel reveal-left">
+                    <img src="/images/templates/sujjad-v1/groom.png" alt="Groom Illustration" class="circle-illustration" loading="lazy" decoding="async">
+                    <h2 class="person-name">{{groomDisplay}}</h2>
+                    <p class="person-title">{{groomQualification}}</p>
+                </div>
+
+                <div class="and-symbol reveal-zoom">&amp;</div>
+
+                <div class="person-card glass-panel reveal-right">
+                    <img src="/images/templates/sujjad-v1/bride.png" alt="Bride Illustration" class="circle-illustration" loading="lazy" decoding="async">
+                    <h2 class="person-name">{{brideDisplay}}</h2>
+                    <p class="person-title">{{brideQualification}}</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="quote" class="quote-section section" data-section-feature="dua_1">
+            <div class="glass-panel reveal-zoom" style="width: 100%;">
+                <h3 class="quote-title"><i class="fas fa-star" style="font-size: 0.8rem; vertical-align: middle; margin-right: 10px;"></i> Allah Subhanahu Wa
+                    Ta'ala Says <i class="fas fa-star" style="font-size: 0.8rem; vertical-align: middle; margin-left: 10px;"></i></h3>
+                <p class="arabic-quote" data-section-feature="dua_1">{{prayerArabic}}</p>
+                <p class="english-translation" data-section-feature="dua_1">{{prayerMeaning}}</p>
+                <p class="surah-ref" data-section-feature="dua_1">— Quran (Ar-Rum 30:21) —</p>
+            </div>
+        </section>
+
+        
+        <section id="date" class="events-section section">
+            <h3 class="events-title reveal-up">Happy Moments</h3>
+
+            <div class="timer-container reveal-up" data-section-feature="countdown">
+                <div class="time-circle">
+                    <span id="days" class="number">00</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="time-circle">
+                    <span id="hours" class="number">00</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="time-circle">
+                    <span id="minutes" class="number">00</span>
+                    <span class="label">Mins</span>
+                </div>
+                <div class="time-circle">
+                    <span id="seconds" class="number">00</span>
+                    <span class="label">Secs</span>
+                </div>
+            </div>
+
+            <h3 class="events-title reveal-up" style="font-size: 2.5rem; margin-top: 2rem;">In Sha Allah</h3>
+
+            <div class="events-grid">
+                <div class="event-card glass-panel reveal-left">
+                    <i class="fas fa-ring event-icon"></i>
+                    <h4 class="event-name">Nikah</h4>
+                    <p class="event-time" data-event="nikah">{{nikahTime}}</p>
+                    <p class="event-location" style="height: 48px;">{{nikahVenue}}</p>
+                    <a href="{{mapUrl}}" target="_blank" class="btn-location" data-event-map="" rel="noopener noreferrer">
+                        <i class="fas fa-map-marker-alt" style="margin-right: 6px;"></i> View Map
+                    </a>
+                </div>
+
+                <div class="event-card glass-panel reveal-right">
+                    <i class="fas fa-utensils event-icon"></i>
+                    <h4 class="event-name">Valima</h4>
+                    <p class="event-time" data-event="walima">{{walimaTime}}</p>
+                    <p class="event-location" style="height: 48px;">{{walimaVenue}}</p>
+                    <a href="{{mapUrl}}" target="_blank" class="btn-location" data-event-map="" rel="noopener noreferrer">
+                        <i class="fas fa-map-marker-alt" style="margin-right: 6px;"></i> View Map
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="compliments" class="compliments-section section" data-section-feature="best_compliments">
+            <div class="glass-panel text-center reveal-up" style="max-width: 800px; width: 100%;">
+                <h3 class="events-title" style="font-size: 2.2rem; margin-bottom: 2.5rem;">With Best Compliments From
+                </h3>
+                <div class="compliments-grid">{{compliments}}</div>
+            </div>
+        </section>
+
+        
+        <footer class="footer section">
+            <div class="glass-panel text-center reveal-up" style="max-width: 700px; padding: 3rem; width: 100%;">
+                <p class="footer-desc">Your esteemed presence is sincerely requested, and we look forward to sharing
+                    this special day with you and your family.</p>
+                <h3 class="arabic-text footer-alhamdulillah gold-gradient-text" style="font-size: 4rem;">اَلْحَمْدُ
+                    لِلّٰهِ رَبِّ الْعٰلَمِيْنَۙ</h3>
+                <div class="couple-names" style="font-size: 2.5rem; margin-top: 1rem;">{{groom}} &amp; {{bride}}</div>
+            </div>
+        </footer>
+
+    </div>
+
+    
+    <nav class="bottom-nav">
+        <a href="#home" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#bride" class="nav-item">
+            <i class="fas fa-heart"></i>
+            <span>Couple</span>
+        </a>
+        <a href="#date" class="nav-item">
+            <i class="far fa-calendar-check"></i>
+            <span>Events</span>
+        </a>
+    </nav>
+
+    
+    
+
+

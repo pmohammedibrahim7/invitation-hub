@@ -1,0 +1,120 @@
+.website-settings {
+    container-type: inline-size;
+}
+
+.website-settings-header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.website-settings-header h2 {
+    font-size: 1.3rem;
+}
+
+.website-settings-header p,
+.design-links-editor > p {
+    margin: 6px 0 0;
+    font-size: .875rem;
+}
+
+.website-settings-form {
+    gap: 28px;
+}
+
+.design-links-editor h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.design-links-list,
+.website-settings-sections {
+    display: grid;
+    gap: 12px;
+}
+
+.design-links-list {
+    margin-block: 18px;
+}
+
+.design-link-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fafbf6;
+}
+
+.design-link-fields {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.design-link-fields label,
+.website-settings-fields label {
+    min-width: 0;
+    margin: 0;
+}
+
+.design-link-actions {
+    gap: 8px;
+}
+
+.design-link-actions > button {
+    white-space: normal;
+}
+
+.website-settings-group {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+.website-settings-group summary {
+    padding: 14px 16px;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.website-settings-group[open] summary {
+    border-bottom: 1px solid var(--line);
+}
+
+.website-settings-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    align-items: start;
+    gap: 16px;
+    padding: 16px;
+}
+
+.website-settings-fields > p,
+.website-settings-fields > label:has(textarea) {
+    grid-column: 1 / -1;
+}
+
+.website-settings-fields > p {
+    margin: 0;
+    font-size: .875rem;
+}
+
+.website-settings-save {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+@container (min-width: 30rem) {
+    .design-link-fields {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    }
+}
+
+@container (min-width: 58rem) {
+    .design-link-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+        gap: 18px;
+    }
+}

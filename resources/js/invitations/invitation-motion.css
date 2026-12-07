@@ -1,0 +1,9 @@
+[data-invitation-reveal='waiting']{opacity:0;translate:0 20px}
+[data-invitation-depth]{object-position:50% var(--invitation-photo-position,50%)}
+@media(prefers-reduced-motion:reduce){
+    [data-invitation-reveal='waiting']{opacity:1;translate:none}
+    [data-invitation-depth]{object-position:50% 50%}
+}
+@media print{
+    [data-invitation-reveal='waiting']{opacity:1;translate:none}
+}

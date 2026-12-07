@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#e6dccd"/><rect width="800" height="600" fill="#d9a441" opacity=".18"/>
+<rect x="180.66666666666666" y="51.0" width="424.6666666666667" height="506" fill="#dbccb2" stroke="#bfaf93" transform="rotate(-5 400 300)"/>
+<g transform="rotate(3 400 300)"><rect x="191.66666666666666" y="57.0" width="424.6666666666667" height="506" fill="#504332" opacity=".16"/>
+<rect x="187.66666666666666" y="47.0" width="424.6666666666667" height="506" fill="#fffaf1" stroke="#c9b699"/><svg xmlns="http://www.w3.org/2000/svg" width="406.6666666666667" height="488" viewBox="0 0 600 720" x="196.66666666666666" y="56.0"><defs>
+    <g id="band" fill="none" stroke-linecap="butt">
+      <circle r="62" stroke="#5E3812" stroke-width="10.6" />
+      <circle r="62" stroke="#A56E2B" stroke-width="8" />
+      <circle r="62" stroke="#C38C37" stroke-width="5.6" pathLength="360" stroke-dasharray="220 140" stroke-dashoffset="-115" />
+      <circle r="62.7" stroke="#DFAC4C" stroke-width="3.6" pathLength="360" stroke-dasharray="165 195" stroke-dashoffset="-140" />
+      <circle r="63.3" stroke="#F2D186" stroke-width="1.9" pathLength="360" stroke-dasharray="92 268" stroke-dashoffset="-178" />
+      <circle r="63.6" stroke="#FFF0CF" stroke-width="1" pathLength="360" stroke-dasharray="34 326" stroke-dashoffset="-204" />
+      <circle r="58.2" stroke="#DDAA55" stroke-width="1.2" pathLength="360" stroke-dasharray="80 280" stroke-dashoffset="-15" />
+      <circle r="58.3" stroke="#FFE6B6" stroke-width=".6" pathLength="360" stroke-dasharray="24 336" stroke-dashoffset="-42" />
+      <circle r="66.6" stroke="#3E220B" stroke-width="1" pathLength="360" stroke-dasharray="110 250" stroke-dashoffset="25" />
+    </g>
+    <g id="stone">
+      <path d="M-11 -72.6 L11 -72.6 L5.4 -64.6 L-5.4 -64.6 Z" fill="#94612A" />
+      <path d="M-11 -72.6 L-2 -72.6 L-2.6 -64.6 L-5.4 -64.6 Z" fill="#D9A441" />
+      <path d="M-11 -72.6 L-5.4 -64.6" stroke="#FFF0CF" stroke-width=".7" />
+      <path d="M-12.4 -75.5 L-8.6 -66.5 M12.4 -75.5 L8.6 -66.5" stroke="#EDC676" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M-13.5 -76 L-4.5 -76 L0 -68.5 Z" fill="#D9C2B8" />
+      <path d="M-4.5 -76 L4.5 -76 L0 -68.5 Z" fill="#FBEFE6" />
+      <path d="M4.5 -76 L13.5 -76 L0 -68.5 Z" fill="#C99886" />
+      <path d="M-13.5 -76 L-6.8 -86.4 L-2.2 -76 Z" fill="#FFFFFF" />
+      <path d="M-6.8 -86.4 L6.8 -86.4 L2.2 -76 L-2.2 -76 Z" fill="#F6E4D8" />
+      <path d="M-6.8 -86.4 L0 -82 L-2.2 -76 Z" fill="#FFF9F3" />
+      <path d="M6.8 -86.4 L0 -82 L2.2 -76 Z" fill="#EBC9BA" />
+      <path d="M6.8 -86.4 L13.5 -76 L2.2 -76 Z" fill="#E7B7A5" />
+      <path d="M9.6 -81.5 L13.5 -76 L7.4 -76 Z" fill="#B98575" />
+      <path d="M-13.5 -76 H13.5" stroke="#FFF7EE" stroke-width=".8" />
+      <path d="M-6.8 -86.4 H6.8" stroke="#FFFFFF" stroke-width=".7" />
+      <path d="M-14 -76 L-6.8 -86.4 H6.8 L14 -76 L0 -68.2 Z" fill="none" stroke="#F3DCCB" stroke-width=".5" stroke-linejoin="round" />
+    </g>
+    <path id="star" d="M0 -6 C.7 -1.2 1.2 -.7 6 0 C1.2 .7 .7 1.2 0 6 C-.7 1.2 -1.2 .7 -6 0 C-1.2 -.7 -.7 -1.2 0 -6 Z" fill="#FFF0CF" />
+    <clipPath id="frontA" clipPathUnits="userSpaceOnUse"><rect x="16" y="-78" width="64" height="58" /></clipPath>
+    <g id="pair">
+      <use href="#band" x="-31" />
+      <g transform="translate(31 0)"><circle r="62" fill="none" stroke="#2A0E1E" stroke-width="13" pathLength="360" stroke-dasharray="28 332" stroke-dashoffset="-106" /><use href="#band" /></g>
+      <g transform="translate(-31 0)"><g clip-path="url(#frontA)"><circle r="62" fill="none" stroke="#2A0E1E" stroke-width="13" pathLength="360" stroke-dasharray="28 332" stroke-dashoffset="-286" /><use href="#band" /></g><use href="#stone" /></g>
+    </g>
+  </defs><rect width="600" height="720" fill="#2a0e1e" /><text x="300" y="140" fill="#f3dccb" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="66">She said yes.</text><g transform="translate(300 385) scale(2.4)"><use href="#pair" /></g><text x="300" y="630" fill="#d9a441" text-anchor="middle" font-family="Georgia,serif" letter-spacing="6" font-size="19">THE RING · ENGAGEMENT</text></svg></g></svg>

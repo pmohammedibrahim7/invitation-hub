@@ -1,0 +1,8 @@
+.field-validation-error{display:block!important;margin:6px 0 2px;font:12px/1.5 system-ui,sans-serif!important;color:#b4382f!important;letter-spacing:normal!important;text-transform:none!important;white-space:normal!important}
+input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{border-color:#c24539!important;box-shadow:inset 0 0 0 1px #c24539!important;outline:none!important;outline-offset:0!important}
+input[aria-invalid=true]:focus-visible,textarea[aria-invalid=true]:focus-visible,select[aria-invalid=true]:focus-visible{outline:2px solid #c24539!important;outline-offset:0!important}
+.required-field-marker{color:#c03830!important;display:inline!important;font-size:inherit!important;font-weight:600;margin:0 3px;line-height:inherit}.required-fields-note{font:12px/1.6 system-ui,sans-serif!important;color:#71685e!important;margin:0 0 18px!important}.privacy-dialog .field-validation-error{padding-left:0}
+
+label.has-required-field:not(:has(>input[type=checkbox])):not(:has(>input[type=radio])){display:block!important}
+label.has-required-field>.required-field-marker{display:inline!important;vertical-align:baseline;white-space:nowrap}
+label.has-required-field>:is(input:not([type=checkbox]):not([type=radio]),select,textarea){display:block;margin-top:6px}

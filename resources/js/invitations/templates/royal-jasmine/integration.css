@@ -1,0 +1,5 @@
+.royal-jasmine {font-family:'Cormorant Garamond Variable',Georgia,serif;--font-body:'Cormorant Garamond Variable',Georgia,serif;--font-display:'Cinzel',Georgia,serif;line-height:1.5}
+:is(.invitation-page,.sp-demo):has(.royal-jasmine) :is([data-section-type],[data-native-parents]) {display:none}
+.royal-jasmine a:not([href]) {display:none}
+.royal-jasmine .font-body {font-family:'Cormorant Garamond Variable',Georgia,serif}
+.royal-jasmine .font-display {font-family:'Cinzel',Georgia,serif}

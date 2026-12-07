@@ -1,0 +1,6 @@
+@import '@fontsource/gilda-display/latin-400.css';
+@import '@fontsource-variable/outfit';
+@import '@fontsource/amiri/arabic-400.css';
+.nikah-storybook-v1 { --serif:'Gilda Display',Georgia,serif; --upright:'Gilda Display',Georgia,serif; --display:'Gilda Display',Georgia,serif; --sans:'Outfit Variable',system-ui,sans-serif; }
+body[data-invitation-template="nikah-storybook-v1"] { background:#fbf7ed; color:#062a24; }
+body[data-invitation-template="nikah-storybook-v1"] > .invitation-page > .invitation-card { background:#fbf7ed; border-color:#c6a15b80; color:#062a24; }

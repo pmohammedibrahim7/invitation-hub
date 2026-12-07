@@ -1,0 +1,168 @@
+.tashiq-v1 * {
+    transition: background-color 350ms ease, color 50ms ease;
+}
+
+.tashiq-v1 {
+    scroll-behavior: smooth !important;
+    width: 100vw;
+}
+
+.tashiq-v1 {
+    font-family: 'Josefin Sans Variable', sans-serif !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+}
+
+.tashiq-v1 svg {
+    transition: background-color 350ms ease;
+}
+
+.tashiq-v1 svg>path {
+    transition: color 350ms ease;
+}
+
+.tashiq-v1 .bg-theme-light {
+    background-color: var(--bs-gray-100);
+}
+
+.tashiq-v1 .bg-theme-dark {
+    background-color: var(--bs-gray-800);
+}
+
+.tashiq-v1 .card-body {
+    overflow-wrap: break-word !important;
+}
+@keyframes tashiq-v1-scroll {
+    0% {
+        transform: translateY(1rem);
+        opacity: 0;
+    }
+    10% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+}
+
+.tashiq-v1 .mouse-animation>.scroll-animation {
+    width: 0.25rem;
+    height: 0.625rem;
+    border-radius: 25%;
+    background-color: #808080;
+    animation-name: tashiq-v1-scroll;
+    animation-duration: 2.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes tashiq-v1-spin-icon {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.tashiq-v1 .spin-button {
+    animation: tashiq-v1-spin-icon 5s linear infinite;
+}
+
+@keyframes tashiq-v1-love {
+    50% {
+        transform: translateY(1rem);
+    }
+}
+
+.tashiq-v1 .animate-love {
+    animation: tashiq-v1-love 5s ease-in-out infinite;
+}
+
+.tashiq-v1 .mouse-animation {
+    padding: 0.25rem 0.625rem;
+    height: 2rem;
+    border-radius: 1.4rem;
+    opacity: 0.75;
+    box-sizing: content-box;
+}
+.tashiq-v1 * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.tashiq-v1 *::-webkit-scrollbar {
+    display: none;
+}
+
+.tashiq-v1 .font-esthetic {
+    font-family: 'Sacramento', cursive !important;
+}
+
+.tashiq-v1 .font-arabic {
+    font-family: 'Noto Naskh Arabic Variable', serif !important;
+}
+
+.tashiq-v1 .img-crop {
+    width: 15rem;
+    height: 15rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.tashiq-v1 .img-crop>img {
+    display: inline;
+    margin: 0 auto;
+    height: auto;
+    width: 100%;
+}
+
+.tashiq-v1 .btn-music {
+    position: fixed;
+    bottom: 9vh !important;
+    right: 2vh !important;
+    z-index: 1055 !important;
+}
+
+.tashiq-v1 .btn-theme {
+    position: fixed;
+    bottom: 15vh !important;
+    right: 2vh !important;
+    z-index: 1055 !important;
+}
+
+.tashiq-v1 .loading-page {
+    position: fixed;
+    inset: 0 !important;
+    width: 100%;
+    height: 100%;
+    z-index: 1056 !important;
+}
+
+.tashiq-v1 .dark-section {
+    margin-top: -0.5rem;
+    margin-bottom: -0.5rem;
+}
+
+.tashiq-v1 .color-theme-white {
+    color: white;
+}
+
+.tashiq-v1 .color-theme-black {
+    color: black;
+}
+
+.tashiq-v1 .bg-cover-home {
+    position: absolute;
+    opacity: 0.2;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    height: 100%;
+    width: 100vw;
+    object-fit: cover;
+    mask-image: linear-gradient(to bottom, black, black, black, black, black, transparent);
+}

@@ -1,0 +1,46 @@
+.pi-amber{--accent:#824119;--tone:#c99a60;--gold:#835a29;--tint:#f7eddf;--paper:#fffaf0}
+.pi-orchid{--accent:#643651;--tone:#b18da4;--gold:#84633c;--tint:#f4eaf0;--paper:#fdf8f6}
+.pi-tide{--accent:#285d59;--tone:#86b7ad;--gold:#716441;--tint:#eaf3ef;--paper:#fafbf6}
+.ks-scene{display:grid;place-items:center;perspective:800px;padding:12px 0;width:min(280px,65vw)}
+.ks-object{position:relative;display:block;width:80%;aspect-ratio:1.6;transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-12deg) rotateZ(-4deg);transition:transform .45s}
+.pi-open:enabled:hover .ks-object,.pi-open:focus-visible .ks-object{transform:rotateX(4deg) rotateY(-5deg) rotateZ(-1deg)}
+.ks-card,.ks-sleeve,.ks-wallet,.ks-tab,.ks-lock,.ks-lobe,.ks-pearl{position:absolute;box-sizing:border-box}
+.ks-card{inset:3% 1%;background:linear-gradient(115deg,#f9f0d8,#fffdf6);color:var(--accent);box-shadow:1px 2px #c9b58f,2px 4px #ddcdb3,2px 12px 20px #43301a33;outline:2px double #b29968;outline-offset:-7px;display:grid;place-content:center;justify-items:center;gap:6px;font:30px/1 'Great Vibes',cursive}
+.ks-card svg{width:18px}
+.ks-sleeve,.ks-wallet{inset:0;display:grid;place-items:center;color:#e8c881}
+.ks-sleeve{right:10%;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 4px),linear-gradient(125deg,#a96123,#c58a43 56%,#8c4c22);border:3px double #e4bd79;transform:translateZ(5px);box-shadow:-2px 4px #864d24,0 9px 16px #75472340}
+.ks-sleeve svg{width:52px;height:52px;stroke-width:.8;border:1px solid #e9c582;border-radius:50%;padding:9px}
+.ks-tab{left:95%;top:35%;width:17%;height:29%;border:6px solid #9d6130;border-left:0;border-radius:0 65% 65% 0;transform:translateZ(2px)}
+.pi-amber[data-phase=opening] .ks-card{animation:ks-pull 1s .1s both}
+.pi-amber[data-phase=opening] .ks-tab{animation:ks-tab 1s .1s both}
+@keyframes ks-pull{to{transform:translateX(45%) rotateY(-9deg)}}
+@keyframes ks-tab{to{transform:translateX(210%) translateZ(2px) rotateY(-9deg)}}
+.pi-orchid .ks-object{width:55%;aspect-ratio:.8;transform:rotateX(10deg) rotateY(12deg) rotateZ(5deg)}
+.ks-wallet{border-radius:9px 9px 18px 18px;background:radial-gradient(ellipse at 30% 5%,#965d80,#582c4b 76%);border:4px double #c69870;box-shadow:2px 4px #45253b,inset 0 0 0 6px #794560;transform:translateZ(4px);transform-origin:50% 0}
+.ks-wallet svg{width:52%;height:45%;stroke-width:.7}
+.ks-lock{top:77%;left:36%;width:28%;height:10%;border-radius:20%;background:linear-gradient(165deg,#875f3a,#f7db94,#a07b54);border:1px solid #7f653b;box-shadow:0 3px 3px #32192970;transform:translateZ(8px)}
+.pi-orchid[data-phase=opening] .ks-lock{animation:ks-release .4s forwards}
+.pi-orchid[data-phase=opening] .ks-wallet{animation:ks-hinge .83s .23s both}
+@keyframes ks-release{to{transform:translateZ(15px) rotateX(70deg);opacity:0}}
+@keyframes ks-hinge{to{transform:translateZ(4px) rotateX(154deg)}}
+.pi-tide .ks-object{width:58%;aspect-ratio:1;transform:rotateX(12deg) rotateY(-10deg) rotateZ(-7deg)}
+.pi-tide .ks-card{border-radius:22%}
+.ks-lobe{inset:0;background:linear-gradient(135deg,#d9eae2,#79aaa1);border:1px solid #81a69c;box-shadow:inset 0 0 0 4px #d8e6dc66}
+.ks-a{clip-path:ellipse(65% 75% at 0% 45%);transform-origin:left;transform:translateZ(2px)}
+.ks-b{clip-path:ellipse(69% 75% at 100% 40%);transform-origin:right;transform:translateZ(3px);background:linear-gradient(225deg,#c5e1d4,#79a69b)}
+.ks-c{clip-path:ellipse(80% 56% at 50% 100%);transform-origin:bottom;transform:translateZ(4px)}
+.ks-pearl{left:42%;top:39%;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 24%,white,#f8f0dd 31%,#b6afa1 72%,#f4eedc);box-shadow:1px 3px 5px #365b535e;transform:translateZ(8px)}
+.pi-tide[data-phase=opening] .ks-pearl{animation:ks-release .32s forwards}
+.pi-tide[data-phase=opening] .ks-c{animation:ks-down .55s .16s both}
+.pi-tide[data-phase=opening] .ks-b{animation:ks-right .65s .33s both}
+.pi-tide[data-phase=opening] .ks-a{animation:ks-left .65s .48s both}
+@keyframes ks-down{to{transform:rotateX(-124deg)}}
+@keyframes ks-right{to{transform:rotateY(130deg)}}
+@keyframes ks-left{to{transform:rotateY(-130deg)}}
+:is(.pi-amber,.pi-orchid,.pi-tide)[data-phase=opening] .pi-cover{animation-duration:1.5s}
+.pi-amber .pi-event{border-radius:4px;border-left:4px solid #ca995b;background:#faf2e5}
+.pi-orchid .pi-event{background:#f5ecf1;border-color:#dfcad6}
+.pi-tide .pi-event{background:#edf5f2;border-radius:26px 5px;border-color:#c9ddd5}
+.pi-tide .pi-count .lc-clock strong{border-radius:50%}
+.pi-orchid .pi-families article{border:3px double #d5bcce}
+@media(prefers-reduced-motion:reduce){.ks-object{transition:none}}

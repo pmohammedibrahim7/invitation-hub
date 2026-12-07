@@ -1,0 +1,23 @@
+.gilded-jasmine {color:#442f27;background:#faf6ee;text-align:center;font:1.35rem/1.5 "Cormorant Garamond Variable",Georgia,serif;overflow:hidden}
+.gilded-jasmine * {box-sizing:border-box}
+.gj-cover {padding:clamp(1rem,5vw,4rem);background:radial-gradient(ellipse,#fffdf7,#f2e7d1)}
+.gj-frame,.gj-panel {position:relative;border:3px double #b29459}
+.gj-frame {isolation:isolate;min-height:min(90svh,950px);display:grid;align-content:center;justify-items:center;padding:5rem 1.25rem}
+.gj-frame::before,.gj-frame::after {content:"";position:absolute;width:min(42%,28rem);aspect-ratio:1;background:url("/images/templates/gilded-jasmine/floral-corner.webp") top left/contain no-repeat;z-index:-1;pointer-events:none}
+.gj-frame::before {left:0;top:0}.gj-frame::after {right:0;bottom:0;transform:rotate(180deg)}
+.gj-monogram {font:1.4rem Cinzel,serif;border:1px solid #ac8c4f;border-radius:50%;padding:.8em;color:#895f28}
+.gj-label,.gj-date,.gj-button,.gj-clock span {font: .86rem/1.6 Cinzel,Georgia,serif;letter-spacing:.08em}
+.gj-frame h1 {color:#153f34;font:500 clamp(2.9rem,7vw,6rem)/1.04 "Cormorant Garamond Variable",Georgia,serif;margin:.25em 0;overflow-wrap:anywhere}
+.gj-frame h1 i {display:block;color:#9d7838;font-size:.48em}
+.gj-frame p {margin:.45rem 0}
+.gj-button {display:inline-block;text-decoration:none;color:#fff9ea;background:#173c31;padding:.72rem 1.6rem;border:1px solid #bc9f60;margin:.8rem 0}
+.gj-pages {margin:auto;width:min(90%,48rem);padding:2rem 0}
+.gj-panel {margin:1.8rem 0;padding:clamp(1.25rem,5vw,3rem);background:#fffcf6;white-space:pre-line}
+.gj-panel h2 {color:#244d3c;font-size:clamp(2rem,4vw,3rem);margin:.3em 0}
+.gj-panel iframe {width:100%;height:14rem;border:0}
+.gj-arabic {font:2rem/1.8 Amiri,serif}
+.gj-clock {display:flex;justify-content:center;gap:clamp(.75rem,4vw,2.5rem);padding:2rem 0}.gj-clock strong {display:block;font:2rem Georgia,serif}
+.gilded-jasmine footer {background:#173c31;color:#fff5db;padding:3rem 1rem}
+
+/* Hide the server and demo fallback blocks once the custom layout mounts. */
+:is(.invitation-page, .sp-demo):has(.gilded-jasmine) :is([data-section-type], [data-native-parents]) { display: none; }

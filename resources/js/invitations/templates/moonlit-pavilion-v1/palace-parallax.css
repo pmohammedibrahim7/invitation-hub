@@ -1,0 +1,15 @@
+/* Clip the viewport-fixed image to this hero, so later sections stay opaque. */
+:where(.moonlit-pavilion-v1) :is(.palace-v1,.palace-v2) .pl-hero[data-parallax-active]{clip-path:inset(0)}
+:where(.moonlit-pavilion-v1) :is(.palace-v1,.palace-v2) .pl-hero[data-parallax-active]>img{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:none;
+}
+@media(prefers-reduced-motion:reduce){
+    :where(.moonlit-pavilion-v1) :is(.palace-v1,.palace-v2) .pl-hero[data-parallax-active]>img{
+        position:absolute;
+    }
+}

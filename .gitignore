@@ -1,0 +1,16 @@
+/.env*
+!/.env.example
+!/.env.production.example
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+/public/images/branding/
+/storage/app/
+/storage/framework/
+/storage/logs/
+/database/*.sqlite*
+/.phpunit.cache/
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore

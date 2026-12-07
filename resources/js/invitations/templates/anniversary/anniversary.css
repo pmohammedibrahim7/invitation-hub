@@ -1,0 +1,39 @@
+.pi-album{--accent:#365570;--gold:#816a49;--tone:#96abbc;--paper:#fbf8ee;--tint:#edf1f2}
+.pi-locket{--accent:#843e52;--gold:#866447;--tone:#ba8691;--paper:#fff8ef;--tint:#f8ebe7}
+.pi-capsule{--accent:#775324;--gold:#816632;--tone:#c09a5d;--paper:#fff9e9;--tint:#f4eedc}
+.an-stage{display:grid;place-items:center;perspective:900px;width:min(260px,65vw);padding:10px}
+.an-object{position:relative;display:block;width:72%;aspect-ratio:1.32;transform-style:preserve-3d;transform:rotateX(11deg) rotateY(-13deg) rotateZ(-5deg);transition:transform .4s}
+.pi-open:enabled:hover .an-object,.pi-open:focus-visible .an-object{transform:rotateX(4deg) rotateY(-6deg) rotateZ(-2deg)}
+.an-letter,.an-page,.an-cover,.an-loop,.an-medal,.an-catch,.an-tube,.an-cap{position:absolute;box-sizing:border-box}
+.an-letter{inset:0;display:grid;align-content:center;justify-items:center;gap:7px;background:#fff7de;color:var(--accent);border:4px double #c2ab82;box-shadow:1px 3px #c8b388,2px 6px #d8cbb6,5px 14px 20px #48322138;font:30px 'Great Vibes',cursive}
+.an-letter svg{width:20px}
+.an-page,.an-cover{inset:0;transform-origin:left}.an-page{background:linear-gradient(90deg,#c9b89d,#f9f0dd 10%,#f8f1df);border:4px double #bfaa87;transform:translateZ(2px)}
+.an-cover,.an-medal,.an-tube{display:grid;place-items:center;color:#f2dab0}
+.an-cover{border:4px double #c1a576;border-left:10px solid #465968;background:repeating-linear-gradient(0deg,#ffffff0b 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#ffffff0a 0 1px,transparent 1px 4px),linear-gradient(125deg,#7994a5,#3e6072);transform:translateZ(5px);box-shadow:2px 3px #455c68}
+.an-cover svg{width:40%;height:43%;stroke-width:.8;border:1px solid;padding:7px}
+.pi-album[data-phase=opening] .an-cover{animation:an-turn .75s both}
+.pi-album[data-phase=opening] .an-page{animation:an-turn .72s .45s both}
+@keyframes an-turn{to{transform:translateZ(4px) rotateY(-148deg)}}
+.pi-locket .an-object{width:53%;aspect-ratio:.83}
+.pi-locket .an-letter,.an-medal{border-radius:50%;inset:0}
+.an-medal{transform:translateZ(5px);transform-origin:left center;border:5px double #be8b6c;background:radial-gradient(ellipse at 28% 25%,#ffdcbd,#c58b78 48%,#995f59 75%,#efc3a3);box-shadow:inset 0 0 0 4px #ffffff33,1px 2px #935f52}
+.an-medal svg{width:45%;height:45%;color:#86534e;stroke-width:1}
+.an-loop{left:41%;top:-15%;width:18%;height:20%;border:4px double #ac7661;border-radius:50%}
+.an-catch{right:-3%;top:44%;height:14%;width:9%;border-radius:30%;background:linear-gradient(90deg,#ba8067,#ffe2b9,#9e665c);transform:translateZ(7px)}
+.pi-locket[data-phase=opening] .an-catch{animation:an-unlatch .35s both}
+.pi-locket[data-phase=opening] .an-medal{animation:an-turn .92s .23s both}
+@keyframes an-unlatch{to{transform:translateZ(10px) translateX(50%) rotateY(75deg);opacity:0}}
+.pi-capsule .an-object{width:80%;aspect-ratio:2.25;transform:rotateX(10deg) rotateY(12deg) rotateZ(-9deg)}
+.pi-capsule .an-letter{inset:10% 3%;transform:scaleX(.82);transform-origin:right}
+.an-tube{inset:0 6% 0 0;transform:translateZ(4px);border-radius:9% / 36%;border:3px double #ae874e;background:linear-gradient(#826339,#dab777 18%,#f4deac 35%,#be9657 62%,#96703f 90%,#dbbc81);box-shadow:0 7px 10px #50392135}
+.an-tube svg{color:#785527}.an-cap{inset:-2% 0 -2% auto;width:13%;border-radius:25% / 45%;background:repeating-linear-gradient(90deg,#b5955b 0 2px,#e7cc90 3px 4px);transform:translateZ(6px)}
+.pi-capsule[data-phase=opening] .an-cap{animation:an-unscrew .65s both}
+.pi-capsule[data-phase=opening] .an-letter{animation:an-extract .85s .41s both}
+@keyframes an-unscrew{to{transform:translateX(85%) translateZ(10px) rotateX(160deg);opacity:0}}
+@keyframes an-extract{to{transform:translate(47%,-24%) rotateY(-15deg) scaleX(.96)}}
+:is(.pi-album,.pi-locket,.pi-capsule)[data-phase=opening] .pi-cover{animation-duration:1.58s}
+.an-milestone{font:italic 20px Georgia;color:var(--accent);margin:5px 0}
+.pi-album .pi-event{border-left:5px solid #839bad;border-radius:4px;background:#edf3f4}
+.pi-locket .pi-event{border:3px double #d8b59c;background:#fdf0eb}
+.pi-capsule .pi-event{border-color:#c7ae79;background:#faf3e2}
+.pi-locket .pi-count .lc-clock strong{border-radius:50%}

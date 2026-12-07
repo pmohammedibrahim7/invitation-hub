@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} (^|/)\.[^/]+ [OR]
+    RewriteCond %{REQUEST_URI} \.map$ [NC,OR]
+    RewriteCond %{REQUEST_URI} ^/(vendor|storage|config|database|resources|bootstrap|node_modules)(/|$) [NC]
+    RewriteRule ^ - [R=404,L]
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+<FilesMatch "(?i)^(\.env.*|composer\.(json|lock)|package(-lock)?\.json|.*\.map)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

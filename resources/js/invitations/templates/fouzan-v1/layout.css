@@ -1,0 +1,46 @@
+@import '@fontsource/cinzel/latin-600.css';
+@import '@fontsource/amiri/arabic-400.css';
+@import '@fontsource-variable/cormorant-garamond';
+
+.fouzan-v1 { font-family: 'Segoe UI', sans-serif; color: #2d1720; line-height: 1.5; background: #ffebec; }
+.fouzan-v1 .font-subserif { font-family: 'Cormorant Garamond Variable', Georgia, serif; font-size: 1.1rem; }
+.fouzan-v1 :is(h1,h2,h3) { line-height: 1.4; letter-spacing: .03em; overflow-wrap: anywhere; }
+.fouzan-v1 .fv-navigation { position: absolute; inset: 0 0 auto; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 1rem; border-bottom: 1px solid #d4af3760; background: #ffebeced; font-size: .75rem; }
+.fouzan-v1 .fv-navigation > div { display: flex; gap: .5rem; }
+.fouzan-v1 .fv-navigation :is(a,button) { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; border: 1px solid #d4af3780; border-radius: 2rem; background: #fff8f9; color: #542d38; cursor: pointer; }
+.fouzan-v1 .fv-envelope-dialog { padding: 0; border: 0; max-width: none; max-height: none; background: transparent; color: inherit; }
+.fouzan-v1 .fv-envelope-dialog::backdrop { background: #230f16bf; backdrop-filter: blur(12px); }
+.fouzan-v1 .fv-envelope-dialog > div { background: transparent; }
+.fouzan-v1 .fv-envelope-dialog button { cursor: pointer; }
+.fouzan-v1 :focus-visible { outline: 3px solid #8c5808; outline-offset: 4px; }
+.fouzan-v1 .fv-events { position: relative; max-width: 60rem; margin: auto; padding: 2rem 1.2rem 5rem; }
+.fouzan-v1 .fv-events header { text-align: center; margin-bottom: 3rem; }
+.fouzan-v1 .fv-events h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: .6rem 0; }
+.fouzan-v1 .fv-event-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem; }
+.fouzan-v1 .fv-event-card { padding: 2rem; border: 1px solid #d4af37; border-radius: 1.5rem; background: linear-gradient(#fff,#fff4f6,#ffebec); box-shadow: 0 15px 35px #b45a6e26; }
+.fouzan-v1 .fv-badge { display: inline-block; border: 1px solid #d4af37; border-radius: 2rem; padding: .3rem .8rem; font-size: .7rem; color: #8c5808; }
+.fouzan-v1 .fv-event-card h3 { text-align: center; margin: 1.5rem 0; font-size: 1.4rem; font-family: Cinzel, serif; }
+.fouzan-v1 .fv-event-details { background: #fff5f6; border: 1px solid #d4af3750; padding: 1rem; border-radius: .8rem; }
+.fouzan-v1 .fv-event-details p { display: flex; gap: .7rem; margin: .5rem 0; overflow-wrap: anywhere; font-size: .85rem; }
+.fouzan-v1 .fv-event-details svg { flex-shrink: 0; color: #9a6a15; }
+.fouzan-v1 .fv-event-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: 1.5rem; }
+.fouzan-v1 .fv-event-actions :is(a,button) { display: flex; align-items: center; justify-content: center; gap: .4rem; padding: .65rem .3rem; background: #fff8f9; border: 1px solid #d4af3770; border-radius: .6rem; font-size: .75rem; cursor: pointer; text-decoration: none; }
+[data-invitation-template="fouzan-v1"] { background: #ffebec; }
+[data-invitation-template="fouzan-v1"] .invitation-page { width: 100%; padding: 0 0 3rem; }
+[data-invitation-template="fouzan-v1"] .invitation-card { position: relative; max-width: 54rem; width: calc(100% - 2rem); box-sizing: border-box; background: linear-gradient(#fff,#fff4f6); border: 1px solid #d4af3780; border-radius: 1.5rem; text-align: center; box-shadow: 0 15px 35px #b45a6e1f; }
+[data-invitation-template="fouzan-v1"] .invitation-card h2 { font-family: Cinzel, serif; color: #8c5808; font-size: 1.5rem; }
+[data-invitation-template="fouzan-v1"] .invitation-card ul { list-style: none; padding: 0; }
+[data-invitation-template="fouzan-v1"] .invitation-card form { text-align: left; }
+[data-invitation-template="fouzan-v1"] .invitation-arabic { font-family: Amiri, serif; }
+[data-invitation-template="fouzan-v1"] .invitation-contact { justify-content: center; }
+.fv-embedded { position: relative; isolation: isolate; contain: paint; }
+.fv-embedded > div { min-height: 0; }
+.fv-embedded .fixed { position: absolute; }
+.fv-embedded .fv-envelope-dialog .fixed { position: fixed; }
+@media(max-width: 640px) { .fouzan-v1 .fv-nav-label { display: none; } .fouzan-v1 .fv-event-grid { grid-template-columns: 1fr; } .fouzan-v1 .fv-event-card { padding: 1.25rem; } }
+@media(prefers-reduced-motion: reduce) { .fouzan-v1 *, .fouzan-v1 *::before, .fouzan-v1 *::after { animation: none !important; transition: none !important; } .fouzan-v1 .gold-text-shimmer { background: none; -webkit-text-fill-color: #8a5908; color: #8a5908; } }
+
+.fouzan-v1 .fv-navigation { position: fixed; }
+.fv-embedded .fv-navigation { position: absolute; }
+.fouzan-v1 .fv-events { scroll-margin-top: 5rem; }
+.fouzan-v1 .gold-text-shimmer { background-image: linear-gradient(90deg,#795006 0%,#a57512 25%,#bd922a 50%,#a57512 75%,#795006 100%); }

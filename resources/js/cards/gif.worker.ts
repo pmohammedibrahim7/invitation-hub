@@ -1,0 +1,3 @@
+import {GIFEncoder,quantize,applyPalette} from 'gifenc';
+let encoder=GIFEncoder();let frameIndex=0;let palette:number[][]|undefined;
+self.onmessage=(event:MessageEvent)=>{try{const m=event.data;if(m.finish){encoder.finish();const result=encoder.bytes().slice();self.postMessage({done:true,buffer:result.buffer},{transfer:[result.buffer]});return}const pixels=new Uint8Array(m.pixels);palette??=quantize(pixels,128);encoder.writeFrame(applyPalette(pixels,palette),m.width,m.height,{palette,delay:frameIndex++%2?120:130,repeat:0});self.postMessage({ready:true});}catch(e){self.postMessage({error:e instanceof Error?e.message:'GIF encoding failed.'})}};

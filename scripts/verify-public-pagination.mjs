@@ -1,0 +1,14 @@
+import {build} from 'esbuild';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+const file=path.resolve('storage/app/christian-preview/public-pagination-check.mjs');
+await build({entryPoints:['resources/js/public/PublicPagination.tsx'],outfile:file,bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',logLevel:'silent'});
+const {default:Pagination,pageItems}=await import(pathToFileURL(file));
+assert.deepEqual(pageItems(1,3),[1,2,3]);assert.deepEqual(pageItems(50,100),[1,'gap',48,49,50,51,52,'gap',100]);
+globalThis.location={pathname:'/templates',search:'?category=muslim-wedding&page=2'};
+const html=renderToStaticMarkup(createElement(Pagination,{current:2,last:4,total:80}));assert.ok(html.includes('aria-current="page"'));assert.ok(html.includes('category=muslim-wedding&amp;page=3'));assert.ok(html.includes('Go to page 4'));assert.ok(html.includes('rel="prev"'));assert.ok(html.includes('rel="next"'));
+const first=renderToStaticMarkup(createElement(Pagination,{current:1,last:4,total:80}));assert.ok(first.includes('aria-disabled="true"'));assert.ok(!first.includes('page=0'));
+console.log('Public pagination passed: numbered links, active page, bounded gaps, first/last boundaries and query filters.');

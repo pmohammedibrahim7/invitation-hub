@@ -1,0 +1,16 @@
+body:is([data-invitation-template="engagement-rings-v1"],[data-invitation-template="nikah-storybook-v1"]) > .invitation-page { width:100%;padding:0 0 2rem; }
+body:is([data-invitation-template="engagement-rings-v1"],[data-invitation-template="nikah-storybook-v1"]) > .invitation-page > .invitation-card { width:calc(100% - 2rem);max-width:55rem;box-sizing:border-box; }
+.studio-design { position:relative;isolation:isolate; }
+.studio-design [hidden] { display:none !important; }
+.studio-design :is(h1,h2,h3,p) { overflow-wrap:anywhere; }
+.studio-design.studio-embedded { contain:paint;max-height:44rem;overflow:auto; }
+.studio-design.studio-embedded :is(.stage,.story) { height:38rem !important; }
+.studio-design.studio-embedded :is(.pin,.story-pin) { height:38rem;min-height:0;position:relative; }
+.studio-design.studio-embedded .music-toggle { position:absolute; }
+.engagement-rings-v1 .names { white-space:normal; }
+.engagement-rings-v1 .names .nm { display:inline-block; }
+.nikah-storybook-v1 .pal-hosts:has(.foot-names:empty) { display:none; }
+@media(prefers-reduced-motion:reduce) {
+ .studio-design *, .studio-design *::before, .studio-design *::after { animation:none !important;transition:none !important; }
+ .engagement-rings-v1.js .stage { height:100svh; }
+}

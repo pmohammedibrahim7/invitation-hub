@@ -1,0 +1,192 @@
+.pi-lantern,.pi-conservatory {
+    max-width:none;
+    --accent:#246658;
+    --tone:#5f9a83;
+    --gold:#8a6637;
+    --line:#cebb92;
+    --ink:#244038;
+    --paper:#f7f0dd;
+    --tint:#eee7d1;
+    font:21px/1.55 'Cormorant Garamond Variable',Georgia,serif;
+}
+.pi-conservatory {
+    --accent:#4b6247;
+    --tone:#9c9f70;
+    --gold:#74613e;
+    --line:#d5ccaf;
+    --ink:#3b4537;
+    --paper:#faf7eb;
+    --tint:#eeeedf;
+}
+:is(.pi-lantern,.pi-conservatory) :is(.pi-cover,.pi-hero) {
+    min-height: min(950px, 94svh);
+    padding:clamp(60px,9vw,128px) 7%;
+}
+.pi-lantern :is(.pi-cover,.pi-hero) {
+    background:#102e31;
+    color:#fff4dc;
+    --gold:#f1d698;
+    --accent:#fff4dc;
+}
+.pi-lantern :is(.pi-cover,.pi-hero)::after,
+.pi-conservatory :is(.pi-cover,.pi-hero)::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+}
+.pi-lantern :is(.pi-cover,.pi-hero)::after {
+    background:linear-gradient(90deg,#071d22e8 2%,#10272aa1 47%,#10272a15 94%),linear-gradient(0deg,#0b2228a8,transparent 62%);
+}
+.pi-conservatory :is(.pi-cover,.pi-hero)::after {
+    background:radial-gradient(ellipse at center,#faf6ebf2 0%,#faf6ebe0 24%,#faf6eb30 82%);
+}
+.pi-conservatory :is(.pi-cover,.pi-hero)::before {
+    inset:clamp(12px,2.5vw,34px);
+    border:4px double #947a50a0;
+}
+.pi-conservatory .pi-hero h1 {
+    font-family:'Cormorant Garamond Variable',Georgia,serif;
+    font-weight:500;
+    letter-spacing:-.04em;
+}
+.pi-lantern .pi-hero {
+    justify-items:start;
+    text-align:left;
+}
+.pi-lantern .pi-hero h1 em {display:inline;margin-inline:.22em}
+.pi-lantern .pi-hero .pi-rule {margin-inline:0}
+.pi-lantern .pi-hero .pi-emblem {background:#173a3a}
+.pi-lantern .lc-arabic {font-family:Amiri,serif}
+.pi-lantern .pi-event {border-left:4px solid #887042;background:#ecede1;border-radius:5px}
+.pi-conservatory .pi-event {background:#f5f2e8;border:3px double #c2b792}
+:is(.pi-lantern,.pi-conservatory) .pi-body h2 {font-family:'Cormorant Garamond Variable',Georgia,serif}
+.pv-stage {width:min(280px,70vw);perspective:850px;padding:15px 0}
+.pv-object {position:relative;display:block;width:80%;margin:auto;aspect-ratio:1.55;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-10deg) rotateZ(-3deg);transition:transform .35s}
+.pi-open:enabled:hover .pv-object {transform:rotateX(2deg) rotateY(-3deg)}
+.pv-object > span {position:absolute;box-sizing:border-box}
+.pv-letter {inset:0;display:grid;place-content:center;justify-items:center;gap:5px;background:#faf1d9;color:#4b604c;border:4px double #b59d65;box-shadow:3px 6px 12px #17281a55;font:32px 'Great Vibes',cursive}
+.pv-door {inset:0 50% 0 0;border:3px double #b69557;border-radius:100% 0 0 0 / 42% 0 0 0;transform:translateZ(5px);transform-origin:left;background:repeating-linear-gradient(52deg,transparent 0 10px,#e1c28680 11px,transparent 12px),repeating-linear-gradient(-52deg,transparent 0 10px,#e1c28680 11px,transparent 12px),linear-gradient(100deg,#203b37,#355e51)}
+.pi-lantern .pv-letter {border-radius:50% 50% 0 0}
+.pv-door-right {inset:0 0 0 50%;border-radius:0 100% 0 0 / 0 42% 0 0;transform-origin:right}
+.pv-seal {inset:58% auto auto 50%;translate:-50% -50%;width:38px;aspect-ratio:1;display:grid;place-items:center;border:3px double #816237;border-radius:50%;background:radial-gradient(at 30% 20%,#ffe8b2,#bf9856);color:#423624;transform:translateZ(9px);box-shadow:2px 4px 7px #20150a5e}
+.pv-seal svg,.pv-letter svg {width:18px}
+.pi-conservatory .pv-object {aspect-ratio:1.65;transform:rotateX(8deg) rotateY(12deg) rotateZ(5deg)}
+.pv-pocket,.pv-flap {inset:0;background:linear-gradient(145deg,#f6eedb,#d8cfaf);border:1px solid #b2a280}
+.pv-pocket {clip-path:polygon(0 0,50% 69%,100% 0,100% 100%,0 100%);transform:translateZ(4px)}
+.pv-flap {clip-path:polygon(0 0,100% 0,50% 79%);transform:translateZ(6px);transform-origin:top;background:linear-gradient(176deg,#fff9e5,#e6dbc0)}
+.pi-conservatory .pv-seal {background:radial-gradient(at 30% 20%,#e6e8c8,#9faa84);color:#364832;border-color:#747e5b}
+:is(.pi-lantern,.pi-conservatory)[data-phase=opening] .pi-cover {animation-duration:2.48s}
+:is(.pi-lantern,.pi-conservatory)[data-phase=opening] .pv-seal {animation:pv-release .4s both}
+.pi-lantern[data-phase=opening] .pv-door {animation:pv-gate .95s .3s both}
+.pi-lantern[data-phase=opening] .pv-door-right {--gate-angle:128deg}
+.pi-conservatory[data-phase=opening] .pv-flap {animation:pv-lift .6s .19s both}
+.pi-conservatory[data-phase=opening] .pv-letter {animation:pv-draw .82s .52s both}
+.pv-countdown {max-width:720px;margin:auto}
+.pv-countdown .pl-scratch-box {position:relative;overflow:hidden;min-height:200px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;background:var(--tint)}
+.pv-countdown .pl-scratch-box canvas {position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.pv-countdown .is-revealed canvas {display:none}
+.pv-countdown .pl-digits {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,4vw,35px);padding:10px}
+.pv-countdown .pl-digits div {display:grid}
+.pv-countdown .pl-digits strong {font-size:clamp(27px,5vw,58px);line-height:1.1;color:var(--accent)}
+.pv-countdown .pl-digits span {font-size:clamp(10px,2vw,17px)}
+.pv-countdown .pl-link {margin-top:16px;padding:8px 15px;background:none;border:1px solid var(--line);border-radius:6px;color:var(--accent);cursor:pointer}
+.pv-countdown .pl-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@keyframes pv-release {to {transform:translateZ(15px) rotate(55deg) scale(.7);opacity:0}}
+@keyframes pv-gate {to {transform:translateZ(5px) rotateY(var(--gate-angle,-128deg))}}
+@keyframes pv-lift {to {transform:translateZ(6px) rotateX(164deg)}}
+@keyframes pv-draw {to {transform:translateY(-70%) rotate(-3deg)}}
+@media (min-width:780px) and (prefers-reduced-motion:no-preference) {
+    :is(.pi-lantern,.pi-conservatory):not([data-embedded]) .pi-hero:has(.pi-art:not(.pi-portrait)) {clip-path:inset(0)}
+    :is(.pi-lantern,.pi-conservatory):not([data-embedded]) .pi-hero .pi-art:not(.pi-portrait) {position:fixed;height:100vh}
+}
+
+/* Let the sky brighten while the cover is still visible, then dissolve into the invitation. */
+.pv-light-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.pv-light-scene + .pi-label,
+.pv-light-scene ~ :is(h1, .pi-open, .pi-dateline) {
+    position: relative;
+    z-index: 1;
+}
+
+.pv-orb {
+    position: absolute;
+    top: 15%;
+    left: 75%;
+    width: clamp(48px, 7vw, 105px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    opacity: 0;
+    background:
+        radial-gradient(ellipse at 34% 38%, #b8c1cc91 0%, transparent 26%),
+        radial-gradient(ellipse at 61% 66%, #919eaf58 0%, transparent 23%),
+        radial-gradient(circle at 35% 32%, #fffff0 5%, #edf2ed 64%, #aac0c6 100%);
+    box-shadow: 0 0 30px #d4edf1bd, 0 0 90px #afd8ed8a;
+}
+
+.pv-light-wash {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(ellipse at 76% 20%, #c8ebff7d, #80b9d332 31%, transparent 67%);
+}
+
+.pi-conservatory .pv-orb {
+    left: 21%;
+    background: radial-gradient(circle at 38% 32%, #fffdf0 6%, #fff3c9 50%, #efbd73 100%);
+    box-shadow: 0 0 40px #fff1bdbd, 0 0 105px #f3c783b0;
+}
+
+.pi-conservatory .pv-light-wash {
+    background: radial-gradient(ellipse at 24% 22%, #fff3c6bd, #ffd79848 31%, transparent 70%);
+}
+
+:is(.pi-lantern,.pi-conservatory) .pi-cover .pi-art {
+    filter: brightness(var(--pv-dusk, .64));
+    transition: filter 1.55s ease;
+}
+
+.pi-conservatory {
+    --pv-dusk: .85;
+}
+
+:is(.pi-lantern,.pi-conservatory)[data-phase=opening] .pi-art {
+    filter: brightness(1.13);
+}
+
+:is(.pi-lantern,.pi-conservatory)[data-phase=opening] .pv-orb {
+    animation: pavilion-light-rise 1.75s .17s cubic-bezier(.17, .68, .28, 1) both;
+}
+
+:is(.pi-lantern,.pi-conservatory)[data-phase=opening] .pv-light-wash {
+    animation: pavilion-light-spread 1.65s .32s ease-out both;
+}
+
+@keyframes pavilion-light-rise {
+    0% { transform: translate(-22px, 37svh) scale(.68); opacity: 0; }
+    28% { opacity: .83; }
+    100% { transform: translate(0, 0) scale(1); opacity: 1; }
+}
+
+@keyframes pavilion-light-spread {
+    from { opacity: 0; }
+    to { opacity: .77; }
+}
+
+@media (max-width: 560px) {
+    .pv-orb { left: 77%; top: 11%; }
+    .pi-conservatory .pv-orb { left: 14%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pv-light-scene { display: none; }
+    :is(.pi-lantern,.pi-conservatory) .pi-cover .pi-art { filter: none; }
+}

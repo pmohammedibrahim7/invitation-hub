@@ -1,0 +1,32 @@
+.pi-cherry{--accent:#7a263c;--tone:#bb7682;--tint:#f7e9e6;--paper:#fff9ef;--gold:#865d32}
+.pi-ginkgo{--accent:#516440;--tone:#9bb292;--tint:#edf1e1;--paper:#fcfaec;--gold:#81683d}
+.pi-silver{--accent:#303f60;--tone:#929eb2;--tint:#edf0f6;--paper:#faf9f6;--gold:#59677d}
+.pm-stage{display:grid;place-items:center;perspective:850px;padding:15px 0;width:min(275px,65vw)}
+.pm-model{position:relative;display:block;width:83%;aspect-ratio:1.54;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-12deg) rotateZ(-4deg);transition:transform .35s}
+.pi-open:enabled:hover .pm-model,.pi-open:focus-visible .pm-model{transform:rotateX(4deg) rotateY(-4deg)}
+.pm-page,.pm-wrap,.pm-band,.pm-leaf,.pm-leaf i,.pm-leaf b,.pm-mask,.pm-wheel{position:absolute;box-sizing:border-box}
+.pm-page{inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:#fff6e6;border:4px double #b49c71;color:var(--accent);box-shadow:1px 3px #cebfa2,2px 6px #e3d6bd,4px 13px 18px #473d3436;font:32px 'Great Vibes',cursive}
+.pm-page svg{width:20px}
+.pm-wrap{inset:0;border:4px double #b9996d;background:repeating-linear-gradient(135deg,#ffffff0a 0 1px,transparent 1px 5px),linear-gradient(120deg,#aa4f5c,#611d35);transform-origin:bottom;transform:translateZ(4px);box-shadow:2px 3px #602738}
+.pm-band{inset:-2px 35%;display:grid;place-items:center;color:#75431f;border-inline:2px solid #b49260;background:linear-gradient(100deg,#b89258,#f4dfab 46%,#c4a573 90%);transform:translateZ(7px);box-shadow:2px 2px 3px #34182345}
+.pi-cherry[data-phase=opening] .pm-band{animation:pm-slip .64s ease-in both}
+.pi-cherry[data-phase=opening] .pm-wrap{animation:pm-unroll .67s .53s both}
+@keyframes pm-slip{to{transform:translateY(-110%) translateZ(15px) rotateZ(-7deg);opacity:0}}
+@keyframes pm-unroll{to{transform:rotateX(-138deg)}}
+.pi-ginkgo .pm-model{width:72%;aspect-ratio:1.32;transform:rotateX(12deg) rotateY(9deg) rotateZ(4deg)}
+.pm-leaf,.pm-leaf i,.pm-leaf b{inset:0 auto 0 0;width:33.333%;transform-style:preserve-3d;transform-origin:left;background:repeating-linear-gradient(75deg,#f7e6b224 0 1px,transparent 1px 8px),linear-gradient(90deg,#758c65,#cbd3ab);border:1px solid #949978}
+.pm-leaf{transform:translateZ(5px)}.pm-leaf i,.pm-leaf b{left:100%;width:100%}.pm-leaf i{background-color:#adbda2}.pm-leaf b{display:grid;place-items:center;color:#526741}
+.pi-ginkgo[data-phase=opening] .pm-leaf b{animation:pm-fold-back .55s both}
+.pi-ginkgo[data-phase=opening] .pm-leaf i{animation:pm-fold-over .55s .33s both}
+.pi-ginkgo[data-phase=opening] .pm-leaf{animation:pm-fold-back .6s .72s both}
+@keyframes pm-fold-back{to{transform:rotateY(-151deg)}}@keyframes pm-fold-over{to{transform:rotateY(152deg)}}
+.pi-silver .pm-model{width:65%;aspect-ratio:1.12;transform:rotateX(9deg) rotateY(-10deg) rotateZ(-3deg)}
+.pm-mask{inset:0;border:4px double #acafbc;border-radius:4px;background:radial-gradient(1px 1px at 23% 34%,#f6ebd7 80%,transparent) 0 0/21px 28px,linear-gradient(125deg,#465675,#1e2b49);transform-origin:top right;transform:translateZ(4px)}
+.pm-wheel{display:grid;place-items:center;inset:50% auto auto 50%;width:38%;aspect-ratio:1;translate:-50% -50%;transform:translateZ(8px);border-radius:50%;outline:1px solid #d4d6dd;outline-offset:3px;border:4px double #626976;color:#42506a;background:repeating-conic-gradient(#afb8c8 0deg 6deg,#e1e5ea 7deg 9deg);box-shadow:1px 4px 6px #10172588}
+.pm-wheel svg{background:#d3d9e2;padding:6px;border-radius:50%;width:55%;height:55%}
+.pi-silver[data-phase=opening] .pm-wheel{animation:pm-turn .68s both}
+.pi-silver[data-phase=opening] .pm-mask{animation:pm-swing .72s .5s both}
+@keyframes pm-turn{70%{opacity:1}to{transform:translateZ(18px) rotate(145deg);opacity:0}}
+@keyframes pm-swing{to{transform:rotateY(125deg) rotateZ(12deg)}}
+:is(.pi-cherry,.pi-ginkgo,.pi-silver)[data-phase=opening] .pi-cover{animation-duration:1.55s}
+.pi-cherry .pi-event{border-radius:4px 22px 4px 22px;background:#f9eeee}.pi-ginkgo .pi-event{border-inline-start:4px solid #8b9e70;background:#f1f3e8}.pi-silver .pi-event{border:3px double #a8b1c1;background:#f1f3f7}

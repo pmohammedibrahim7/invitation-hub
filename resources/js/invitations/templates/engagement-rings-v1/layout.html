@@ -1,0 +1,140 @@
+
+
+
+
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="band" fill="none" stroke-linecap="butt">
+      <circle r="62" stroke="#5E3812" stroke-width="10.6"/>
+      <circle r="62" stroke="#A56E2B" stroke-width="8"/>
+      <circle r="62" stroke="#C38C37" stroke-width="5.6" pathLength="360" stroke-dasharray="220 140" stroke-dashoffset="-115"/>
+      <circle r="62.7" stroke="#DFAC4C" stroke-width="3.6" pathLength="360" stroke-dasharray="165 195" stroke-dashoffset="-140"/>
+      <circle r="63.3" stroke="#F2D186" stroke-width="1.9" pathLength="360" stroke-dasharray="92 268" stroke-dashoffset="-178"/>
+      <circle r="63.6" stroke="#FFF0CF" stroke-width="1" pathLength="360" stroke-dasharray="34 326" stroke-dashoffset="-204"/>
+      <circle r="58.2" stroke="#DDAA55" stroke-width="1.2" pathLength="360" stroke-dasharray="80 280" stroke-dashoffset="-15"/>
+      <circle r="58.3" stroke="#FFE6B6" stroke-width=".6" pathLength="360" stroke-dasharray="24 336" stroke-dashoffset="-42"/>
+      <circle r="66.6" stroke="#3E220B" stroke-width="1" pathLength="360" stroke-dasharray="110 250" stroke-dashoffset="25"/>
+    </g>
+    <g id="stone">
+      <path d="M-11 -72.6 L11 -72.6 L5.4 -64.6 L-5.4 -64.6 Z" fill="#94612A"/>
+      <path d="M-11 -72.6 L-2 -72.6 L-2.6 -64.6 L-5.4 -64.6 Z" fill="#D9A441"/>
+      <path d="M-11 -72.6 L-5.4 -64.6" stroke="#FFF0CF" stroke-width=".7"/>
+      <path d="M-12.4 -75.5 L-8.6 -66.5 M12.4 -75.5 L8.6 -66.5" stroke="#EDC676" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M-13.5 -76 L-4.5 -76 L0 -68.5 Z" fill="#D9C2B8"/>
+      <path d="M-4.5 -76 L4.5 -76 L0 -68.5 Z" fill="#FBEFE6"/>
+      <path d="M4.5 -76 L13.5 -76 L0 -68.5 Z" fill="#C99886"/>
+      <path d="M-13.5 -76 L-6.8 -86.4 L-2.2 -76 Z" fill="#FFFFFF"/>
+      <path d="M-6.8 -86.4 L6.8 -86.4 L2.2 -76 L-2.2 -76 Z" fill="#F6E4D8"/>
+      <path d="M-6.8 -86.4 L0 -82 L-2.2 -76 Z" fill="#FFF9F3"/>
+      <path d="M6.8 -86.4 L0 -82 L2.2 -76 Z" fill="#EBC9BA"/>
+      <path d="M6.8 -86.4 L13.5 -76 L2.2 -76 Z" fill="#E7B7A5"/>
+      <path d="M9.6 -81.5 L13.5 -76 L7.4 -76 Z" fill="#B98575"/>
+      <path d="M-13.5 -76 H13.5" stroke="#FFF7EE" stroke-width=".8"/>
+      <path d="M-6.8 -86.4 H6.8" stroke="#FFFFFF" stroke-width=".7"/>
+      <path d="M-14 -76 L-6.8 -86.4 H6.8 L14 -76 L0 -68.2 Z" fill="none" stroke="#F3DCCB" stroke-width=".5" stroke-linejoin="round"/>
+    </g>
+    <path id="star" d="M0 -6 C.7 -1.2 1.2 -.7 6 0 C1.2 .7 .7 1.2 0 6 C-.7 1.2 -1.2 .7 -6 0 C-1.2 -.7 -.7 -1.2 0 -6 Z" fill="#FFF0CF"/>
+    <clipPath id="frontA" clipPathUnits="userSpaceOnUse"><rect x="16" y="-78" width="64" height="58"/></clipPath>
+    <g id="pair">
+      <use href="#band" x="-31"/>
+      <g transform="translate(31 0)"><circle r="62" fill="none" stroke="#2A0E1E" stroke-width="13" pathLength="360" stroke-dasharray="28 332" stroke-dashoffset="-106"/><use href="#band"/></g>
+      <g transform="translate(-31 0)"><g clip-path="url(#frontA)"><circle r="62" fill="none" stroke="#2A0E1E" stroke-width="13" pathLength="360" stroke-dasharray="28 332" stroke-dashoffset="-286"/><use href="#band"/></g><use href="#stone"/></g>
+    </g>
+  </defs>
+</svg>
+
+<main>
+  <section class="stage" id="stage" aria-label="{{groom}} and {{bride}} are engaged">
+    <div class="pin">
+      <p class="said disp" id="said"><em>She said yes.</em></p>
+      <p class="engaged" id="engaged">We&rsquo;re engaged</p>
+      <svg class="rings" id="rings" width="280" height="210" viewBox="40 22 280 210" role="img" aria-label="Two gold rings, one set with a diamond, interlocked">
+        <g id="gA" transform="translate(149 135)"><use href="#band"/></g>
+        <g id="gB" transform="translate(211 135)"><circle r="62" fill="none" stroke="#2A0E1E" stroke-width="13" pathLength="360" stroke-dasharray="28 332" stroke-dashoffset="-106"/><use href="#band"/></g>
+        <g id="gA2" transform="translate(149 135)"><g clip-path="url(#frontA)"><circle r="62" fill="none" stroke="#2A0E1E" stroke-width="13" pathLength="360" stroke-dasharray="28 332" stroke-dashoffset="-286"/><use href="#band"/></g><use href="#stone"/>
+          <use href="#star" class="glint" x="-17" y="-92"/>
+        </g>
+        <g id="glints">
+          <use href="#star" class="glint g2" x="180" y="66"/>
+          <use href="#star" class="glint g3" x="246" y="58"/>
+          <use href="#star" class="glint" x="112" y="196"/>
+        </g>
+      </svg>
+      <h1 class="names disp" id="names" aria-label="{{groom}} and {{bride}}"><span class="nm" aria-hidden="true">{{groom}}</span><span class="amp" aria-hidden="true">&amp;</span><span class="nm" aria-hidden="true">{{bride}}</span></h1>
+      <p class="when" id="when">{{when}}</p>
+      <button class="cue" id="cue" type="button">Scroll or tap
+        <svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><circle cx="7" cy="5" r="4" fill="none" stroke="#D9A441" stroke-width="1.4"/><path d="M3 11 L7 15.5 L11 11" fill="none" stroke="#D9A441" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section data-parents class="sec fam rv" aria-labelledby="fam-h">
+    <p class="eyebrow r">Together with</p>
+    <h2 id="fam-h" class="h2 disp r">both <em>families</em></h2>
+    <div class="fam-grid r">
+      <div><p class="pname disp">{{groom}}</p><p class="of"><span>son of</span>{{groomParents}}</p></div>
+      <svg class="mini" width="132" height="84" viewBox="-104 -96 208 172" role="img" aria-label="Interlocked rings"><use href="#pair"/></svg>
+      <div><p class="pname disp">{{bride}}</p><p class="of"><span>daughter of</span>{{brideParents}}</p></div>
+    </div>
+    <p class="aside r">{{familyNote}}</p>
+  </section>
+
+  <section class="sec evening rv" aria-labelledby="eve-h">
+    <p class="eyebrow r">Come celebrate</p>
+    <h2 id="eve-h" class="h2 disp r">the <em>evening</em></h2>
+    <div class="wrap r">
+      <div class="datering">
+        <svg width="300" height="300" viewBox="-100 -100 200 200" aria-hidden="true">
+          <circle r="80" fill="none" stroke="rgba(217,164,65,.25)" stroke-width=".6" stroke-dasharray="1 5.2"/>
+          <g transform="scale(1.42)"><use href="#band"/><use href="#stone"/></g>
+          <use href="#star" x="-40" y="-118" class="glint g2"/>
+        </svg>
+        <div class="in"><span class="dow">{{weekday}}</span><span class="day disp">{{day}}</span><span class="my">{{monthYear}}</span></div>
+      </div>
+      <div>
+        <ul class="facts">
+          <li><span class="k">When</span><p class="v"><b>{{eventTime}} onwards</b><small>{{eventNote}}</small></p></li>
+          <li><span class="k">Where</span><p class="v"><b>{{venue}}</b><small>{{address}}</small></p></li>
+          <li data-custom="dress_code"><span class="k">Wear</span><p class="v"><b>{{dressTitle}}</b><small>{{dressBody}}</small></p></li>
+        </ul>
+        <a class="btn btn-line" href="{{mapUrl}}" data-map-link target="_blank" rel="noopener">Open the map
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 L10 4 M5 4 H10 V9" fill="none" stroke="#D9A441" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section data-count-section class="sec count rv" aria-labelledby="cd-h">
+    <p class="eyebrow r">Until the party</p>
+    <h2 id="cd-h" class="h2 disp r">counting <em>down</em></h2>
+    <div class="dial r" role="timer" aria-live="off" aria-label="Countdown to {{date}}">
+      <svg width="320" height="320" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g transform="scale(1.46)"><use href="#band"/></g>
+        <g id="ticks"></g>
+      </svg>
+      <div class="in" id="cd-in"><span class="dd disp" id="cd-d">&ndash;</span><span class="dl" id="cd-dl">days</span><span class="hms" id="cd-hms">00<i>:</i>00<i>:</i>00</span></div>
+    </div>
+    <p class="dial-cap r" id="cd-cap">Hours, minutes and seconds until we raise a glass.</p>
+  </section>
+
+  <section data-rsvp-section class="sec rsvp rv" aria-labelledby="rsvp-h">
+    <p class="eyebrow r">One tap</p>
+    <h2 id="rsvp-h" class="h2 disp r">will you <em>be there?</em></h2>
+    <p class="lede r">Tell us on WhatsApp and we&rsquo;ll save you a spot on the dance floor.</p>
+    <div class="r"><a class="btn btn-gold" id="rsvp" href="{{rsvpUrl}}" data-rsvp-link target="_blank" rel="noopener">
+      <svg width="22" height="16" viewBox="-100 -96 200 150" aria-hidden="true"><use href="#pair"/></svg>RSVP on WhatsApp</a></div>
+    <p class="by r">{{replyBy}}</p>
+  </section>
+</main>
+
+<footer class="close">
+  <svg width="70" height="46" viewBox="-104 -96 208 172" aria-hidden="true"><use href="#pair"/></svg>
+  <p class="sig disp">{{groom}} &amp; {{bride}}</p>
+  <p class="dt">{{dottedDate}}</p>
+  
+</footer>
+
+
+
+

@@ -1,0 +1,36 @@
+.feature-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.feature-controls button[role="switch"] {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.feature-track {
+    display: inline-flex;
+    align-items: center;
+    width: 2.25rem;
+    height: 1.25rem;
+    padding: .125rem;
+    box-sizing: border-box;
+    border-radius: 1rem;
+    background: #636971;
+}
+
+.feature-track::before {
+    content: "";
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: white;
+}
+
+[aria-checked="true"] > .feature-track {
+    justify-content: flex-end;
+    background: #226447;
+}

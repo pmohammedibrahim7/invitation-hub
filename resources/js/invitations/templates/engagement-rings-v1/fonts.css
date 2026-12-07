@@ -1,0 +1,7 @@
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource-variable/manrope';
+.engagement-rings-v1 { --disp:'Fraunces Variable',Georgia,serif; --text:'Manrope Variable',system-ui,sans-serif; }
+body[data-invitation-template="engagement-rings-v1"] { background:#2a0e1e; color:#f3dccb; }
+body[data-invitation-template="engagement-rings-v1"] > .invitation-page > .invitation-card { background:#1e0915; border-color:#d9a44160; color:#f3dccb; }
+body[data-invitation-template="engagement-rings-v1"] > .invitation-page > .invitation-card a { color:#d9a441; }

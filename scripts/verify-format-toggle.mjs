@@ -1,0 +1,17 @@
+import {build} from 'esbuild';
+import {JSDOM} from 'jsdom';
+import {createElement,act} from 'react';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const file=path.resolve('storage/app/christian-preview/format-toggle-check.mjs');
+await build({entryPoints:['resources/js/admin/FormatToggle.tsx'],outfile:file,bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',logLevel:'silent'});
+const dom=new JSDOM('<!doctype html><html><body><form><div id="root"></div></form></body></html>',{url:'https://invitationhub.test/admin/cards'});
+for(const key of ['window','document','Element','HTMLElement','MouseEvent','FormData'])globalThis[key]=dom.window[key];globalThis.IS_REACT_ACT_ENVIRONMENT=true;
+const {createRoot}=await import('react-dom/client');const {default:Toggle}=await import(pathToFileURL(file));const root=createRoot(document.getElementById('root'));const form=document.querySelector('form');
+await act(async()=>root.render(createElement(Toggle,{enabled:true,label:'Card availability'})));
+const button=document.querySelector('[role=switch]');assert.equal(button.tagName,'BUTTON');assert.equal(button.getAttribute('aria-checked'),'true');assert.equal(new FormData(form).get('active'),'1');
+await act(async()=>button.dispatchEvent(new MouseEvent('click',{bubbles:true})));assert.equal(button.getAttribute('aria-checked'),'false');assert.equal(new FormData(form).has('active'),false);
+await act(async()=>form.reset());assert.equal(button.getAttribute('aria-checked'),'true');
+await act(async()=>root.render(createElement(Toggle,{enabled:true,disabled:true,label:'Website availability'})));assert.equal(button.disabled,true);assert.equal(new FormData(form).has('active'),false);
+await act(async()=>root.unmount());dom.window.close();console.log('Format toggle passed: button switch semantics, On/Off form values, reset and disabled state.');

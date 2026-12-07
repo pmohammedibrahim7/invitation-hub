@@ -1,0 +1,30 @@
+.reference-wedding { position:relative;isolation:isolate;min-height:100svh; }
+.reference-wedding [hidden] { display:none!important; }
+.reference-wedding.cover-closed { min-height:100svh; }
+.reference-wedding :is(h1,h2,h3,p) { overflow-wrap:anywhere; }
+.reference-wedding.bootstrap-wedding { width:100%!important;max-width:100%;overflow-x:clip!important; }
+.reference-wedding.nabeel-v1 .saveDateBtn { color:#2c4c53!important;border-color:#2c4c53!important; }
+.reference-wedding .event-location { height:auto!important;min-height:48px; }
+.reference-wedding.reference-embedded { contain:paint;max-height:45rem;overflow:auto; }
+.reference-wedding.reference-embedded :is(.loading-page,.cover-page) { display:none!important; }
+.reference-wedding.reference-embedded :is(.bottom-nav,.fixed-bottom,.btn-music) { position:sticky;bottom:0; }
+.reference-wedding.reference-embedded .section { min-height:30rem; }
+.reference-wedding.reference-embedded :is(.fixed-top,#particles-canvas) { position:absolute; }
+.reference-wedding :focus-visible { outline:2px solid currentColor;outline-offset:4px; }
+.reference-wedding .personal-monogram { display:grid;place-items:center;width:100%;height:100%;background:#faf8f2!important;background-image:none!important;color:#b29461;font:3rem 'Great Vibes',Georgia,serif;border:3px double #c6af89!important;border-radius:50%; }
+.reference-wedding .waxBtn.personal-monogram { width:100px;height:100px;font-size:2rem; }
+.reference-photo-dialog { max-width:min(90vw,50rem);max-height:90svh;padding:1rem;border:1px solid #ae9970;border-radius:1rem;background:#fff; }
+.reference-photo-dialog img { display:block;max-width:100%;max-height:75svh;object-fit:contain;margin:auto; }
+.reference-photo-dialog::backdrop { background:#000a; }
+body:is([data-invitation-template="sujjad-v1"],[data-invitation-template="nabeel-v1"],[data-invitation-template="tashiq-v1"]) > .invitation-page { width:100%;padding:0 0 5rem; }
+body:is([data-invitation-template="sujjad-v1"],[data-invitation-template="nabeel-v1"],[data-invitation-template="tashiq-v1"]) > .invitation-page > .invitation-card { box-sizing:border-box;width:calc(100% - 2rem);max-width:55rem; }
+body[data-invitation-template="sujjad-v1"] { background:#0b132b;color:#f8f9fa; }
+body[data-invitation-template="sujjad-v1"] > .invitation-page > .invitation-card { background:#1c2541;border-color:#d4af37;color:#fff; }
+body[data-invitation-template="nabeel-v1"] { background:#fbeae6;color:#2c4c53; }
+body[data-invitation-template="tashiq-v1"] { background:#212529;color:#fff; }
+body[data-invitation-template="tashiq-v1"] > .invitation-page > .invitation-card { background:#212529;color:#fff; }
+.reference-wedding [data-aos] { transition:opacity .9s ease,transform .9s ease; }
+.reference-wedding [data-aos]:not(.aos-animate) { opacity:0;transform:translateY(24px); }
+.reference-wedding [data-aos="fade-right"]:not(.aos-animate) { transform:translateX(-28px); }
+.reference-wedding [data-aos="fade-left"]:not(.aos-animate) { transform:translateX(28px); }
+@media(prefers-reduced-motion:reduce) { .reference-wedding *, .reference-wedding *::before,.reference-wedding *::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; } }

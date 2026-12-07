@@ -1,0 +1,45 @@
+import {build} from 'esbuild';
+import {JSDOM} from 'jsdom';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const file=path.resolve('storage/app/christian-preview/invitation-wizard-check.mjs');
+await build({stdin:{contents:`export {default as Form} from './resources/js/admin/InvitationForm';`,resolveDir:process.cwd()},outfile:file,bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',loader:{'.css':'empty'},logLevel:'silent'});
+const dom=new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>',{url:'https://invitationhub.test/admin/invitations?new=1'});
+for(const key of ['window','document','Element','Node','HTMLElement','HTMLFormElement','HTMLInputElement','HTMLSelectElement','HTMLTextAreaElement','MutationObserver','FormData','File','Event','MouseEvent'])globalThis[key]=dom.window[key];
+globalThis.IS_REACT_ACT_ENVIRONMENT=true;
+dom.window.HTMLElement.prototype.scrollIntoView=function(){};
+globalThis.fetch=async(_url,options)=>{assert.ok(!options?.method||options.method==='GET','Next/Back must not upload or save');return new Response(JSON.stringify({data:{}}),{status:200,headers:{'Content-Type':'application/json'}})};
+window.sessionStorage.setItem('invitation-draft','old customer');window.localStorage.setItem('studio-invitation-draft','old customer');window.localStorage.setItem('other-setting','keep');
+const {createElement,act}=await import('react');const {createRoot}=await import('react-dom/client');const {Form}=await import(pathToFileURL(file));
+const values=[];let root=createRoot(document.getElementById('root'));
+const props={creating:true,busy:false,canUpload:true,choices:[{id:1,name:'Example design',versions:[{id:11,version:1,initial_sections:[]}]},{id:2,name:'Engagement design',versions:[{id:12,version:1,occasion:'Engagement',excluded_features:['parents'],initial_sections:[]}]}],content:{timezone:'Asia/Kolkata'},save:(...args)=>values.push(args),close(){}};
+await act(async()=>{root.render(createElement(Form,props));});
+const field=name=>document.querySelector(`[name="${name}"]`);
+const current=()=>Number(document.querySelector('[data-wizard-step]:not([hidden])').dataset.wizardStep);
+const click=async text=>{const button=[...document.querySelectorAll('button')].find(b=>b.textContent.startsWith(text));assert.ok(button,text);await act(async()=>button.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})));};
+assert.equal(current(),0);assert.equal(window.sessionStorage.getItem('invitation-draft'),null);assert.equal(window.localStorage.getItem('studio-invitation-draft'),null);assert.equal(window.localStorage.getItem('other-setting'),'keep');
+await click('Next:');assert.equal(current(),0);assert.ok(document.querySelector('[aria-invalid=true]'));assert.equal(values.length,0);
+async function chooseOccasion(name){
+    await act(async()=>{field('occasion').value=name;field('occasion').dispatchEvent(new Event('change',{bubbles:true}));});
+}
+assert.equal(field('template_version_id'),null);
+await chooseOccasion('Birthday Party');
+assert.equal(field('template_version_id').options.length,1);
+await click('Next:');assert.equal(current(),0);
+await chooseOccasion('Engagement');
+assert.equal(field('template_version_id').options.length,2);
+await act(async()=>{field('template_version_id').value='12';field('template_version_id').dispatchEvent(new Event('change',{bubbles:true}));});
+assert.equal(field('bride_father'),null);assert.ok(field('wedding_date').parentElement.textContent.includes('Engagement date'));
+await chooseOccasion('Wedding');
+await act(async()=>{field('template_version_id').value='11';field('template_version_id').dispatchEvent(new Event('change',{bubbles:true}));});field('bride').value='Example Bride';field('groom').value='Example Groom';
+await click('Next:');assert.equal(current(),1);await click('Next:');assert.equal(current(),1);field('wedding_date').value='2029-11-20';
+await click('Next:');assert.equal(current(),2);assert.equal(document.querySelectorAll('input[type=file]').length,3);assert.equal(values.length,0);
+await click('Next:');assert.equal(current(),3);await click('Next:');assert.equal(current(),4);assert.equal(values.length,0);
+await click('Back');assert.equal(current(),3);await click('Next:');
+await act(async()=>document.querySelector('form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+assert.equal(values.length,1);assert.equal(values[0][0].bride,'Example Bride');assert.equal(values[0][0].wedding_date,'2029-11-20');assert.equal(values[0][0].timezone,'Asia/Kolkata');assert.equal(values[0][1],11);assert.deepEqual(values[0][3],{});
+await act(async()=>root.unmount());root=createRoot(document.getElementById('root'));await act(async()=>root.render(createElement(Form,props)));assert.equal(current(),0);assert.equal(field('bride'),null);assert.equal(field('occasion').value,'');assert.equal(field('template_version_id'),null);
+await act(async()=>root.unmount());dom.window.close();
+console.log('Invitation wizard: five steps, per-step validation, Next/Back without saves/uploads, preserved in-memory values, final-only submission, optional photos and fresh reopening passed.');

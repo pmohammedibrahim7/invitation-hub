@@ -1,0 +1,25 @@
+:root { font-family: "Inter", "Segoe UI", sans-serif; color: #3e3426; background: #f7efe2; }
+body { margin: 0; }
+.invitation-page { width: min(100% - 2rem, 38rem); margin: auto; padding-block: clamp(1rem, 6vw, 4rem); }
+.invitation-fallback, .invitation-card { background: #fffbf4; border: 1px solid #dfcda9; border-radius: 0.75rem; padding: clamp(1.1rem, 5vw, 2rem); margin: 1rem auto; }
+.invitation-fallback { text-align: center; font-family: "Cormorant Garamond", Georgia, serif; }
+.invitation-preview { text-align: center; }
+.invitation-card h2 { margin-top: 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.8rem; font-weight: 500; }
+.invitation-card p { overflow-wrap: anywhere; white-space: pre-wrap; }
+.invitation-card a { color: #694313; }
+.invitation-contact { display: flex; flex-wrap: wrap; gap: 1rem; }
+.invitation-card form { display: grid; gap: 0.65rem; margin-top: 1.25rem; }
+.invitation-card label { display: grid; gap: 0.35rem; }
+.invitation-card :is(input, textarea, select, button) { box-sizing: border-box; width: 100%; font: inherit; padding: 0.65rem 0.8rem; border: 1px solid #b9a588; border-radius: 0.35rem; background: #fffdf8; color: inherit; }
+.invitation-card button { margin-top: 0.5rem; background: #694313; color: #fff; border: 0; cursor: pointer; }
+.invitation-card :focus-visible { outline: 2px solid #694313; outline-offset: 3px; }
+.invitation-errors { color: #8b2020; }
+.invitation-arabic { font-size: 1.6rem; line-height: 1.7; }
+.invitation-card li { overflow-wrap: anywhere; }
+.invitation-images { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 0.8rem; }
+.invitation-images img { display: block; width: 100%; height: auto; border-radius: 0.45rem; }
+.invitation-card audio, .invitation-card video { display: block; width: 100%; }
+.invitation-card video { border-radius: 0.45rem; background: #30291f; }
+
+/* Instructional sample text uses readable Latin typography, including within Arabic prayer slots. */
+.invitation-page [data-prayer-placeholder]{font-family:"Segoe UI",sans-serif!important;font-size:clamp(12px,2.2vw,17px)!important;line-height:1.7!important;letter-spacing:0!important;text-transform:none!important;direction:ltr!important;overflow-wrap:anywhere}.invitation-page svg [data-prayer-placeholder]{font-size:10px!important}
