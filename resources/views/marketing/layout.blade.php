@@ -64,7 +64,7 @@
                 @include('marketing.channels')
             </div>
         </footer>
-        @include('marketing.whatsapp-float', ['whatsappUrl' => $page === 'template' ? \App\Modules\Marketing\WebsiteSettings::orderUrl($template, $channels['WhatsApp'] ?? null) : ($channels['WhatsApp'] ?? null)])
+        @include('marketing.whatsapp-float', ['whatsappUrl' => $spa['whatsapp']])
         </div>
     </body>
 </html>

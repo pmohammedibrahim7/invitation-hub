@@ -72,7 +72,7 @@ final class MarketingController
             'slug' => $slug,
         ], [
             'template' => $template,
-            'image' => $template->artworkUrl('preview', 'share') ?? $template->artworkUrl('thumbnail', 'share'),
+            'image' => $template->shareArtwork(),
             'breadcrumbs' => [
                 ['name' => 'Home', 'url' => $this->url('home')],
                 ['name' => 'Templates', 'url' => $this->url('templates')],
@@ -94,7 +94,13 @@ final class MarketingController
             'countdown' => $render['countdownAt'],
             'whatsappUrl' => WebsiteSettings::orderUrl($template, WebsiteSettings::whatsappUrl()),
         ];
-        $data['spa']=PublicPage::make('demo', ['template'=>$template,'preview'=>['rendererKey'=>$version->renderer_key,'data'=>$render]], ['title'=>$template->name.' · Sample invitation','description'=>'Preview this wedding invitation.','canonical'=>route('site.demo',['slug'=>$slug]),'noindex'=>true,'image'=>rtrim(config('app.url'),'/').'/images/wedding-hero-share.jpg']);
+        $data['spa']=PublicPage::make('demo', ['template'=>$template,'preview'=>['rendererKey'=>$version->renderer_key,'data'=>$render]], [
+            'title'=>$template->name.' · Sample invitation',
+            'description'=>'Preview this '.$version->occasion().' invitation design.',
+            'canonical'=>$this->url('demo', ['slug'=>$slug]),
+            'noindex'=>true,
+            'image'=>rtrim(config('app.url'), '/').($template->shareArtwork() ?? '/images/wedding-hero-share.jpg'),
+        ]);
         if (request()->header('X-Public-Spa') === '1') { return response()->json($data['spa'])->header('X-Robots-Tag','noindex')->header('Cache-Control','private, no-store')->header('Vary','X-Public-Spa'); }
         return response()->view('marketing.demo',$data)->header('X-Robots-Tag','noindex')->header('Cache-Control','private, no-store')->header('Vary','X-Public-Spa');
     }
@@ -108,10 +114,10 @@ final class MarketingController
         $oldTemplate = $request->old('template_id');
         $selected = null;
         if (is_string($slug) && strlen($slug) <= 120) {
-            $selected = Template::query()->availableForCatalog()->where('slug', $slug)->first(['id', 'name']);
+            $selected = Template::query()->availableForCatalog()->where('slug', $slug)->first();
         } elseif ((is_int($oldTemplate) || is_string($oldTemplate))
             && preg_match('/\A[1-9][0-9]{0,17}\z/', (string) $oldTemplate)) {
-            $selected = Template::query()->availableForCatalog()->find($oldTemplate, ['id', 'name']);
+            $selected = Template::query()->availableForCatalog()->find($oldTemplate);
         }
 
         return $this->page('contact', 'Contact', 'Tell us about your wedding and the invitation you would like to create.', [], [
@@ -183,7 +189,7 @@ final class MarketingController
 
     private function cards(): Builder
     {
-        return Template::query()->availableForCatalog()->with(['category:id,name,slug', 'artwork:id,public_id', 'latestVersion']);
+        return Template::query()->availableForCatalog()->with(['category:id,name,slug', 'artwork:id,public_id,variants', 'latestVersion']);
     }
 
     private function categoryQuery(): Builder

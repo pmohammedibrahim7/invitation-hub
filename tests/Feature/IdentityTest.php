@@ -684,6 +684,9 @@ final class IdentityTest extends TestCase
 
         $this->putJson($base.'/templates/'.$templateId.'/media/thumbnail', ['assets' => [$key]])->assertOk();
         $this->get('/template-art/royal-gold/thumbnail/'.$key.'/thumb')->assertOk();
+        $templateShareImage = rtrim(config('app.url'), '/').'/template-art/royal-gold/thumbnail/'.$key.'/share';
+        $this->get('/templates/royal-gold/demo')->assertOk()
+            ->assertSee('property="og:image" content="'.$templateShareImage.'"', false);
         $social = $base.'/invitations/'.$id.'/media/social';
         $shareImage = $public.'/media/social/'.$key.'/share';
         $this->putJson($social, ['revision' => 11, 'assets' => [$key]])->assertOk();
@@ -1202,7 +1205,7 @@ final class IdentityTest extends TestCase
         self::assertStringContainsString('Zebra 00',$csv);self::assertStringContainsString('Zebra 30',$csv);self::assertStringContainsString("'=SUM(1,2)",$csv);
         $this->artisan('catalog:install-templates',['keys'=>['garden-muslim-v1','romantic-christian-v1']])->assertSuccessful();
         $template=\App\Modules\Catalog\Infrastructure\Template::query()->where('slug','garden-muslim')->sole();$template->update(['active'=>false]);
-        $this->getJson('/api/v1/admin/templates/'.$template->id)->assertOk()->assertJsonPath('data.thumbnail_url','/images/templates/garden-muslim-v1.webp');
+        $this->getJson('/api/v1/admin/templates/'.$template->id)->assertOk()->assertJsonPath('data.thumbnail_url','/images/catalog-covers/garden-muslim-v1.webp');
         $this->get('/admin/templates/'.$template->id)->assertOk()->assertHeader('X-Robots-Tag','noindex');
         $this->get('/admin/templates/'.$template->id.'/edit')->assertOk();
         $this->get('/admin/templates/'.$template->id.'/preview')->assertOk()->assertHeader('X-Robots-Tag','noindex')->assertSee('garden-muslim-v1');
@@ -1251,9 +1254,19 @@ final class IdentityTest extends TestCase
         $this->getJson('/sitemap',['X-Public-Spa'=>'1'])->assertOk()->assertJsonPath('page','directory');
         $page=$this->get('/templates/garden-muslim')->assertOk()->assertSee('rel="canonical"',false)->assertSee('og:image',false);
         self::assertSame('CreativeWork',$page->viewData('schema')['mainEntity']['@type']);
-        self::assertStringContainsString('/images/templates/garden-muslim-v1.webp',$page->viewData('shareImage'));
-        $this->get('/invite/'.$private->public_id)->assertHeader('X-Robots-Tag','noindex');
+        $shareImage = rtrim(config('app.url'), '/').'/images/social-covers/garden-muslim-v1.jpg';
+        self::assertSame($shareImage, $page->viewData('shareImage'));
+        $this->get('/templates/garden-muslim/demo')->assertOk()->assertHeader('X-Robots-Tag', 'noindex')
+            ->assertSee('property="og:image" content="'.$shareImage.'"', false)
+            ->assertSee('name="twitter:image" content="'.$shareImage.'"', false);
+        $this->get('/templates')->assertOk()
+            ->assertSee('target="_blank" rel="noopener noreferrer"', false)
+            ->assertSee('Preview template');
+        $this->get('/invite/'.$private->public_id)->assertHeader('X-Robots-Tag','noindex')
+            ->assertSee('property="og:image" content="'.$shareImage.'"', false);
         $template->update(['active'=>false]);
+        $this->get('/invite/'.$private->public_id)->assertOk()
+            ->assertSee('property="og:image" content="'.$shareImage.'"', false);
         self::assertStringNotContainsString('/templates/garden-muslim',$this->get('/sitemap.xml')->streamedContent());
         $this->get('/sitemap')->assertDontSee('Embroidered Garden');
         $this->get('/robots.txt')->assertOk()->assertSee('Sitemap:');

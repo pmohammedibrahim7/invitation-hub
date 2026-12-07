@@ -67,15 +67,28 @@ final class Template extends Model
 
     public function artworkUrl(string $slot, string $variant = 'main'): ?string
     {
-        $asset = $this->artwork->first(fn (MediaAsset $item) => $item->pivot->slot === $slot);
+        return $this->uploadedArtworkUrl($slot, $variant) ?? $this->builtInArtwork($variant);
+    }
+
+    public function shareArtwork(): ?string
+    {
+        return $this->uploadedArtworkUrl('preview', 'share')
+            ?? $this->uploadedArtworkUrl('thumbnail', 'share')
+            ?? $this->latestVersion?->shareArtwork();
+    }
+
+    private function uploadedArtworkUrl(string $slot, string $variant): ?string
+    {
+        $asset = $this->artwork->first(fn (MediaAsset $item) => $item->pivot->slot === $slot && isset($item->variants[$variant]));
 
         return $asset ? route('template.media', [
             'slug' => $this->slug, 'slot' => $slot, 'asset' => $asset->public_id, 'variant' => $variant,
-        ], false) : $this->builtInArtwork($variant);
+        ], false) : null;
     }
 
     private function builtInArtwork(string $variant): ?string
     {
+        if ($variant === 'share') return $this->latestVersion?->shareArtwork();
         $key = $this->latestVersion?->renderer_key;
         if (! is_string($key) || ! preg_match('/\A[a-z0-9-]+\z/', $key)) return null;
         if ($variant === 'thumb') {
@@ -84,7 +97,7 @@ final class Template extends Model
                 if (is_file(public_path($cover))) return '/'.$cover;
             }
         }
-        foreach (($variant==='share'?['webp','jpg','png']:['webp','jpg','png','svg']) as $extension) {
+        foreach (['webp','jpg','png','svg'] as $extension) {
             $path = 'images/templates/'.$key.'.'.$extension;
             if (is_file(public_path($path))) return '/'.$path;
         }

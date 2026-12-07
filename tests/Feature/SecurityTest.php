@@ -36,6 +36,9 @@ final class SecurityTest extends TestCase
             self::assertStringContainsString($card['name'],$query['text']);self::assertStringContainsString('('.$card['slug'].')',$query['text']);self::assertStringContainsString('/templates/'.$card['slug'].'/demo',$query['text']);
         }
         self::assertCount(2,array_unique($urls));
+        $card = $home['templates'][0];
+        $this->get('/contact?template='.$card['slug'], ['X-Public-Spa'=>'1'])->assertOk()
+            ->assertJsonPath('whatsapp', $card['orderUrl']);
         $this->get('/contact')->assertOk()->assertSee('class="instagram-float"',false)->assertSee($settings['instagram_dm_url']);
         foreach(['javascript:alert(1)','https://ig.me.evil.com/m/test','https://ig.me@evil.com/m/test','https://ig.me/m/test?redirect=https://evil.com','http://ig.me/m/test'] as $url){
             $this->putJson('/api/v1/admin/settings/business',['instagram_dm_url'=>$url])->assertUnprocessable()->assertJsonValidationErrors('instagram_dm_url');

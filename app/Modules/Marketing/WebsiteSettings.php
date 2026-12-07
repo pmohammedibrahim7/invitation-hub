@@ -64,7 +64,7 @@ final class WebsiteSettings
     public static function orderUrl(\App\Modules\Catalog\Infrastructure\Template $template, ?string $baseUrl): ?string
     {
         if ($baseUrl === null) { return null; }
-        $preview=route('site.demo', ['slug'=>$template->slug]);
+        $preview=rtrim(config('app.url'), '/').route('site.demo', ['slug'=>$template->slug], false);
         $message=strtr(self::contactSettings()['whatsapp_template_message'],[
             '{template_name}'=>$template->name,'{template_slug}'=>$template->slug,
             '{price}'=>$template->price_display,'{preview_url}'=>$preview,
@@ -72,7 +72,7 @@ final class WebsiteSettings
         // Always retain an unambiguous design reference even when the greeting is customised.
         $message .= "\nDesign: {$template->name} ({$template->slug})";
         if (filled($template->price_text)) { $message .= "\nPrice: {$template->price_display}"; }
-        $message .= "\nPreview: ".$preview;
+        if (! str_contains($message, $preview)) { $message .= "\nPreview: ".$preview; }
         return strtok($baseUrl,'?').'?text='.rawurlencode($message);
     }
 

@@ -108,9 +108,13 @@ final class PublicInvitationController
         }
         $mediaUrl = fn (string $slot, $asset, string $variant) => $this->attachments->guestUrl($invitation, $slot, $asset, $variant, $preview);
         $shareAsset = $media['social'][0] ?? null;
-        $shareImage = ! $preview && $sharing['mode'] === 'custom' && isset($shareAsset?->variants['share'])
-            ? rtrim(config('app.url'), '/').$mediaUrl('social', $shareAsset, 'share')
-            : null;
+        $shareImage = null;
+        if (! $preview) {
+            $artwork = $sharing['mode'] === 'custom' && isset($shareAsset?->variants['share'])
+                ? $mediaUrl('social', $shareAsset, 'share')
+                : $version->shareArtwork();
+            $shareImage = rtrim(config('app.url'), '/').($artwork ?? '/images/wedding-hero-share.jpg');
+        }
         [$shareTitle, $shareDescription] = match ($sharing['mode']) {
             'generic' => [$version->occasion().' invitation', $version->occasion()==='Wedding' ? 'You are invited to a wedding.' : 'You are invited to celebrate with us.'],
             'custom' => [$sharing['title'], $sharing['description'] ?? ''],

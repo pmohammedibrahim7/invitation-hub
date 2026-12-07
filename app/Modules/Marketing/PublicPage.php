@@ -9,6 +9,7 @@ final class PublicPage
     public static function make(string $page, array $data, array $meta): array
     {
         $whatsapp = WebsiteSettings::whatsappUrl();
+        $enquiryTemplate = ($data['selectedCard'] ?? null) ? null : ($data['selected'] ?? $data['template'] ?? null);
         $card = static fn (Template $template) => [
             'id'=>$template->id, 'name'=>$template->name, 'slug'=>$template->slug,
             'category'=>$template->category->name, 'categorySlug'=>$template->category->slug,
@@ -39,7 +40,7 @@ final class PublicPage
             'cardsEnabled'=>\App\Modules\Cards\CardAvailability::enabled(),
             'cardReligions'=>$data['cardReligions']??[], 'cardDesigns'=>$data['cardDesigns']??[], 'cardDesign'=>$data['cardDesign']??null,'cardFormats'=>$data['cardFormats']??[], 'selectedCard'=>isset($data['selectedCard'])?['id'=>$data['selectedCard']->id,'name'=>$data['selectedCard']->name]:null,
             'testimonials'=>collect($data['testimonials']??[])->values()->all(),'sitemapLinks'=>$data['sitemapLinks']??[],
-            'business'=>WebsiteSettings::profile(),'page'=>$page,'brand'=>WebsiteSettings::profile()['business_name'],'whatsapp'=>$whatsapp,'instagram'=>WebsiteSettings::instagramUrl(),'categories'=>$categories,
+            'business'=>WebsiteSettings::profile(),'page'=>$page,'brand'=>WebsiteSettings::profile()['business_name'],'whatsapp'=>$enquiryTemplate ? WebsiteSettings::orderUrl($enquiryTemplate, $whatsapp) : $whatsapp,'instagram'=>WebsiteSettings::instagramUrl(),'categories'=>$categories,
             'templates'=>$templates->map($card)->values()->all(),
             'pagination'=>isset($data['templates']) ? ['page'=>$data['templates']->currentPage(),'last'=>$data['templates']->lastPage(),'total'=>$data['templates']->total()] : null,
             'category'=>$data['category']->name ?? null,

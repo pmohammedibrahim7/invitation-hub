@@ -10,11 +10,12 @@
         </div>
         <div class="site-template-label">
             <div><h3>{{ $template->name }}</h3><p>{{ $template->category->name }}</p>
-                @if($showcase ?? false)<p class="site-text-link">Open invitation website</p>@endif
             </div>
             <span aria-hidden="true">↗</span>
         </div>
     </a>
+    <a class="site-text-link" href="{{ route('site.demo', ['slug' => $template->slug]) }}" target="_blank" rel="noopener noreferrer"
+        aria-label="Preview template {{ $template->name }} (opens in a new tab)">Preview template</a>
     @include('marketing.template-order')
 </article>
 
