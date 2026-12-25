@@ -72,8 +72,8 @@
 .royal-site .sp-card-info h3 { font:600 var(--card-title-size)/1.25 var(--serif); }
 .royal-site .sp-card-info > .template-price { max-width:100%; margin-top:auto; font-size:1rem; }
 .royal-site .sp-card-actions { display:flex; flex-wrap:wrap; gap:8px; margin:0 clamp(12px,2vw,22px) 18px; padding:12px 0 0; border-top:1px solid var(--sp-line); }
-.royal-site .sp-card-actions a { flex:1 1 auto; width:max-content; max-width:100%; min-width:0; padding:8px 12px; background:white; border:1px solid #c8a45d; border-radius:999px; color:#1f1b15; }
-.royal-site .sp-card-actions a:last-child { color:white; background:#0d4f3c; border-color:#0d4f3c; }
+.royal-site .sp-card-actions :is(a,button) { flex:1 1 auto; width:max-content; max-width:100%; min-width:0; padding:8px 12px; background:white; border:1px solid #c8a45d; border-radius:999px; color:#1f1b15; }
+.royal-site .sp-card-actions :is(a,button):last-child { color:white; background:#0d4f3c; border-color:#0d4f3c; }
 .royal-site .royal-gallery.template-carousel-track {
     position:relative;
     grid-template-columns:none;
@@ -153,13 +153,13 @@
 .royal-site .atelier-inquiry>div>p,.royal-site .atelier-inquiry .sp-text-link { color:var(--ivory); }
 .atelier-inquiry .royal-gold { margin:0 0 14px; width:fit-content; }
 .royal-site .atelier-inquiry>div>p { font-size:var(--body-size); line-height:1.55; margin:clamp(12px,2vw,22px) 0; }
-.royal-site :is(.royal-gold,.atelier-chat,.sp-button,.sp-card-actions a,.atelier-seal button,.royal-tabs button) {
+.royal-site :is(.royal-gold,.atelier-chat,.sp-button,.sp-card-actions :is(a,button),.atelier-seal button,.royal-tabs button) {
     font-size:var(--action-size); line-height:1.25; max-width:100%; text-align:center;
     overflow-wrap:anywhere; box-sizing:border-box;
 }
 .royal-site :is(.royal-gold,.atelier-chat,.sp-button) { padding:clamp(9px,1vw,13px) clamp(14px,1.7vw,24px); min-height:40px; }
-.royal-site :is(.royal-gold,.atelier-chat,.sp-button,.sp-card-actions a)>svg { flex:none; width:1.12em; height:1.12em; }
-.royal-site .sp-card-actions a { min-height:38px; }
+.royal-site :is(.royal-gold,.atelier-chat,.sp-button,.sp-card-actions :is(a,button))>svg { flex:none; width:1.12em; height:1.12em; }
+.royal-site .sp-card-actions :is(a,button) { min-height:38px; }
 .royal-site :is(.sp-section-heading,.sp-contact,.sp-detail,.sp-sitemap)>h1,
 .royal-site .sp-contact>div>h1,.royal-site .sp-detail>div>h1 { font-size:clamp(2rem,1.4rem + 3vw,4rem); }
 .atelier-inquiry .royal-gold svg { width:18px; }.atelier-inquiry .sp-text-link { display:block; width:fit-content; }

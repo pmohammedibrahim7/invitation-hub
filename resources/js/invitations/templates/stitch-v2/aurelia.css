@@ -1,0 +1,137 @@
+@scope (.stitch-aurelia) {
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+
+    /* Luxury 3D & Continuous Animation System */
+    .perspective-stage {
+      perspective: 1200px;
+    }
+
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -14px, 12px) rotate(2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+      50% { transform: translate3d(0, 12px, 8px) rotate(-2.5deg); }
+    }
+
+    @keyframes swayLantern {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes petalFall1 {
+      0% { transform: translate3d(0, -10%, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% { transform: translate3d(28px, 972px, 40px) rotateX(180deg) rotateY(140deg) rotateZ(220deg); opacity: 0; }
+    }
+
+    @keyframes petalFall2 {
+      0% { transform: translate3d(0, -10%, 0) rotateX(20deg) rotateY(0deg) rotateZ(45deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translate3d(-34px, 972px, 20px) rotateX(240deg) rotateY(-120deg) rotateZ(-180deg); opacity: 0; }
+    }
+
+    @keyframes particleDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(0.9); opacity: 0.25; }
+      50% { transform: translate3d(10px, -24px, 20px) scale(1.25); opacity: 0.85; }
+    }
+
+    @keyframes rotateMandala {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.03); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes rayShimmer {
+      0%, 100% { opacity: 0.35; transform: translate3d(-4%, 0, 0) rotate(-14deg); }
+      50% { opacity: 0.65; transform: translate3d(4%, 0, 0) rotate(-12deg); }
+    }
+
+    @keyframes ringOrbit {
+      0%, 100% { transform: translate3d(0, 0, 16px) rotateY(-8deg) rotateX(4deg); }
+      50% { transform: translate3d(0, -8px, 28px) rotateY(10deg) rotateX(-4deg); }
+    }
+
+    @keyframes calligraphyReveal {
+      0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); filter: blur(4px); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+    }
+
+    .anim-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+    .anim-float-reverse { animation: floatReverse 8.5s ease-in-out infinite; }
+    .anim-sway { transform-origin: top center; animation: swayLantern 5.5s ease-in-out infinite; }
+    .anim-sway-delayed { transform-origin: top center; animation: swayLantern 6.5s ease-in-out 1.2s infinite; }
+    .anim-mandala { animation: rotateMandala 60s linear infinite; }
+    .anim-ray { animation: rayShimmer 9s ease-in-out infinite; }
+    .anim-ring-3d { animation: ringOrbit 6s ease-in-out infinite; }
+    .anim-calligraphy { animation: calligraphyReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .petal-1 { animation: petalFall1 14s linear infinite; }
+    .petal-2 { animation: petalFall2 18s linear 3s infinite; }
+    .petal-3 { animation: petalFall1 16s linear 7s infinite; }
+    .petal-4 { animation: petalFall2 20s linear 10s infinite; }
+
+    .sparkle-1 { animation: particleDrift 5s ease-in-out infinite; }
+    .sparkle-2 { animation: particleDrift 6.5s ease-in-out 1.5s infinite; }
+    .sparkle-3 { animation: particleDrift 7.5s ease-in-out 3s infinite; }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Warm Luxury Shadows */
+    .shadow-champagne {
+      box-shadow: 0 18px 42px -12px rgba(140, 101, 8, 0.16), 0 4px 14px -4px rgba(140, 101, 8, 0.08);
+    }
+    .shadow-gold-glow {
+      box-shadow: 0 12px 32px -6px rgba(241, 191, 96, 0.32);
+    }
+
+    /* Islamic Arch Clip */
+    .arch-frame {
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+
+    .font-arabic {
+      font-family: 'Amiri', serif;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float-slow, .anim-float-reverse, .anim-sway, .anim-sway-delayed,
+      .anim-mandala, .anim-ray, .anim-ring-3d, .petal-1, .petal-2, .petal-3, .petal-4,
+      .sparkle-1, .sparkle-2, .sparkle-3 {
+        animation: none !important;
+      }
+      .reveal-section.is-pending {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  
+}

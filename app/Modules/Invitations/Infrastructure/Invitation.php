@@ -46,6 +46,23 @@ final class Invitation extends Model
         return $expiry!==null&&!$expiry->isFuture();
     }
 
+    public function excludedFeatures(): array
+    {
+        $excluded = $this->templateVersion->defaults['excluded_features'] ?? [];
+        // New invitations can use the shared guest form even on older contact-only designs.
+        if (($this->content['rsvp']['form'] ?? false) && filled($this->content['response_email'] ?? null)) {
+            return array_diff($excluded, ['rsvp']);
+        }
+        return $excluded;
+    }
+
+    public function rsvpFormEnabled(): bool
+    {
+        return (app(\App\Modules\Invitations\Domain\SectionCatalog::class)->constrainFeatures($this->content['sections'] ?? [], ['rsvp'=>true], $this->excludedFeatures())['rsvp'] ?? false)
+            && ($this->content['rsvp']['form'] ?? false)
+            && app(\App\Modules\Features\FeatureFlags::class)->enabled(\App\Modules\Features\Feature::Rsvp, $this->templateVersion->template_id, $this->id);
+    }
+
     public function publicUrl(): string
     {
         return rtrim(config('app.url'), '/').route('invitation.show', ['publicId' => $this->public_id], false);

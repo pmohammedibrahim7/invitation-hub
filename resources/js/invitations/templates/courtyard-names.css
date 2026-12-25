@@ -1,0 +1,57 @@
+:is([data-invitation-template="courtyard-study-v4"], [data-invitation-template="sunrise-courtyard-v2"]) > .invitation-page {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.courtyard-dawn-theme .pl-gate.pl-lit:has(.courtyard-names) {
+    transition: opacity .8s 5.98s;
+}
+
+.courtyard-names {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 15svh 6vw 0;
+    color: #fff3d9;
+    background: linear-gradient(transparent 10%, #241105ab 48%, #241105bd 78%, #24110555);
+    text-align: center;
+    font: 500 min(15vw, 12svh, 116px)/1.04 'Cormorant Garamond Variable', serif;
+    text-shadow: 0 3px 22px #251206;
+    pointer-events: none;
+    animation: courtyard-shade .75s 2.85s both;
+}
+
+.courtyard-names span {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    text-wrap: balance;
+    animation: courtyard-signature .85s 3.05s both;
+}
+.courtyard-names span:last-child { animation-delay: 3.65s }
+.courtyard-names i {
+    display: flex;
+    align-items: center;
+    gap: .45em;
+    font-size: .55em;
+    color: #ffdd97;
+    margin-block: .19em;
+    animation: courtyard-signature .8s 3.35s both;
+}
+.courtyard-names i::before, .courtyard-names i::after {
+    content: "";
+    width: min(17vw, 130px);
+    height: 1px;
+    background: linear-gradient(to right, transparent, currentColor);
+}
+.courtyard-names i::after { transform: scaleX(-1) }
+@keyframes courtyard-shade {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+@keyframes courtyard-signature {
+    from { opacity: 0; transform: translateY(.32em); filter: blur(5px) }
+    to { opacity: 1; transform: translateY(0); filter: blur(0) }
+}

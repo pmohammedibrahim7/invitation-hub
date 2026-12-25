@@ -13,10 +13,8 @@ const actions = {
 function Decoration({intro,initials}: {intro: Intro; initials: string}) {
     if (intro==='wax-seal') return <span className="cinematic-envelope" aria-hidden="true">
         <span className="cinematic-envelope-back"/>
-        <span className="cinematic-letter"><Gem size={21}/><strong>{initials}</strong></span>
-        <span className="cinematic-flap"/>
-        <span className="cinematic-envelope-pocket"/>
-        <span className="cinematic-seal"><FlowerSeal/></span>
+        <span className="cinematic-envelope-caption">{initials}<small>Tap seal to unfold</small></span>
+        <span className="cinematic-flap"><span className="cinematic-seal">{initials}</span></span>
     </span>;
     if (intro==='floral-door') return <span className="cinematic-door-frame" aria-hidden="true">
         <span className="cinematic-door-leaf is-left"><i/><b/></span>
@@ -30,13 +28,6 @@ function Decoration({intro,initials}: {intro: Intro; initials: string}) {
         <span className="cinematic-seal"><Sparkles size={24}/></span>
     </span>;
     return <span className="cinematic-crest" aria-hidden="true"><Gem size={32}/><strong>{initials}</strong></span>;
-}
-
-function FlowerSeal() {
-    return <svg viewBox="0 0 48 48" width="36" height="36" fill="none" stroke="currentColor" aria-hidden="true">
-        <path d="M24 12c6-11 17 0 9 6 12 0 12 13 1 13 7 8-5 16-10 6-6 10-17 2-10-6-11 0-11-13 1-13-8-6 3-17 9-6Z"/>
-        <circle cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="21" opacity=".5"/>
-    </svg>;
 }
 
 export default function CinematicGate({dialog,intro,couple,initials,date,invocation,opening,open,skip,particles}: {

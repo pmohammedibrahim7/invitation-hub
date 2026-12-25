@@ -1,0 +1,78 @@
+:is([data-invitation-template="courtyard-study-v5"], [data-invitation-template="sunrise-courtyard-v3"]) > .invitation-page {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.courtyard-motion :is(.pl-events, .pl-footer) {
+    position: relative;
+    isolation: isolate;
+    clip-path: inset(0);
+}
+
+.courtyard-motion :is(.pl-events, .pl-footer)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(#211007b8, #32180f91 48%, #1c0b06ce),
+        var(--pl-image) center / cover no-repeat;
+}
+
+.courtyard-flowers {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 12;
+}
+
+.courtyard-flowers i {
+    position: absolute;
+    top: -30px;
+    aspect-ratio: 1;
+    background: center / contain no-repeat url('/images/templates/royal-jasmine/flower-jasmine.webp');
+    animation: courtyard-fall linear infinite;
+}
+
+.courtyard-flowers i:nth-child(even) {
+    background-image: url('/images/templates/royal-jasmine/flower-petal.webp');
+}
+
+@keyframes courtyard-fall {
+    0% { opacity: 0; transform: translate(0,0) rotate(0deg) }
+    14% { opacity: .68 }
+    45% { transform: translate(var(--drift),46dvh) rotate(155deg) }
+    85% { opacity: .5 }
+    100% { opacity: 0; transform: translate(0,calc(100dvh + 60px)) rotate(340deg) }
+}
+
+.courtyard-progress {
+    position: fixed;
+    top: 50%;
+    right: max(10px, env(safe-area-inset-right));
+    width: clamp(92px, 24svh, 210px);
+    height: 4px;
+    transform-origin: right center;
+    transform: translateY(-50%) rotate(90deg) translateX(50%);
+    appearance: none;
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #39211477;
+    box-shadow: 0 0 0 1px #ffebbe88, 0 1px 6px #26150544;
+    pointer-events: none;
+    z-index: 14;
+}
+.courtyard-progress::-webkit-progress-bar { background: transparent }
+.courtyard-progress::-webkit-progress-value { background: linear-gradient(90deg,#bd802d,#ffe099) }
+.courtyard-progress::-moz-progress-bar { background: linear-gradient(90deg,#bd802d,#ffe099) }
+
+@media (max-width: 640px) {
+    .courtyard-flowers i:nth-child(n+9) { display:none }
+}
+@media (prefers-reduced-motion: reduce) {
+    .courtyard-flowers { display:none }
+    .courtyard-motion :is(.pl-events, .pl-footer)::before { position:absolute }
+}

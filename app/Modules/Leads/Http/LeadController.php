@@ -54,13 +54,47 @@ final class LeadController
 
     public function inquire(LeadRequest $request): Response
     {
-        Lead::query()->create($request->safe()->except('privacy_consent') + ['source' => 'website', 'privacy_notice_version'=>\App\Modules\Marketing\WebsiteSettings::noticeVersion(), 'privacy_consented_at'=>now()]);
+        $flow = $request->route('flow');
+        $key = 'callback_flows.'.$flow;
+        if ($flow && $request->session()->has($key)) {
+            return $this->privateJson(['message' => 'Callback requested.']);
+        }
+
+        $lead = Lead::query()->create($request->safe()->except('privacy_consent') + ['source' => 'website', 'privacy_notice_version'=>\App\Modules\Marketing\WebsiteSettings::noticeVersion(), 'privacy_consented_at'=>now()]);
+
+        if ($flow) {
+            $request->session()->put($key, ['id' => $lead->id, 'revision' => $lead->revision, 'expires' => now()->addHour()->timestamp]);
+        }
 
         if ($request->routeIs('site.inquiry') && ! $request->expectsJson()) {
             return redirect()->route('site.contact', [], 303)->with('inquiry_received', true);
         }
 
         return $this->privateJson(['message' => 'Inquiry received.'], 201);
+    }
+
+    public function inquiryDetails(Request $request, string $flow): JsonResponse
+    {
+        $key = 'callback_flows.'.$flow;
+        $grant = $request->session()->get($key);
+        abort_unless($grant && $grant['expires'] > time(), 404, 'Your callback request was saved. The time to add details has ended.');
+
+        $data = $request->validate([
+            'wedding_date' => ['sometimes','nullable','date_format:Y-m-d','after_or_equal:'.now('Asia/Kolkata')->toDateString(),'before_or_equal:9999-12-31'],
+            'email' => ['sometimes','nullable','email','max:254'],
+            'whatsapp' => ['sometimes','nullable','string','max:24','regex:/\A\+?[0-9][0-9 .()-]*[0-9]\z/'],
+            'interested_template' => ['sometimes','nullable','string','max:160'],
+            'message' => ['sometimes','nullable','string','max:4000'],
+        ]);
+        $data = array_filter($data, fn ($value) => $value !== null);
+        if ($data) {
+            $updated = Lead::query()->whereKey($grant['id'])->where('revision', $grant['revision'])
+                ->where('source','website')->where('status',LeadStatus::New->value)
+                ->update($data + ['revision' => $grant['revision'] + 1]);
+            abort_unless($updated, 409, 'Your callback request is already being handled. You can share further details when we contact you.');
+            $request->session()->put($key.'.revision', $grant['revision'] + 1);
+        }
+        return $this->privateJson(['message'=>'Inquiry details received.']);
     }
 
     public function update(LeadRequest $request, int $lead): Response

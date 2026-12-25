@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 final class ConfigurationController
 {
     public const FIELDS=[
-        'business'=>['whatsapp','whatsapp_message','whatsapp_template_message','instagram_dm_url','business_name','business_place','business_phone','business_email'],
+        'business'=>['whatsapp','whatsapp_message','whatsapp_template_message','instagram_dm_url','business_name','business_place','business_phone','business_email','meta_pixel_id'],
         'privacy'=>['privacy_email','privacy_policy','terms_policy'],
         'maintenance'=>['wedding_cleanup_enabled'],
     ];

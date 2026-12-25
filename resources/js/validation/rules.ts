@@ -42,11 +42,13 @@ export function validateField(f:FieldRule):string|undefined{
   if(f.min&&n<Number(f.min)||f.max&&n>Number(f.max))return `${label} is outside the allowed range${f.min?' (minimum '+f.min:''}${f.max?(f.min?', maximum ':' (maximum ')+f.max:''}${f.min||f.max?')':''}.`;
  }
  const leaf=f.key.split('.').at(-1);
+ if(f.rule==='callback-phone'&&!/^\d{7,15}$/.test(value.replace(/\D/g,'')))return 'Enter a mobile number with 7 to 15 digits.';
  if(f.type==='tel'&&!/^\+?[0-9][0-9 .()-]*[0-9]$/.test(value))return 'Enter a phone number using digits and an optional country code.';
  if(f.rule==='e164'&&!/^\+[1-9][0-9]{6,14}$/.test(value))return 'Use international format, such as +919876543210.';
  if(leaf==='timezone'){try{new Intl.DateTimeFormat('en',{timeZone:value})}catch{return 'Enter a valid IANA time zone, such as Asia/Kolkata.'}}
  if((leaf==='map_url'||f.rule==='maps')&&!googleMaps(value))return 'Use an HTTPS Google Maps link.';
  if(f.rule==='instagram-dm'&&!/^https:\/\/(?:ig\.me\/m\/|(?:www\.)?instagram\.com\/)[A-Za-z0-9_][A-Za-z0-9_.]{0,29}\/?$/.test(value))return 'Use https://www.instagram.com/yourusername/ or https://ig.me/m/yourusername.';
+ if(f.rule==='meta-pixel-id'&&!/^\d{5,20}$/.test(value)&&!/fbq\s*\(\s*(['"])init\1\s*,\s*(['"])(\d{5,20})\2\s*\)/i.test(value))return 'Enter a 5–20 digit Meta Pixel ID or paste Meta’s standard Pixel code.';
  if(f.type==='url'||f.rule==='https'){
   if(!publicHttps(value))return 'Use an HTTPS link to a public website without credentials or a custom port.';
  }

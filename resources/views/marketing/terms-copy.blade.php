@@ -8,6 +8,8 @@
 <h2>Prices, payments and changes</h2>
 <p>Catalog prices are shown in Indian rupees. A “from” price or indicative price may vary with the work requested. We will confirm the total payable amount, applicable taxes and any additional charges before you accept an order. Payment is arranged through the channels confirmed for that order; the website does not collect card details. Never send payment passwords, OTPs or card information through inquiry or RSVP forms.</p>
 <p>Delivery depends on receiving the required content and approvals. Changes beyond the agreed scope may require a revised quote and timing, which should be agreed before additional work. Browser settings can affect music autoplay, animations and embedded services.</p>
+<h2>Venue maps</h2>
+<p>Invitation previews and published invitations can display an event location using Google Maps. When a map loads, your browser connects directly to Google and sends the venue query and connection information, including your IP address. Google may use cookies as described in <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google’s privacy policy</a>.</p>
 <h2>Information you provide</h2>
 <p>Provide accurate names, event dates, time zones, venues, map links and contact details. Obtain permission to publish other people’s information, photos, videos and music. Review the preview carefully before approving and sharing it. Tell us promptly about corrections; changes cannot recall copies already saved or shared by recipients. Do not supply children’s personal details, identity documents or sensitive financial information.</p>
 <h2>Sharing, privacy and hosting duration</h2>

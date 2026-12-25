@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react';
-import {CalendarDays, ChevronDown, Flower2, Gem, MapPin, Pause, Play, RotateCcw, Sparkles} from 'lucide-react';
+import {CalendarDays, ChevronDown, Flower2, Gem, MapPin, Sparkles} from 'lucide-react';
 import ExternalFrame from '../../../privacy/ExternalFrame';
 import {SectionHeading} from '../../SectionHeading';
 import {MusicButton} from '../../MusicButton';
@@ -96,11 +96,9 @@ function Ambient({burst = false}: {burst?: boolean}) {
 
 export default function CinematicInvitation({data,intro,collection}: {data: InvitationRenderData; intro: Intro; collection: Collection}) {
     const [gate,setGate] = useState<'sealed'|'opening'|'opened'>(data.embedded?'opened':'sealed');
-    const [playing,setPlaying] = useState(false);
     const [celebrating,setCelebrating] = useState(false);
     const heading = useRef<HTMLHeadingElement>(null);
     const dialog = useRef<HTMLDialogElement>(null);
-    const replay = useRef<HTMLButtonElement>(null);
     const sections = data.sections ?? [];
     const hero = sections.find(section=>section.type==='hero');
     const prayer = sections.find(section=>section.type==='bismillah');
@@ -125,7 +123,7 @@ export default function CinematicInvitation({data,intro,collection}: {data: Invi
     function enter() {
         dialog.current?.close();
         setGate('opened');
-        requestAnimationFrame(()=>{ (heading.current ?? replay.current)?.focus({preventScroll:true}); });
+        requestAnimationFrame(()=>{ heading.current?.focus({preventScroll:true}); });
     }
 
     useEffect(() => {
@@ -146,33 +144,6 @@ export default function CinematicInvitation({data,intro,collection}: {data: Invi
         const timer = window.setTimeout(()=>setCelebrating(false), 2400);
         return () => window.clearTimeout(timer);
     }, [celebrating]);
-
-    useEffect(() => {
-        if (!playing) return;
-        let frame = 0;
-        let last = performance.now();
-        let position = window.scrollY;
-        const stop = () => setPlaying(false);
-        const stopOnInteraction = (event: Event) => {
-            if (event.target instanceof Element && event.target.closest('.cinematic-film,.cinematic-stop-film')) return;
-            stop();
-        };
-        function advance(now: number) {
-            const bottom = document.documentElement.scrollHeight - window.innerHeight;
-            position = Math.min(bottom, position + Math.min(now-last, 50) * .063);
-            last = now;
-            window.scrollTo({top:position, behavior:'instant'});
-            if (position >= bottom - 1) { stop(); return; }
-            frame = requestAnimationFrame(advance);
-        }
-        const interactions = ['wheel','touchstart','keydown','pointerdown'];
-        for (const event of interactions) window.addEventListener(event, stopOnInteraction, {passive:true});
-        frame = requestAnimationFrame(advance);
-        return () => {
-            cancelAnimationFrame(frame);
-            for (const event of interactions) window.removeEventListener(event, stopOnInteraction);
-        };
-    }, [playing]);
 
     function chapter(section: Section) {
         if (section.type === 'hero') return <section className="cinematic-hero" key={section.id}>
@@ -231,13 +202,8 @@ export default function CinematicInvitation({data,intro,collection}: {data: Invi
             <span>{initials}</span>
             <div>
                 {venueSection&&(locations.length>0||data.mapUrl&&data.venue)&&<a href="#cinematic-venue">Venues</a>}
-                <button type="button" onClick={()=>setPlaying(value=>!value)} aria-pressed={playing} className="cinematic-film">
-                    {playing?<Pause size={15} aria-hidden="true"/>:<Play size={15} aria-hidden="true"/>}{playing?'Pause film':'Play film'}
-                </button>
-                <button type="button" ref={replay} aria-label="Replay invitation opening" onClick={()=>{setPlaying(false);setGate('sealed')}}><RotateCcw size={16} aria-hidden="true"/></button>
             </div>
         </nav>}
-        {playing&&<button className="cinematic-stop-film" type="button" onClick={()=>setPlaying(false)}><Pause size={16} aria-hidden="true"/>Pause film</button>}
         {!hero&&<h1 className="cinematic-plain-heading" ref={heading} tabIndex={-1}>{couple}</h1>}
         <div className="cinematic-content">
             {sections.map(section=>section.id===venueSection?.id?<div key={section.id} id="cinematic-venue">{chapter(section)}</div>:chapter(section))}

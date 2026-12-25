@@ -21,6 +21,7 @@ final class SectionCatalog
         $event = [
             $text('title', 'Event name', max: 160),
             ['name' => 'date', 'label' => 'Date', 'kind' => 'date', 'required' => true],
+            $text('date_label', 'Displayed date wording (optional)', max: 120),
             ['name' => 'time', 'label' => 'Time', 'kind' => 'time', 'required' => false],
             $text('venue', 'Venue', max: 255),
             $area('address', 'Address'),

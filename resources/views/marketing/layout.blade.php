@@ -5,6 +5,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="{{ $description }}">
+        <meta name="meta-pixel-id" content="{{ \App\Modules\Marketing\WebsiteSettings::profile()['meta_pixel_id'] }}">
         <title>{{ $seo['document_title'] }}</title>
         <link rel="canonical" href="{{ $canonical }}">
         <meta name="robots" content="{{ $seo['noindex'] ? 'noindex, follow' : 'index, follow, max-image-preview:large' }}">

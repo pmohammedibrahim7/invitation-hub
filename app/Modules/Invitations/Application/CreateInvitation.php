@@ -67,7 +67,10 @@ final class CreateInvitation
             $lead = $source->lead_id === null ? null : Lead::query()->lockForUpdate()->find($source->lead_id);
             $current = Invitation::query()->lockForUpdate()->findOrFail($source->id);
             if (Template::query()->lockForUpdate()->findOrFail($current->templateVersion->template_id)->deleted_at !== null) throw ValidationException::withMessages(['template_version_id'=>'This template was deleted from the collection. Choose another design for a new invitation.']);
-            $copy = $this->insert($publicId, $operator, $current->template_version_id, $current->content, $current->schema_version, $lead?->id);
+            $content = $current->content;
+            unset($content['response_email']);
+            $content['rsvp']['form'] = false;
+            $copy = $this->insert($publicId, $operator, $current->template_version_id, $content, $current->schema_version, $lead?->id);
             DB::table('invitation_features')->insertUsing(
                 ['invitation_id', 'feature_id', 'enabled'],
                 DB::table('invitation_features')->where('invitation_id', $current->id)

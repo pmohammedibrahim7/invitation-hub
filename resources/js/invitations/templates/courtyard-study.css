@@ -1,0 +1,31 @@
+[data-invitation-template="courtyard-study-v1"] > .invitation-page{width:100%;max-width:none;padding:0}
+.courtyard-study .pl-gate{background:#101c2d}
+.court-entry{position:relative;isolation:isolate;display:grid;justify-items:center;align-content:center;gap:clamp(12px,2vh,30px);width:100%;height:100dvh;overflow:hidden;text-align:center;color:#fff3d5;background:linear-gradient(#081428ac,#1018275e 55%,#091120db),url('/images/templates/nikah-storybook-v1/palace-lake.webp') center/cover}
+.court-entry header,.court-entry p{margin:0;z-index:1}
+.court-entry header span,.court-entry p,.court-skip{font:normal .72rem/1.5 'Tenor Sans',sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.court-entry h2{font:500 clamp(26px,5vw,63px)/1.04 'Cormorant Garamond',serif;margin:.2em 12px;overflow-wrap:anywhere;color:#fff4dc}
+.court-doors{position:relative;perspective:1300px;width:min(70vw,36svh,390px);aspect-ratio:340/440;padding:0;border:2px solid #cfb47a;border-radius:50% 50% 2px 2px;box-shadow:0 0 0 5px #312e31,0 0 0 7px #ab8b50,0 24px 35px #0008;background:linear-gradient(#0c193180,transparent),url('/images/templates/nikah-storybook-v1/palace-lake.webp') center/cover;cursor:pointer}
+.court-leaf{position:absolute;inset:0 auto 0 0;width:50%;display:grid;grid-template-rows:2fr 1fr 1fr;gap:5%;padding:26% 6% 8%;box-sizing:border-box;background:repeating-linear-gradient(90deg,#785633 0,#4f382c 3%,#57402b 5%);border:2px solid #c5a15c;box-shadow:inset 0 0 18px #261718;backface-visibility:hidden;transition:transform 1150ms cubic-bezier(.22,1,.36,1);transform-origin:left center;border-radius:100% 0 0 0}
+.court-right{inset:0 0 0 auto;transform-origin:right center;border-radius:0 100% 0 0}
+.court-leaf i,.court-leaf b{display:block;border:3px double #dfbd74;background:repeating-conic-gradient(from 45deg,#977540 0 25%,#4c392c 0 50%) 0 0/13px 13px;box-shadow:inset 0 0 14px #21180f}
+.court-leaf b{border-radius:45% 45% 0 0}
+.doors-open .court-left{transform:rotateY(-108deg)}.doors-open .court-right{transform:rotateY(108deg)}
+.court-skip{position:absolute;right:1rem;bottom:1rem;background:#121b27cc;color:#fff;border:1px solid #d5b982;padding:.6rem 1rem;cursor:pointer}
+.court-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.court-sky i{position:absolute;bottom:12%;left:18%;height:120%;width:18%;background:linear-gradient(0deg,#f4dc9166,transparent);clip-path:polygon(49% 100%,0 0,100% 0);transform-origin:bottom;animation:court-beam 9s ease-in-out infinite alternate}
+.court-sky i+i{left:60%;animation-delay:-7s}
+@keyframes court-beam{from{transform:rotate(-18deg)}to{transform:rotate(16deg)}}
+.courtyard-study .pl-hero:before{box-shadow:inset 0 0 0 4px #071d2426,inset 0 0 0 5px #debd8191}
+.courtyard-study .pl-prayer .pl-ornament{font-size:0;display:block;margin:0 auto 1.6rem;width:36px;height:36px;border-radius:50%;box-shadow:-9px 4px 0 #b69756;transform:rotate(-26deg)}
+.courtyard-study .pl-intro,.courtyard-study .pl-families{position:relative;isolation:isolate}
+.courtyard-study .pl-intro:before,.courtyard-study .pl-families:before{content:"";display:block;margin:0 auto 20px;width:min(170px,36vw);height:80px;background:url('/images/templates/nikah-storybook-v1/arch-flora.webp') center/contain no-repeat}
+.courtyard-study .pl-families:before{background-image:url('/images/templates/gilded-jasmine/floral-corner.webp')}
+.courtyard-study .pl-event{border:3px double #b19864;box-shadow:inset 0 0 0 5px #fff6,inset 0 0 0 6px #ac94684d}
+.courtyard-study .pl-footer{background:linear-gradient(#0f2029c9,#101e29ed),url('/images/pavilion-editions/lantern.webp') center/cover}
+@media(prefers-reduced-motion:reduce){.court-entry *{transition:none!important;animation:none!important}}
+.court-garland{position:absolute;top:0;left:50%;transform:translateX(-50%);display:flex;justify-content:center;align-items:start;gap:clamp(16px,4vw,60px);height:min(9vh,90px);pointer-events:none}
+.court-garland i{position:relative;height:46%;width:3px;background:repeating-linear-gradient(#b89a56 0 3px,#f9edde 3px 6px);transform-origin:top;animation:court-sway 5s ease-in-out infinite alternate}
+.court-garland i:nth-child(even){height:70%;animation-delay:-2s}.court-garland i:nth-child(3){height:94%}
+.court-garland i:after{content:"";position:absolute;bottom:-8px;left:-4px;width:11px;height:17px;border-radius:20% 20% 48% 48%;border:1px solid #c6a261;background:radial-gradient(#fff2b3,#e7a75d 55%,#6d522e);box-shadow:0 0 13px #efc184}
+@keyframes court-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@media(max-height:510px){.court-garland{left:12%;width:16%}.court-entry{gap:7px}}

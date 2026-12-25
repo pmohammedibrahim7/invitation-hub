@@ -79,9 +79,27 @@ function prepare(form:HTMLFormElement){
  }
  if(fields.some(required)&&!form.querySelector(':scope > [data-required-note]')){const note=document.createElement('p');note.dataset.requiredNote='true';note.className='required-fields-note';const star=document.createElement('span');star.className='required-field-marker';star.textContent='*';note.append(star,document.createTextNode(' indicates a required field.'));form.prepend(note)}
 }
+function recoverUnicodePaste(text:string):string{
+ // Some PDF/legacy Windows text sources paste UTF-8 bytes interpreted as
+ // Windows-1252. Recover only when the round-trip is valid and yields Tamil;
+ // leave all other clipboard text untouched.
+ if(!/[ÃÂà][\x80-\xff]/.test(text)||/[\u0b80-\u0bff]/.test(text))return text;
+ try{
+  const bytes=new Uint8Array(Array.from(text,char=>{const code=char.codePointAt(0)!;if(code>255)throw new Error('not a byte string');return code}));
+  const recovered=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  return /[\u0b80-\u0bff]/.test(recovered)?recovered:text;
+ }catch{return text}
+}
 export function mountFormValidation(){
  if(document.documentElement.dataset.customForms==='true')return;document.documentElement.dataset.customForms='true';
  const prepareAll=()=>document.querySelectorAll<HTMLFormElement>('form').forEach(prepare);prepareAll();
+ document.addEventListener('paste',event=>{
+  const target=event.target;
+  if(!(target instanceof HTMLInputElement||target instanceof HTMLTextAreaElement)||!target.form||target.readOnly||target.disabled||['date','time','number','email','tel','url','password','file','checkbox','radio','hidden'].includes(target.type))return;
+  const pasted=event.clipboardData?.getData('text/plain');if(!pasted)return;
+  const recovered=recoverUnicodePaste(pasted);if(recovered===pasted)return;
+  event.preventDefault();target.setRangeText(recovered,target.selectionStart??target.value.length,target.selectionEnd??target.value.length,'end');target.dispatchEvent(new InputEvent('input',{bubbles:true,inputType:'insertFromPaste',data:recovered}));
+ },true);
  new MutationObserver(records=>{if(records.some(record=>record.type==='attributes'||Array.from(record.addedNodes).some(node=>node instanceof Element&&(node.matches('form,input,select,textarea')||node.querySelector('form,input,select,textarea')))))prepareAll()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-required']});
  document.addEventListener('submit',event=>{
   const form=event.target;if(!(form instanceof HTMLFormElement))return;

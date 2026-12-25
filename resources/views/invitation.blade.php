@@ -22,6 +22,10 @@
             @endif
             <link rel="canonical" href="{{ $invitation->publicUrl() }}">
         @endunless
+        <style nonce="{{ Illuminate\Support\Facades\Vite::cspNonce() }}">
+            .invitation-page:has(.pi:not([data-phase=open]), .ec:not([data-phase=open]), .eng-letter[data-open=false], .re:not([data-phase=open])) > .guest-response-area { display: none; }
+            .guest-response-area > #native-rsvp { max-width: 44rem; margin-inline: auto; }
+        </style>
         @viteReactRefresh
         @include('invitations.loading-head')
         @include('invitations.renderer-styles')
@@ -88,20 +92,20 @@
                 </section>
             @endif
             @if(($features['rsvp'] ?? false) && ($rsvp['call'] || $rsvp['whatsapp'] || $rsvp['form']))
-                <section class="invitation-card" id="native-rsvp">
-                    <h2>RSVP</h2>
+                <div class="guest-response-area"><section class="invitation-card" id="native-rsvp">
+                    <h2>{{ data_get($render, 'templateCopy.rsvp_title', 'RSVP') }}</h2>
                     @if($rsvp['call'] || $rsvp['whatsapp'])
                         <p>{{ $rsvp['name'] }}</p>
                         <div class="invitation-contact">
-                            @if($rsvp['call'])<a href="tel:{{ $rsvp['mobile'] }}">Call to RSVP</a>@endif
-                            @if($rsvp['whatsapp'])<a href="https://wa.me/{{ substr($rsvp['mobile'], 1) }}" rel="noreferrer">RSVP on WhatsApp</a>@endif
+                            @if($rsvp['call'])<a href="tel:{{ $rsvp['mobile'] }}">{{ data_get($render, 'templateCopy.rsvp_call', 'Call to RSVP') }}</a>@endif
+                            @if($rsvp['whatsapp'])<a href="https://wa.me/{{ substr($rsvp['mobile'], 1) }}" rel="noreferrer">{{ data_get($render, 'templateCopy.rsvp_whatsapp', 'RSVP on WhatsApp') }}</a>@endif
                         </div>
                     @endif
                     @if($rsvp['form'])
                         @if($preview)
-                            <p>The RSVP form will be available to guests when this invitation is published.</p>
+                            <p>{{ data_get($render, 'templateCopy.rsvp_preview', 'The RSVP form will be available to guests when this invitation is published.') }}</p>
                         @elseif(session('rsvp_received') === $invitation->public_id)
-                            <p role="status">Thank you. Your RSVP was received.</p>
+                            <p role="status">{{ data_get($render, 'templateCopy.rsvp_received', 'Thank you. Your RSVP was received.') }}</p>
                         @else
                             @if($errors->any())
                                 <ul class="invitation-errors" role="alert">
@@ -111,23 +115,23 @@
                             <form novalidate method="post" action="{{ route('invitation.rsvp', ['publicId' => $invitation->public_id], false) }}">
                                 @csrf
                                 <input type="hidden" name="submission_token" value="{{ $submissionToken }}">
-                                <label>Your name<input name="guest_name" value="{{ old('guest_name') }}" maxlength="160" autocomplete="name" data-required="true"></label>
-                                <label for="attending">Will you attend?</label>
+                                <label>{{ data_get($render, 'templateCopy.guest_name', 'Your name') }}<input name="guest_name" value="{{ old('guest_name') }}" maxlength="160" autocomplete="name" data-required="true"></label>
+                                <label for="attending">{{ data_get($render, 'templateCopy.attending', 'Will you attend?') }}</label>
                                 <select id="attending" name="attending" data-required="true">
-                                    <option value="">Choose an answer</option>
-                                    <option value="1" @selected(old('attending') === '1')>Yes</option>
-                                    <option value="0" @selected(old('attending') === '0')>No</option>
+                                    <option value="">{{ data_get($render, 'templateCopy.choose_answer', 'Choose an answer') }}</option>
+                                    <option value="1" @selected(old('attending') === '1')>{{ data_get($render, 'templateCopy.yes_label', 'Yes') }}</option>
+                                    <option value="0" @selected(old('attending') === '0')>{{ data_get($render, 'templateCopy.no_label', 'No') }}</option>
                                 </select>
-                                <label>Guests, including yourself, if attending
+                                <label>{{ data_get($render, 'templateCopy.guest_count', 'Guests, including yourself, if attending') }}
                                     <input name="guest_count" type="number" min="1" max="20" value="{{ old('guest_count') }}" inputmode="numeric">
                                 </label>
-                                <label>Message (optional)<textarea name="message" maxlength="2000" rows="3">{{ old('message') }}</textarea></label>
-                                <label><input type="checkbox" name="privacy_consent" value="1" data-required="true"> I am 18 or older and agree to share my name, attendance, party size and message with the invitation administrator to organise this event. Please do not include children’s personal details. <a href="/privacy-policy">Privacy notice</a></label>
-                                <button type="submit">Send RSVP</button>
+                                <label>{{ data_get($render, 'templateCopy.guest_message', 'Message (optional)') }}<textarea name="message" maxlength="2000" rows="3">{{ old('message') }}</textarea></label>
+                                <label><input type="checkbox" name="privacy_consent" value="1" data-required="true"> I am 18 or older and agree to share my name, attendance, party size and message with the event organiser and invitation administrator to organise this event. Please do not include children’s personal details. <a href="/privacy-policy">Privacy notice</a></label>
+                                <button type="submit">{{ data_get($render, 'templateCopy.send_rsvp', 'Send RSVP') }}</button>
                             </form>
                         @endif
                     @endif
-                </section>
+                </section></div>
             @endif
         </main>
         @if($preview) @include('marketing.whatsapp-float') @endif

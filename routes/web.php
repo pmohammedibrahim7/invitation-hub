@@ -76,6 +76,18 @@ Route::get('/api/v1/session', SessionController::class)
     ->name('api.v1.session');
 
 Route::post('/api/v1/inquiries', [LeadController::class, 'inquire'])->middleware('throttle:inquiries');
+Route::prefix('/api/v1/inquiries/{flow}')->where(['flow' => '[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}'])->group(function () {
+    Route::post('/contact', [LeadController::class, 'inquire'])->name('inquiries.contact')->middleware('throttle:inquiries')->block();
+    Route::patch('/details', [LeadController::class, 'inquiryDetails'])->middleware('throttle:15,1')->block();
+});
+
+Route::prefix('rsvp-responses/{publicId}')->where(['publicId' => '[a-f0-9]{32}'])
+    ->controller(\App\Modules\Invitations\Http\CustomerResponsesController::class)->group(function () {
+        Route::get('/', 'show')->name('customer.rsvp');
+        Route::post('/', 'send')->middleware('throttle:5,1');
+        Route::get('/verify/{token}', 'verify')->where('token', '[a-f0-9]{64}')->middleware('throttle:20,1')->name('customer.rsvp.verify');
+        Route::post('/logout', 'logout')->name('customer.rsvp.logout');
+    });
 
 Route::get('/invite/{publicId}', [PublicInvitationController::class, 'show'])
     ->where('publicId', '[a-f0-9]{32}')->name('invitation.show');

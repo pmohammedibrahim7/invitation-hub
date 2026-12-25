@@ -36,7 +36,7 @@ final class PublicInvitationController
     public function respond(Request $request, string $publicId): Response
     {
         $invitation = $this->published($publicId)->firstOrFail();abort_if($invitation->hasExpired(),404);
-        abort_unless($this->formEnabled($invitation), 404);
+        abort_unless($invitation->rsvpFormEnabled(), 404);
 
         $data = $request->validate([
             'privacy_consent' => ['required','accepted'],
@@ -53,7 +53,7 @@ final class PublicInvitationController
         DB::transaction(function () use ($publicId, $data): void {
             $invitation = $this->published($publicId)->lockForUpdate()->firstOrFail();abort_if($invitation->hasExpired(),404);
             $this->flags->lock(Feature::Rsvp, shared: true);
-            abort_unless($this->formEnabled($invitation), 404);
+            abort_unless($invitation->rsvpFormEnabled(), 404);
 
             $invitation->responses()->firstOrCreate(['submission_token' => $data['submission_token']], [
                 'privacy_notice_version'=>\App\Modules\Marketing\WebsiteSettings::noticeVersion(), 'privacy_consented_at'=>now(),
@@ -79,19 +79,12 @@ final class PublicInvitationController
         return Invitation::query()->where('public_id', $publicId)->where('status', 'published');
     }
 
-    private function formEnabled(Invitation $invitation): bool
-    {
-        return ($this->sections->constrainFeatures($invitation->content['sections'] ?? [], ['rsvp'=>true], $invitation->templateVersion->defaults['excluded_features'] ?? [])['rsvp'] ?? false)
-            && ($invitation->content['rsvp']['form'] ?? false)
-            && $this->flags->enabled(Feature::Rsvp, $invitation->templateVersion->template_id, $invitation->id);
-    }
-
     private function page(Invitation $invitation, bool $preview = false): Response
     {
         $content = $invitation->content;
         $version = $invitation->templateVersion;
         $features = array_column($this->flags->resolve($version->template_id, $invitation->id), 'enabled', 'key');
-        $features = $this->sections->constrainFeatures($content['sections'] ?? [], $features, $version->defaults['excluded_features'] ?? []);
+        $features = $this->sections->constrainFeatures($content['sections'] ?? [], $features, $invitation->excludedFeatures());
         $date = CarbonImmutable::createFromFormat('!Y-m-d', $content['wedding_date'], $content['timezone'])->format('l, j F Y');
         $countdown = CarbonImmutable::createFromFormat(
             '!Y-m-d H:i',
@@ -126,6 +119,9 @@ final class PublicInvitationController
             'bride' => $content['bride'],
             'groom' => $content['groom'],
             'weddingDate' => $date,
+            'displayDate' => $content['display_date'] ?? null,
+            'nameSize' => $content['name_size'] ?? null,
+            'templateCopy' => $content['template_copy'] ?? [],
             'venue' => $content['venue'] ?? null,
             'accent' => $version->defaults['theme']['accent'] ?? null,
             'countdownAt' => $countdown,

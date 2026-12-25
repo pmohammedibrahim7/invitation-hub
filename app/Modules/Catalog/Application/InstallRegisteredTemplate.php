@@ -28,7 +28,7 @@ final readonly class InstallRegisteredTemplate
             $category = Category::query()->firstOrCreate(['slug' => $catalog['category_slug']], $categoryFields);
             $template = Template::query()->firstOrCreate(['slug' => $catalog['slug']], [
                 'name' => $entry['name'], 'category_id' => $category->id, 'featured_order' => $catalog['featured_order'] ?? null,
-                ...array_intersect_key($catalog, ['price_text' => true]),
+                ...array_intersect_key($catalog, ['price_text' => true, 'list_price' => true]),
             ]);
             $version = TemplateVersion::query()->where('renderer_key', $key)->first();
             if ($version === null) {

@@ -16,13 +16,14 @@ final class WebsiteSettings
 
     public static function profile(): array
     {
-        $values=DB::table('website_settings')->whereIn('key',['business_name','business_place','business_phone','business_email','privacy_email','privacy_policy','terms_policy','wedding_cleanup_enabled'])->pluck('value','key');
+        $values=DB::table('website_settings')->whereIn('key',['business_name','business_place','business_phone','business_email','privacy_email','privacy_policy','terms_policy','wedding_cleanup_enabled','meta_pixel_id'])->pluck('value','key');
         return [
             'business_name'=>$values['business_name'] ?? config('app.name'), 'business_place'=>$values['business_place'] ?? '',
             'business_phone'=>$values['business_phone'] ?? '', 'business_email'=>$values['business_email'] ?? config('marketing.email') ?? '',
             'privacy_email'=>($values['privacy_email'] ?? '') ?: (($values['business_email'] ?? '') ?: (config('marketing.email') ?? '')),
             'privacy_policy'=>$values['privacy_policy'] ?? '', 'terms_policy'=>$values['terms_policy'] ?? '',
             'wedding_cleanup_enabled'=>($values['wedding_cleanup_enabled'] ?? '1') === '1',
+            'meta_pixel_id'=>$values['meta_pixel_id'] ?? '',
         ];
     }
 
@@ -78,6 +79,15 @@ final class WebsiteSettings
 
     public function update(Request $request)
     {
+        // Accept either the Pixel ID or Meta's standard browser snippet, but
+        // persist only the validated numeric ID. Never evaluate pasted code.
+        $pixelInput=$request->input('meta_pixel_id');
+        if(is_string($pixelInput)){
+            $pixelInput=trim($pixelInput);
+            if($pixelInput!==''&&!preg_match('/\A[0-9]{5,20}\z/',$pixelInput)&&preg_match('~fbq\s*\(\s*[\'\"]init[\'\"]\s*,\s*[\'\"]([0-9]{5,20})[\'\"]\s*\)~i',$pixelInput,$match)){
+                $request->merge(['meta_pixel_id'=>$match[1]]);
+            }
+        }
         $data = $request->validate([
             ...SiteDesign::rules(),
             'business_name'=>['sometimes','required','string','max:160'], 'business_place'=>['sometimes','nullable','string','max:500'],
@@ -85,6 +95,7 @@ final class WebsiteSettings
             'business_email'=>['sometimes','nullable','email','max:254'], 'privacy_email'=>['sometimes','nullable','email','max:254'],
             'privacy_policy'=>['sometimes','nullable','string','max:15000'], 'terms_policy'=>['sometimes','nullable','string','max:15000'],
             'wedding_cleanup_enabled'=>['sometimes','boolean'],
+            'meta_pixel_id'=>['sometimes','nullable','string','max:3000','regex:/\A[0-9]{5,20}\z/'],
             'whatsapp_message'=>['sometimes','required','string','max:1000'],
             'whatsapp_template_message'=>['sometimes','required','string','max:1000'],
             'instagram_dm_url'=>['sometimes','nullable','string','max:100','regex:~\Ahttps://(?:ig\.me/m/|(?:www\.)?instagram\.com/)[A-Za-z0-9_][A-Za-z0-9_.]{0,29}/?\z~D'],

@@ -24,8 +24,6 @@
 .cinematic-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:58px; max-width:900px; margin:auto; padding:8px 18px; }
 .cinematic-nav > span { font:700 1.15rem/1.2 'Cormorant Garamond Variable',Georgia,serif; }
 .cinematic-nav > div { display:flex; align-items:center; gap:12px; }
-.cinematic-nav button, .cinematic-stop-film { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:38px; border:1px solid color-mix(in srgb,var(--gold),transparent 53%); border-radius:30px; background:var(--paper); color:var(--ink); padding:5px 10px; cursor:pointer; }
-.cinematic-stop-film { position:fixed; z-index:8; inset:auto auto 18px 18px; }
 .cinematic-content { width:min(100%,930px); margin:0 auto; }
 .cinematic-hero { position:relative; isolation:isolate; min-height:min(610px,90svh); display:grid; place-items:center; padding:68px 20px; overflow:hidden; }
 .cinematic-hero-flora { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,var(--paper),transparent 38%,var(--paper)),radial-gradient(ellipse at center,var(--wash),var(--paper) 76%); }
@@ -67,14 +65,14 @@
 
 .cinematic-gate { position:fixed; inset:0; padding:0; border:0; margin:0; width:100%; max-width:none; height:100%; max-height:none; background:var(--deep); color:#fff0dc; overflow:auto; }
 .cinematic-gate::backdrop { background:var(--deep); }
-.cinematic-gate-scene { min-height:100%; display:grid; position:relative; isolation:isolate; place-items:center; overflow:hidden; padding:clamp(22px,5vh,58px) 14px; background:radial-gradient(ellipse at 50% 17%,#f6c27638,transparent 48%),linear-gradient(150deg,var(--deep),var(--accent)); }
-.cinematic-gate-content { display:grid; width:min(100%,580px); align-items:center; justify-items:center; z-index:2; gap:8px; }
+.cinematic-gate-scene { min-height:100%; display:grid; grid-template-columns:minmax(0,1fr); position:relative; isolation:isolate; place-items:center; overflow:hidden; padding:clamp(22px,5vh,58px) 14px; background:radial-gradient(ellipse at 50% 17%,#f6c27638,transparent 48%),linear-gradient(150deg,var(--deep),var(--accent)); }
+.cinematic-gate-content { display:grid; min-width:0; grid-template-columns:minmax(0,1fr); width:min(100%,580px); align-items:center; justify-items:center; z-index:2; gap:8px; }
 .cinematic-gate-content h2 { font-size:clamp(38px,8vw,76px); line-height:.92; letter-spacing:-.036em; margin:4px 0; overflow-wrap:anywhere; }
 .cinematic-gate-date { margin:0; font-size:clamp(14px,3vw,19px); }
 .cinematic-invocation { font-family:Amiri,Georgia,serif; font-size:clamp(19px,3.8vw,31px); line-height:1.2; margin:0 0 4px; }
 .cinematic-gate-light { position:absolute; width:90vw; height:85vh; top:0; pointer-events:none; background:conic-gradient(from 28deg at 50% 0%,transparent 0 27%,#ffe2a42c 38%,transparent 56%); filter:blur(22px); animation:cinematic-light 13s ease-in-out infinite alternate; }
 @keyframes cinematic-light { to { transform:translateX(14vw) skewX(-12deg); opacity:.45; } }
-.cinematic-gate-trigger { display:grid; justify-items:center; width:min(90vw,425px); border:0; padding:3px; gap:12px; background:none; color:inherit; cursor:pointer; perspective:900px; }
+.cinematic-gate-trigger { display:grid; justify-items:center; width:min(100%,425px); min-width:0; grid-template-columns:minmax(0,1fr); border:0; padding:3px; gap:12px; background:none; color:inherit; cursor:pointer; perspective:900px; }
 .cinematic-gate-cta { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 20px; border-radius:999px; border:1px solid #efcf98; color:#572a37; background:#fff0d6; justify-content:center; cursor:pointer; }
 .cinematic-gate .cinematic-gate-cta { font:650 .73rem/1.3 system-ui,sans-serif; }
 .cinematic-gate-trigger:focus-visible { outline:0; }
@@ -90,18 +88,19 @@
 [data-cinematic-intro="aurelia"] .cinematic-gate[data-opening="true"] .cinematic-gate-content { animation:cinematic-dissolve 1.42s ease both; }
 @keyframes cinematic-dissolve { to { opacity:0; transform:scale(1.09); filter:blur(4px); } }
 
-.cinematic-envelope { position:relative; display:block; width:min(100%,375px); aspect-ratio:1.57; margin:18px 0 8px; transform:rotateX(-7deg) rotateZ(-2deg); transform-style:preserve-3d; }
-.cinematic-envelope-back, .cinematic-envelope-pocket { position:absolute; inset:0; border-radius:8px; }
-.cinematic-envelope-back { border:1px solid #e5b986; background:#ddad99; box-shadow:0 12px 38px #1f0b23a8; }
-.cinematic-envelope-pocket { background:linear-gradient(155deg,#fff5e6,#f4c7b7); clip-path:polygon(0 16%,50% 52%,100% 16%,100% 100%,0 100%); transform:translateZ(2px); }
-.cinematic-flap { position:absolute; inset:0 0 27%; transform:translateZ(4px); transform-origin:50% 1%; background:linear-gradient(155deg,#fff9ea,#f7d6c8 65%,#d7ac86); clip-path:polygon(0 0,100% 0,50% 88%); border-radius:8px; transition:transform .8s cubic-bezier(.32,.04,.32,1); }
-.cinematic-letter { position:absolute; inset:8% 9% 4%; display:grid; align-content:center; justify-items:center; gap:8px; color:#8b405f; background:#fff8e9; border:1px solid #d9b985; box-shadow:inset 0 0 0 5px #fff8e9,inset 0 0 0 6px #dab791; font-size:clamp(20px,5vw,31px); transform:translate3d(0,0,1px); transition:transform .83s .43s cubic-bezier(.25,.7,.35,1); }
+.cinematic-envelope { position:relative; display:block; width:min(100%,330px); aspect-ratio:33/23; margin:0; perspective:850px; }
+.cinematic-envelope-back { position:absolute; inset:0; border-radius:8px; border:2px solid #f1bf60; background:linear-gradient(145deg,#ffeccf,#faf9f5 54%,#ffe4ec); box-shadow:0 12px 38px #1f0b2345; }
+.cinematic-envelope-caption { position:absolute; inset:auto 8px 10%; color:#5b2156; font-size:1.4rem; }
+.cinematic-envelope-caption small { display:block; font:600 .6rem/1.5 system-ui,sans-serif; letter-spacing:.15em; text-transform:uppercase; }
+.cinematic-flap { position:absolute; inset:2px 2px auto; height:52%; transform-origin:center top; transform-style:preserve-3d; transition:transform .95s cubic-bezier(.22,1,.36,1); }
+.cinematic-flap::before { content:""; position:absolute; inset:0; background:linear-gradient(#fff8ec,#f2d5ab); clip-path:polygon(0 0,100% 0,50% 100%); }
+.cinematic-flap .cinematic-seal { top:100%; width:min(20%,64px); height:auto; aspect-ratio:1; border:2px solid #f1bf60; transform:translate(-50%,-50%); backface-visibility:hidden; }
 .cinematic-seal { display:grid; place-items:center; position:absolute; inset:50% auto auto 50%; width:56px; height:56px; border-radius:50%; border:1px solid #fad395; background:radial-gradient(circle at 34% 30%,#d65379,#9f2f54 63%,#5c1c3d); box-shadow:0 4px 12px #1a11166b,inset 0 0 0 4px #fcedb425; color:#f6cf8a; transform:translate3d(-50%,-35%,8px); transition:opacity .32s,scale .38s; }
 .cinematic-gate[data-opening="true"] .cinematic-seal { opacity:0; scale:.72; }
-.cinematic-gate[data-opening="true"] .cinematic-flap { transform:translateZ(4px) rotateX(173deg); }
-.cinematic-gate[data-opening="true"] .cinematic-letter { transform:translate3d(0,-62%,5px) rotateZ(2deg); }
+.cinematic-gate[data-opening="true"] .cinematic-flap { transform:rotateX(175deg); }
+[data-cinematic-intro="wax-seal"] .cinematic-gate[data-opening="true"] .cinematic-gate-trigger { opacity:0; transform:translateY(60px) scale(.95); transition:transform .7s .55s,opacity .7s .55s; }
 
-.cinematic-door-frame { display:flex; position:relative; min-width:min(100%,270px); width:86%; aspect-ratio:.94; border:2px solid #e3a568; border-bottom:5px solid #b77f55; border-radius:48% 48% 10px 10px / 28% 28% 10px 10px; box-shadow:0 16px 60px #250d22a8,inset 0 0 35px #fff2aa83; background:linear-gradient(180deg,#ffead09e,#ead6ac35),url('/images/templates/nikah-storybook-v1/palace-lake.webp') center / cover; perspective:780px; }
+.cinematic-door-frame { display:flex; position:relative; min-width:0; width:86%; aspect-ratio:.94; border:2px solid #e3a568; border-bottom:5px solid #b77f55; border-radius:48% 48% 10px 10px / 28% 28% 10px 10px; box-shadow:0 16px 60px #250d22a8,inset 0 0 35px #fff2aa83; background:linear-gradient(180deg,#ffead09e,#ead6ac35),url('/images/templates/nikah-storybook-v1/palace-lake.webp') center / cover; perspective:780px; }
 .cinematic-door-leaf { position:relative; width:50%; display:block; transform-style:preserve-3d; background:linear-gradient(106deg,#4d242e,#87434e 49%,#431c27); border:1px solid #d3a35d; transition:transform 1.3s cubic-bezier(.25,.68,.33,1),opacity 1s; }
 .cinematic-door-leaf.is-left { transform-origin:left; border-radius:96% 0 0 7px / 28% 0 0 7px; }
 .cinematic-door-leaf.is-right { transform-origin:right; border-radius:0 96% 7px 0 / 0 28% 7px 0; }
@@ -139,11 +138,11 @@
 @media(max-width:480px) {
     .cinematic-nav { font-size:.64rem; padding-inline:12px; }
     .cinematic-nav > div { gap:7px; }
-    .cinematic-gate-trigger { width:min(86vw,345px); }
+    .cinematic-gate-trigger { width:min(100%,345px); }
     .cinematic-door-frame { min-width:0; width:min(85%,240px); }
     .cinematic-particles i:nth-child(n+18):not(.is-burst i) { display:none; }
 }
 @media(prefers-reduced-motion:reduce) {
-    .cinematic-invitation .cinematic-particles, .cinematic-film, .cinematic-stop-film { display:none; }
+    .cinematic-invitation .cinematic-particles { display:none; }
     .cinematic-invitation *, .cinematic-gate * { animation:none!important; transition:none!important; }
 }

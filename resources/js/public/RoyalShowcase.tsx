@@ -1,6 +1,6 @@
 import TemplatePrice from '../TemplatePrice';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
-import {Flower2, Sparkles, BadgeCheck, CirclePlay, MessageCircle, ArrowRight, X, Layers, PenLine, Send, Palette, ChevronDown, Menu} from 'lucide-react';
+import {Flower2, Heart, Music, MessageCircle, ArrowRight, X, Layers, PenLine, Send, Palette, ChevronDown, Menu} from 'lucide-react';
 import type {Card, Category, Page} from './main';
 import defaults from './site-design.json';
 type Design=typeof defaults;
@@ -57,6 +57,7 @@ export function RoyalHeader({page,d}:{page:Page;d:Design}){
             <PublicBrand name={page.brand} logo={d.navigation_logo} lightLogo={page.lightLogo}/>
             <button ref={toggle} className="royal-menu" aria-label={open?'Close navigation menu':'Open navigation menu'} aria-controls="royal-links" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X size={22} aria-hidden="true"/>:<Menu size={22} aria-hidden="true"/>}</button>
             <nav aria-label="Main navigation" id="royal-links" data-open={open} onClick={e=>{if((e.target as Element).closest('a'))setOpen(false)}}>
+                <a href="/">{d.navigation_home}</a>
                 {d.occasions_show&&<a href="/#collections">Collections</a>}
                 <DesignMenu label={d.navigation_design} links={links}/>
                 {page.cardsEnabled&&<a href="/cards">{d.navigation_cards}</a>}
@@ -69,34 +70,31 @@ export function RoyalHeader({page,d}:{page:Page;d:Design}){
 }
 
 export function RoyalHero({d,page,onPreview}:{d:Design;page:Page;onPreview:(card:Card)=>void}){
-    const demo=page.heroTemplate;
+    const demo=page.heroTemplate ?? page.templates[0];
     const total=page.categories.reduce((count,category)=>count+category.count,0);
-    return <section className="atelier-hero">
-        <img className="atelier-palace-backdrop" src={d.hero_image_palace} alt=""/>
-        <div className="atelier-hero-inner">
-            <div className="atelier-copy">
-                <span className="atelier-label"><Sparkles size={15}/>{d.hero_label}</span>
-                <h1>{d.hero_title} <em>{d.hero_emphasis}</em></h1>
-                <p>{d.hero_description}</p>
-                <div className="atelier-actions">
-                    {d.hero_button&&d.hero_button_url&&<a href={d.hero_button_url} className="royal-gold">{d.hero_button}<ArrowRight size={16}/></a>}
-                    {page.whatsapp?<a className="atelier-chat" href={page.whatsapp}><MessageCircle size={17}/>WhatsApp inquiry</a>:d.hero_secondary&&d.hero_secondary_url&&<a href={d.hero_secondary_url}>{d.hero_secondary}</a>}
-                </div>
-                <dl className="atelier-facts">{total>0&&<div><dt>{total}</dt><dd>Invitation designs</dd></div>}
-                    {page.categories.length>0&&<div><dt>{page.categories.length}</dt><dd>Occasions</dd></div>}
-                    <div><dt>One link</dt><dd>To share with guests</dd></div>
-                </dl>
-            </div>
-            <div className="atelier-piece">
-                <div className="atelier-portrait">
-                    <img src={d.hero_image_palace} alt="Noor Bagh palace gardens at dusk" fetchPriority="high"/>
-                    <div className="atelier-palace-title"><span>Moonlit palace</span><strong>Noor Bagh</strong></div>
-                </div>
-                <div className="atelier-seal"><div><strong>{demo?.name ?? 'Noor Bagh'}</strong>{demo&&<small>{d.hero_art_caption}</small>}</div>
-                    {demo&&<button onClick={()=>onPreview(demo)} aria-haspopup="dialog"><CirclePlay size={17}/> Open demo</button>}</div>
-                <span className="atelier-badge"><BadgeCheck size={16}/> Personalised stationery</span>
-            </div>
+    const image=d.hero_image_palace===defaults.hero_image_palace ? '/images/pearl-envelope.webp' : d.hero_image_palace;
+    return <section className="pearl-hero">
+        <div className="pearl-intro">
+            <span>{d.hero_label}</span>
+            <h1>{d.hero_title} {d.hero_emphasis}</h1>
+            <p>{d.hero_description}</p>
         </div>
+        <div className="pearl-conversion">
+            <div className="pearl-actions">
+                {d.hero_button&&d.hero_button_url&&<a href={d.hero_button_url} className="sp-button">{d.hero_button}<ArrowRight size={17}/></a>}
+                {page.whatsapp?<a className="sp-button pearl-chat" href={page.whatsapp}><MessageCircle size={18}/>WhatsApp inquiry</a>:d.hero_secondary&&d.hero_secondary_url&&<a className="sp-text-link" href={d.hero_secondary_url}>{d.hero_secondary}</a>}
+            </div>
+            <dl className="pearl-facts">
+                {total>0&&<div><dt>{total}</dt><dd>Invitation designs</dd></div>}
+                {page.categories.length>0&&<div><dt>{page.categories.length}</dt><dd>Occasions</dd></div>}
+                <div><dt>One link</dt><dd>To share with guests</dd></div>
+            </dl>
+        </div>
+        {demo?<button className="pearl-envelope" aria-label={'Open invitation preview: '+demo.name} aria-haspopup="dialog" onClick={()=>onPreview(demo)}>
+            <img src={image} alt="" fetchPriority="high"/>
+            <span className="pearl-tags"><span><Music size={14}/> Animated invitation</span><b>{demo.price}</b></span>
+            <span className="pearl-seal"><span><strong>{demo.name.split(' · ')[0]}</strong><small>{d.hero_art_caption}</small></span><i><Heart size={20} fill="currentColor"/></i></span>
+        </button>:<img className="pearl-envelope" src={image} alt="Wedding stationery"/>}
     </section>;
 }
 
@@ -119,7 +117,7 @@ export function OccasionShowcase({items,d}:{items:Category[];d:Design}){
     if (!option) return null;
     const tiles = option.children?.length ? option.children : [option];
     return <section className="sp-section atelier-collections" id="collections">
-        <div className="atelier-heading"><small>Royal collections</small><h2>{d.occasions_title}</h2><p>{d.occasions_description}</p></div>
+        <div className="atelier-heading"><small>Wedding collections</small><h2>{d.occasions_title}</h2><p>{d.occasions_description}</p></div>
         <div className="royal-tabs" aria-label="Filter by occasion">{options.map(item=><button key={item.slug} aria-pressed={item.slug===option.slug} onClick={()=>setActive(item.slug)}>{item.name}</button>)}</div>
         <div className="atelier-tiles" aria-live="polite">{tiles.map(item=><a href={'/categories/'+item.slug} key={item.slug}>
             {item.image&&<img alt="" loading="lazy" src={item.image}/>}<div><h3>{item.name}</h3><small>{item.count} {item.count===1?'design':'designs'}</small></div>
@@ -133,7 +131,7 @@ export function Timeline({d}:{d:Design}){
         [d.process_personalize_title,d.process_personalize_copy,<Palette/>],[d.process_item3,d.process_copy3,<Send/>],
     ];
     return <section className="sp-section atelier-process" id="how-it-works">
-        <div className="atelier-heading"><small>The royal experience</small><h2>{d.process_title}</h2></div>
+        <div className="atelier-heading"><small>How it works</small><h2>{d.process_title}</h2></div>
         <ol>{steps.map(([title,description,icon],index)=><li key={index}>{icon}<small>Step {index+1}</small><h3>{title}</h3><p>{description}</p></li>)}</ol>
     </section>;
 }

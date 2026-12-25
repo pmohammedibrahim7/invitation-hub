@@ -1,0 +1,27 @@
+[data-invitation-template="sunrise-courtyard-v1"] > .invitation-page {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+.courtyard-dawn-theme .pl-hindu .pl-hero {
+    align-items: end;
+    padding-bottom: 10svh;
+}
+.courtyard-dawn-theme .pl-hindu .pl-hero::after {
+    background: linear-gradient(transparent 36%, #2b100a80 58%, #321308ee);
+}
+.courtyard-dawn-theme .pl-hindu .pl-hero h1 i {
+    display: inline-block;
+    margin: 0 .32em;
+}
+.courtyard-dawn-theme .pl-hindu .pl-intro::before {
+    content: "";
+    display: block;
+    height: 55px;
+    margin: 0 auto 18px;
+    background: url('/images/templates/courtyard-study-v2/ornament_brass_lotus_divider.webp') center/contain no-repeat;
+}
+@media (max-width: 650px) {
+    .courtyard-dawn-theme .pl-hindu .pl-hero h1 {font-size: clamp(42px, 13vw, 74px)}
+    .courtyard-dawn-theme .pl-hindu .pl-hero h1 i {display: block; margin: 5px auto}
+}

@@ -10,6 +10,9 @@ export type InvitationRenderData = {
     bride: string;
     groom: string;
     weddingDate: string;
+    displayDate?: string;
+    nameSize?: number;
+    templateCopy?: Record<string, string>;
     venue?: string;
     accent?: string;
     embedded?: boolean;
@@ -25,7 +28,7 @@ export type InvitationRenderData = {
     demo?: boolean;
     inquiryUrl?: string;
     features?: Record<string, boolean>;
-    sections?: Array<{ id: string; type: string; label: string; show_name?: boolean; payload: Record<string, string | string[]> }>;
+    sections?: Array<{ id: string; type: string; label: string; enabled?: boolean; show_name?: boolean; payload: Record<string, string | string[]> }>;
 };
 
 const modules = import.meta.glob<{ default: ComponentType<InvitationRenderData> }>('./*-v*.tsx');

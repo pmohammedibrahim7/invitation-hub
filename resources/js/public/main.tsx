@@ -1,9 +1,10 @@
+import '../protectArtwork';
 import PublicPagination from './PublicPagination';
 import TemplateCarousel from './TemplateCarousel';
 import TemplatePrice from '../TemplatePrice';
 import '../validation/forms';
 import {mountPrivacyControls,PrivacyRequest} from '../privacy/PrivacyControls';
-import {trackPublicPage,trackPublicAction} from '../privacy/preferences';
+import {trackPublicPage,trackPublicAction,openPreferences} from '../privacy/preferences';
 import {mountLegacyFrames} from '../privacy/legacyFrames';
 import {SectionHeading} from '../invitations/SectionHeading';
 import {createRoot} from 'react-dom/client';
@@ -20,14 +21,9 @@ import {InvitationRenderer as Renderer,type InvitationRenderData} from '../invit
 
 import {finishInitialInvitationLoad} from '../invitations/ready';
 
-import './studio.css';
-import './community.css';
-import './editorial.css';
-import './royal.css';
-import '@fontsource-variable/playfair-display';
-import '@fontsource-variable/playfair-display/wght-italic.css';
-import '@fontsource-variable/raleway';
-import './atelier.css';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/great-vibes/latin-400.css';
+import './pearl.css';
 import {PublicBrand,RoyalHeader,RoyalHero,OccasionShowcase,Timeline,QuickPreview} from './RoyalShowcase';
 import defaults from './site-design.json';
 
@@ -64,19 +60,74 @@ function TemplateCard({card,d,index=0,preview}:{card:Card;d:typeof defaults;inde
    <span className="sp-preview"><span className="sp-preview-play"><Play size={14} fill="currentColor"/></span> Quick preview</span>
   </button>
   <div className="atelier-card-category">{card.category}</div><div className="sp-card-info"><a href={'/templates/'+card.slug}><h3>{card.name}</h3></a><TemplatePrice price={card.price} listPrice={card.listPrice}/></div>
-  <div className="sp-card-actions"><a href={'/templates/'+card.slug+'/demo'} target="_blank" rel="noopener noreferrer" aria-label={'Preview template '+card.name+' (opens in a new tab)'} onClick={()=>void trackPublicAction('template_preview',card.id)}>Preview template</a>{card.orderUrl?<a onClick={()=>void trackPublicAction('whatsapp_order',card.id)} href={card.orderUrl} target="_blank" rel="noopener noreferrer"><WhatsApp/> {d.detail_order}</a>:<a onClick={()=>void trackPublicAction('contact_click',card.id)} href={'/contact?template='+card.slug}><Heart size={14}/> Ask about this design</a>}</div>
+  <div className="sp-card-actions"><button type="button" aria-haspopup="dialog" aria-label={'Preview template '+card.name} onClick={()=>preview(card)}>Preview template</button>{card.orderUrl?<a onClick={()=>void trackPublicAction('whatsapp_order',card.id)} href={card.orderUrl} target="_blank" rel="noopener noreferrer"><WhatsApp/> {d.detail_order}</a>:<a onClick={()=>void trackPublicAction('contact_click',card.id)} href={'/contact?template='+card.slug}><Heart size={14}/> Ask about this design</a>}</div>
  </article>;
 }
 function Categories({items,active}:{items:Category[];active?:string}){return <nav className="sp-filters" aria-label="Wedding collections"><a href="/templates" aria-current={!active?'page':undefined}>All designs</a>{items.map(item=><a key={item.id} href={'/categories/'+item.slug} aria-current={active===item.name?'page':undefined}>{item.name} <span>{item.count}</span></a>)}</nav>}
 
 function Inquiry({selected,selectedCard,d}:{selected:Page['selected'];selectedCard:Page['selectedCard'];d:typeof defaults}){
 
- const [busy,setBusy]=useState(false),[sent,setSent]=useState(false),[error,setError]=useState('');
+ const [step,setStep]=useState(1);
+ const [flow]=useState(()=>crypto.randomUUID());
+ const [date,setDate]=useState('');
+ const [busy,setBusy]=useState(false),[error,setError]=useState('');
+ const pending=useRef(false);
+ const heading=useRef<HTMLHeadingElement>(null);
+ useEffect(()=>{if(step>1)heading.current?.focus({preventScroll:true})},[step]);
 
- async function submit(event:FormEvent<HTMLFormElement>){event.preventDefault();if(busy)return;const form=new FormData(event.currentTarget);const payload=Object.fromEntries([...form].map(([key,value])=>[key,typeof value==='string'&&value.trim()?value.trim():null]));setBusy(true);setError('');try{await write('/api/v1/inquiries','POST',{...payload,...(selectedCard?{card_design_id:selectedCard.id,interested_template:'Card: '+selectedCard.name}:selected?{template_id:selected.id,interested_template:selected.name}:{})});setSent(true);void trackPublicAction('inquiry_sent',selected?.id)}catch(e){setError(errorMessage(e))}finally{setBusy(false)}}
+ async function submit(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(pending.current)return;
+    const fields=Object.fromEntries(new FormData(event.currentTarget));
+    const base='/api/v1/inquiries/'+flow;
+    pending.current=true;
+    setBusy(true);
+    setError('');
+    try{
+        if(step===1){
+            const design=selectedCard?{card_design_id:selectedCard.id,interested_template:'Card: '+selectedCard.name}
+                :selected?{template_id:selected.id,interested_template:selected.name}:{};
+            await write(base+'/contact','POST',{...fields,...design});
+            void trackPublicAction('inquiry_sent',selected?.id);
+        }else if(step===2 && date){
+            await write(base+'/details','PATCH',{wedding_date:date});
+        }else if(step===3 && Object.values(fields).some(value=>String(value).trim())){
+            await write(base+'/details','PATCH',fields);
+        }
+        setStep(step+1);
+    }catch(e){setError(errorMessage(e))}
+    finally{pending.current=false;setBusy(false)}
+ }
 
- return sent?<div className="sp-thankyou" role="status"><Check/><h2>{d.contact_success_title}</h2><p>{d.contact_success_copy}</p><a href="/templates" className="sp-button">Keep exploring </a></div>:<form noValidate className="sp-inquiry" onSubmit={submit}><fieldset disabled={busy}><legend>{d.contact_form_title}</legend>{(selectedCard||selected)&&<p className="sp-selected">Your chosen {selectedCard?'card':'design'} <strong>{(selectedCard||selected)?.name}</strong></p>}<div className="sp-form-row"><label>Your name<input name="name" autoComplete="name" maxLength={160} data-required="true" placeholder="How should we call you?"/></label><label>{d.contact_date_label} <input name="wedding_date" type="date" min="1900-01-01" max="9999-12-31"/></label></div><label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@example.com"/></label><div className="sp-form-row"><label>Mobile number<input name="mobile" type="tel" autoComplete="tel" maxLength={24} placeholder="Include country code"/></label><label>WhatsApp number<input name="whatsapp" type="tel" maxLength={24} placeholder="If different from mobile"/></label></div><small><span className="required-field-marker" aria-hidden="true">*</span> Share at least one contact method so we can reply.</small>{!selected&&!selectedCard&&<label>Preferred design <input name="interested_template" maxLength={160} placeholder="A design you love, or a little inspiration"/></label>}<label>{d.contact_message_label}<textarea name="message" rows={4} maxLength={4000} placeholder="Your venues, colours, ideas… we’re listening."/></label><label className="privacy-form-consent"><input type="checkbox" name="privacy_consent" value="1" data-required="true"/> I agree to the use of the contact and event details submitted to respond to this enquiry. <a href="/privacy-policy">Privacy notice</a></label><p className="enquiry-guardian-note">Under 18? Please ask a parent or guardian to enquire using their own contact details. Do not submit a child’s personal details here.</p>{error&&<p role="alert" className="sp-error">{error}</p>}<button className="sp-button" type="submit">{busy?'Sending…':d.contact_submit} </button><small>Your details are used to respond to this inquiry. <a href="/privacy-policy">{d.navigation_privacy}</a></small></fieldset></form>
-
+ if(step===4)return <div className="sp-thankyou" role="status"><Check/><h2 ref={heading} tabIndex={-1}>{d.contact_success_title}</h2><p>We’ve received your enquiry and will contact you on the number you shared.</p><a href="/templates" className="sp-button">Keep exploring</a></div>;
+ return <form noValidate className="sp-inquiry" onSubmit={submit}>
+    <fieldset disabled={busy}>
+        <small>Step {step} of 3</small>
+        <h2 ref={heading} tabIndex={-1}>{step===1?d.contact_form_title:step===2?'When is your event?':'Anything else we should know?'}</h2>
+        {(selectedCard||selected)&&<p className="sp-selected">Your chosen design <strong>{(selectedCard||selected)?.name}</strong></p>}
+        {step===1&&<>
+            <label>Your name<input name="name" autoComplete="name" maxLength={160} data-required="true"/></label>
+            <label>Mobile number<input name="mobile" type="tel" autoComplete="tel" maxLength={24} data-required="true" data-rule="callback-phone" placeholder="Include country code"/></label>
+            <label className="privacy-form-consent"><input type="checkbox" name="privacy_consent" value="1" data-required="true"/> I agree that the studio may save my enquiry and contact me about my invitation. <a href="/privacy-policy">Privacy notice</a></label>
+            <small>Under 18? Ask a parent or guardian to enquire using their own details.</small>
+        </>}
+        {step===2&&<>
+            <p>Your callback request is saved. If you have a date, add it here.</p>
+            <label>{d.contact_date_label}<input name="wedding_date" type="date" value={date} max="9999-12-31" onChange={event=>setDate(event.target.value)}/></label>
+        </>}
+        {step===3&&<>
+            <p>Your callback is already requested. You can finish here or share more details.</p>
+            <label>{d.contact_message_label}<textarea name="message" maxLength={4000} rows={3} placeholder="A venue, style or question…"/></label>
+            <details><summary>More contact and design details</summary>
+                <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254}/></label>
+                <label>WhatsApp number<input name="whatsapp" type="tel" maxLength={24} placeholder="If different from mobile"/></label>
+                {!selected&&!selectedCard&&<label>Preferred design<input name="interested_template" maxLength={160}/></label>}
+            </details>
+        </>}
+        {error&&<p role="alert" className="sp-error">{error}</p>}
+        <button className="sp-button" type="submit">{busy?'Saving…':step===1?'Next':step===2?(date?'Next':'Skip date'):'Submit enquiry'}</button>
+    </fieldset>
+ </form>;
 }
 
 function NativeCountdown({date}:{date?:string}){
@@ -94,6 +145,11 @@ function Demo({page}:{page:Page}){const d=page.siteDesign??defaults;const [ready
 function Studio(){
 
  const initial=useRef<Page>(JSON.parse(document.getElementById('public-page-data')!.textContent!));const [page,setPage]=useState(initial.current),[busy,setBusy]=useState(false),[error,setError]=useState(''),[preview,setPreview]=useState<Card|null>(null),[search,setSearch]=useState('');const pending=useRef<AbortController|null>(null);const main=useRef<HTMLElement>(null);
+ const openPreview = (card: Card) => {
+    void trackPublicAction('template_preview', card.id);
+    setPreview(card);
+ };
+
 
  useEffect(()=>{document.getElementById('public-fallback')?.remove();if(initial.current.page!=='demo')finishInitialInvitationLoad();async function navigate(url:URL,pop=false){pending.current?.abort();const controller=new AbortController();pending.current=controller;setBusy(true);setError('');try{const response=await fetch(url.pathname+url.search,{headers:{'X-Public-Spa':'1',Accept:'application/json'},credentials:'same-origin',signal:controller.signal});if(!response.ok)throw new Error(response.status===404?'That page could not be found.':'The page could not load. Please try again.');const next:Page=await response.json();const destination=response.redirected?new URL(response.url):url;const target=destination.pathname+destination.search+destination.hash;if(!pop)history.pushState({},'',target);else if(response.redirected)history.replaceState({},'',target);setPage(next);setPreview(null);setSearch('');window.scrollTo({top:0,behavior:'instant'});requestAnimationFrame(()=>{main.current?.focus({preventScroll:true});if(destination.hash)document.getElementById(destination.hash.slice(1))?.scrollIntoView()})}catch(e){if(!(e instanceof DOMException&&e.name==='AbortError'))setError(errorMessage(e))}finally{if(pending.current===controller)setBusy(false)}}
 
@@ -154,7 +210,7 @@ function Studio(){
  const isHome=page.page==='home';
  const CollectionHeading=isHome?'h2':'h1';
  const templateCards=cards.map((card,index)=><TemplateCard key={card.id} card={card} d={d} index={index}
-     preview={design=>{void trackPublicAction('template_preview',design.id);setPreview(design)}}/>);
+     preview={openPreview}/>);
 
  if(page.page==='demo'&&window.self!==window.top&&new URLSearchParams(location.search).get('embedded')==='1')return <div className="royal-embedded"><Demo page={page}/></div>;
  if(page.page==='demo')return <><Demo key={page.preview?.rendererKey} page={page}/><ContactFloat url={page.whatsapp} instagram={page.instagram}/>{busy&&<div className="sp-progress" role="status" aria-label="Loading page"/>}{error&&<div className="sp-route-error" role="alert">{error}<button onClick={()=>setError('')}>Dismiss</button></div>}</>;
@@ -163,7 +219,7 @@ function Studio(){
 
  <main ref={main} tabIndex={-1} className="sp-main" key={page.canonical}>
 
- {isHome&&<RoyalHero d={d} page={page} onPreview={card=>{void trackPublicAction('template_preview',card.id);setPreview(card)}}/>}
+ {isHome&&<RoyalHero d={d} page={page} onPreview={openPreview}/>}
  {(isHome||page.page==='categories')&&(d.occasions_show||!isHome)&&<OccasionShowcase key={location.search} d={d} items={page.categories}/>}
 
 
@@ -194,7 +250,7 @@ function Studio(){
 
  {page.cardsEnabled&&['cards','card'].includes(page.page)&&<Suspense fallback={<p role="status">Opening card collection…</p>}><PublicCards designs={page.cardDesigns??[]} design={page.cardDesign} formats={page.cardFormats??[]} religions={page.cardReligions??[]}/></Suspense>}
  {page.cardsEnabled&&isHome&&d.products_show&&<section className="sp-section"><h2>{d.products_title}</h2><div className="sp-hero-actions"><a className="sp-button" href="/templates">{d.navigation_websites}</a><a className="sp-button sp-button-light" href="/cards">{d.navigation_cards}</a></div></section>}
- {page.page==='template'&&page.template&&<section className="sp-section sp-detail"><div><a href="/templates" className="sp-text-link"> The collection</a><span className="sp-eyebrow">{page.template.category}</span><h1>{page.template.name}</h1><div className="sp-detail-price"><TemplatePrice price={page.template.price} listPrice={page.template.listPrice}/></div><p>{d.detail_description}</p><div className="sp-detail-actions"><a onClick={()=>void trackPublicAction('template_preview',page.template?.id)} href={'/templates/'+page.template.slug+'/demo'} target="_blank" rel="noopener noreferrer" className="sp-button"><Play size={14}/> {d.detail_preview}</a>{page.template.orderUrl&&<a className="sp-button sp-button-light" onClick={()=>void trackPublicAction('whatsapp_order',page.template?.id)} href={page.template.orderUrl} target="_blank" rel="noopener noreferrer"><WhatsApp/> {d.detail_order}</a>}<a onClick={()=>void trackPublicAction('contact_click',page.template?.id)} href={'/contact?template='+page.template.slug} className="sp-text-link">{d.detail_contact}</a></div><div className="sp-detail-notes"><span><Check size={15}/> Prepared by our studio</span><span><Check size={15}/> Your content, your celebration</span><span><Check size={15}/> One link to share with your guests</span></div></div><a onClick={()=>void trackPublicAction('template_preview',page.template?.id)} href={'/templates/'+page.template.slug+'/demo'} target="_blank" rel="noopener noreferrer" className="sp-detail-art">{page.template.image&&<img src={page.template.image} alt={page.template.name+' invitation design'}/>}<span><Play size={16}/> Step inside the invitation</span></a></section>}
+ {page.page==='template'&&page.template&&<section className="sp-section sp-detail"><div><a href="/templates" className="sp-text-link"> The collection</a><span className="sp-eyebrow">{page.template.category}</span><h1>{page.template.name}</h1><div className="sp-detail-price"><TemplatePrice price={page.template.price} listPrice={page.template.listPrice}/></div><p>{d.detail_description}</p><div className="sp-detail-actions"><button type="button" aria-haspopup="dialog" onClick={()=>page.template && openPreview(page.template)} className="sp-button"><Play size={14}/> {d.detail_preview}</button>{page.template.orderUrl&&<a className="sp-button sp-button-light" onClick={()=>void trackPublicAction('whatsapp_order',page.template?.id)} href={page.template.orderUrl} target="_blank" rel="noopener noreferrer"><WhatsApp/> {d.detail_order}</a>}<a onClick={()=>void trackPublicAction('contact_click',page.template?.id)} href={'/contact?template='+page.template.slug} className="sp-text-link">{d.detail_contact}</a></div><div className="sp-detail-notes"><span><Check size={15}/> Prepared by our studio</span><span><Check size={15}/> Your content, your celebration</span><span><Check size={15}/> One link to share with your guests</span></div></div><button type="button" aria-haspopup="dialog" onClick={()=>page.template && openPreview(page.template)} className="sp-detail-art">{page.template.image&&<img src={page.template.image} alt={page.template.name+' invitation design'}/>}<span><Play size={16}/> Step inside the invitation</span></button></section>}
 
  {page.page==='contact'&&<section className="sp-section sp-contact"><div><h1>{d.contact_title}</h1><p>{d.contact_description}</p>{(page.whatsapp||page.instagram)&&<div className="sp-contact-channels">{page.whatsapp&&<a href={page.whatsapp} target="_blank" rel="noopener noreferrer" className="sp-button sp-button-light"><WhatsApp/> {d.contact_whatsapp}</a>}{page.instagram&&<a href={page.instagram} target="_blank" rel="noopener noreferrer" className="sp-button sp-button-light"><Instagram size={18}/> {d.contact_instagram}</a>}</div>}<address className="sp-business-contact"><strong>{page.business.business_name}</strong>{page.business.business_place&&<p>{page.business.business_place}</p>}{page.business.business_phone&&<p><a href={'tel:'+page.business.business_phone.replace(/[^+0-9]/g,'')}>{page.business.business_phone}</a></p>}{page.business.business_email&&<p><a href={'mailto:'+page.business.business_email}>{page.business.business_email}</a></p>}</address></div><Inquiry d={d} key={page.selectedCard?'card-'+page.selectedCard.id:page.selected?.id??'general'} selected={page.selected} selectedCard={page.selectedCard}/></section>}
 
@@ -209,7 +265,7 @@ function Studio(){
  {page.page!=='contact'&&!isHome&&d.cta_show&&<section className="sp-final-cta"><h2>{d.cta_title}</h2>{d.cta_button&&d.cta_button_url&&<a href={d.cta_button_url} className="sp-button">{d.cta_button}</a>}</section>}
 
 
- </main><footer className="sp-footer"><div><PublicBrand name={page.brand} logo={page.lightLogo || d.navigation_logo}/><p>{d.footer_copy}</p></div><nav aria-label="Footer navigation">{page.instagram&&<a href={page.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}<a href="/templates">{d.navigation_websites}</a>{page.cardsEnabled&&<a href="/cards">{d.navigation_cards}</a>}<a href="/categories">{d.navigation_categories}</a><a href="/about">{d.navigation_about}</a><a href="/contact">{d.navigation_contact}</a><a href="/privacy-policy">{d.navigation_privacy}</a><a href="/terms-and-conditions">{d.navigation_terms}</a><a href="/sitemap">{d.navigation_sitemap}</a></nav><div className="royal-footer-col"><strong>{d.navigation_categories}</strong>{page.categories.map(c=><a key={c.id} href={'/categories/'+c.slug}>{c.name}</a>)}{!page.categories.length&&<a href="/categories">{d.occasions_title}</a>}</div><div className="royal-footer-col"><strong>{d.navigation_contact}</strong>{page.business.business_place&&<span>{page.business.business_place}</span>}{page.business.business_email&&<a href={'mailto:'+page.business.business_email}>{page.business.business_email}</a>}{page.business.business_phone&&<a href={'tel:'+page.business.business_phone.replace(/[^+0-9]/g,'')}>{page.business.business_phone}</a>}{page.whatsapp&&<a href={page.whatsapp}>WhatsApp</a>}</div><div className="sp-footer-bottom"><span>© {new Date().getFullYear()} {page.brand}</span></div></footer><ContactFloat url={page.whatsapp} instagram={page.whatsapp?null:page.instagram}/></div>
+ </main><footer className="sp-footer"><div><PublicBrand name={page.brand} logo={d.navigation_logo || page.lightLogo || ''}/><p>{d.footer_copy}</p></div><nav aria-label="Footer navigation">{page.instagram&&<a href={page.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}<a href="/templates">{d.navigation_websites}</a>{page.cardsEnabled&&<a href="/cards">{d.navigation_cards}</a>}<a href="/categories">{d.navigation_categories}</a><a href="/about">{d.navigation_about}</a><a href="/contact">{d.navigation_contact}</a><a href="/privacy-policy">{d.navigation_privacy}</a><a href="/terms-and-conditions">{d.navigation_terms}</a><a href="/sitemap">{d.navigation_sitemap}</a></nav><div className="royal-footer-col"><strong>{d.navigation_categories}</strong>{page.categories.map(c=><a key={c.id} href={'/categories/'+c.slug}>{c.name}</a>)}{!page.categories.length&&<a href="/categories">{d.occasions_title}</a>}</div><div className="royal-footer-col"><strong>{d.navigation_contact}</strong>{page.business.business_place&&<span>{page.business.business_place}</span>}{page.business.business_email&&<a href={'mailto:'+page.business.business_email}>{page.business.business_email}</a>}{page.business.business_phone&&<a href={'tel:'+page.business.business_phone.replace(/[^+0-9]/g,'')}>{page.business.business_phone}</a>}{page.whatsapp&&<a href={page.whatsapp}>WhatsApp</a>}</div><div className="sp-footer-bottom"><button className="pearl-preferences" onClick={openPreferences}>Cookie settings</button><span>© {new Date().getFullYear()} {page.brand}</span></div></footer><ContactFloat url={page.whatsapp} instagram={page.instagram}/></div>
 
 }
 

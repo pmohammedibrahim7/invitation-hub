@@ -1,0 +1,4 @@
+img, picture, canvas, audio, video {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+}

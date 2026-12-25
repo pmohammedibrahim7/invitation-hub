@@ -40,7 +40,7 @@ final class CinematicCollectionTest extends TestCase
                 $key = $slug.'-v1';
                 $template = Template::where('slug', $slug)->sole();
                 self::assertSame($category, $template->category->slug);
-                self::assertSame('₹449', $template->price_display);
+                self::assertSame('₹599', $template->price_display);
                 self::assertFileExists(public_path('images/templates/'.$key.'.jpg'));
                 $demo = $this->get('/templates/'.$slug.'/demo', ['X-Public-Spa' => '1'])
                     ->assertOk()->assertJsonPath('preview.rendererKey', $key)

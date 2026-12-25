@@ -36,14 +36,14 @@ final class EventDateAndPricingTest extends TestCase
         $this->postJson('/api/v1/inquiries',['name'=>'Guest','email'=>'guest@example.test','wedding_date'=>'2029-06-20','privacy_consent'=>true])->assertUnprocessable()->assertJsonValidationErrors('wedding_date');
         $this->travelBack();
     }
-    public function test_blank_website_prices_default_to_349_without_overwriting_card_or_custom_prices():void
+    public function test_blank_website_prices_default_to_599_and_lower_prices_are_raised_without_changing_card_prices():void
     {
-        $this->setupInvitation();$template=Template::sole();$template->update(['price_text'=>'  ']);self::assertSame('349',$template->fresh()->price_text);self::assertSame('₹349',$template->fresh()->price_display);
+        $this->setupInvitation();$template=Template::sole();$template->update(['price_text'=>'  ']);self::assertSame('599',$template->fresh()->price_text);self::assertSame('₹599',$template->fresh()->price_display);
         $template->update(['price_text'=>'799']);self::assertSame('₹799',$template->fresh()->price_display);
-        $template->update(['price_text'=>null]);self::assertSame('349',$template->fresh()->price_text);
+        $template->update(['price_text'=>null]);self::assertSame('599',$template->fresh()->price_text);
         self::assertSame('50',CardDesign::where('renderer_key','muslim-letter-v1')->sole()->price_text);
-        DB::table('templates')->where('id',$template->id)->update(['price_text'=>'']);$migration=require database_path('migrations/2026_11_29_000020_default_website_template_prices.php');$migration->up();self::assertSame('349',$template->fresh()->price_text);
-        $template->update(['price_text'=>'149']);$migration->up();self::assertSame('149',$template->fresh()->price_text);
+        DB::table('templates')->where('id',$template->id)->update(['price_text'=>'']);$migration=require database_path('migrations/2026_12_17_000035_enforce_minimum_website_template_price.php');$migration->up();self::assertSame('599',$template->fresh()->price_text);
+        $template->update(['price_text'=>'149']);self::assertSame('599',$template->fresh()->price_text);
         $this->travelBack();
     }
 
@@ -53,35 +53,31 @@ final class EventDateAndPricingTest extends TestCase
         $template = Template::sole();
         $endpoint = '/api/v1/admin/templates/'.$template->id;
         $fields = ['name' => $template->name, 'category_id' => $template->category_id, 'active' => true];
-        foreach (['349' => '₹999', '399' => '₹1,099', '449' => '₹1,199'] as $final => $list) {
-            $this->putJson($endpoint, $fields + ['price_text' => (string) $final])->assertOk()
-                ->assertJsonPath('data.price_display', '₹'.$final)
-                ->assertJsonPath('data.list_price_display', $list);
-        }
-
-        $this->putJson($endpoint, $fields + ['list_price' => 449])->assertUnprocessable()->assertJsonValidationErrors('list_price');
+        $this->putJson($endpoint, $fields + ['price_text' => '599', 'list_price' => 1299])->assertOk()
+            ->assertJsonPath('data.price_display', '₹599')->assertJsonPath('data.list_price_display', '₹1,299');
+        $this->putJson($endpoint, $fields + ['price_text' => '449'])->assertUnprocessable()->assertJsonValidationErrors('price_text');
+        $this->putJson($endpoint, $fields + ['price_text' => '599', 'list_price' => 449])->assertUnprocessable()->assertJsonValidationErrors('list_price');
         $this->putJson($endpoint, $fields + ['list_price' => 1299])->assertOk()
             ->assertJsonPath('data.list_price', 1299)->assertJsonPath('data.list_price_display', '₹1,299');
         $this->get('/templates/'.$template->slug, ['X-Public-Spa' => '1'])->assertOk()
-            ->assertJsonPath('template.price', '₹449')->assertJsonPath('template.listPrice', '₹1,299');
+            ->assertJsonPath('template.price', '₹599')->assertJsonPath('template.listPrice', '₹1,299');
         $this->putJson($endpoint, $fields + ['list_price' => null])->assertOk()
-            ->assertJsonPath('data.list_price_display', '₹1,199');
+            ->assertJsonPath('data.list_price_display', null);
     }
 
     public function test_named_animated_templates_have_premium_prices_on_install_and_upgrade(): void
     {
         $this->withoutVite();
-        $this->artisan('catalog:install-templates', ['keys' => ['palace-muslim-v2', 'moonlit-pavilion-v1', 'palace-hindu-v2']])
+        $this->artisan('catalog:install-templates', ['keys' => ['palace-muslim-v2', 'moonlit-pavilion-v1', 'palace-hindu-v2', 'lantern-courtyard-v1', 'magnolia-conservatory-v1', 'courtyard-study-v3', 'sunrise-courtyard-v1']])
             ->assertSuccessful();
-        $this->assertDatabaseCount('templates', 3);
+        $this->assertDatabaseCount('templates', 7);
         foreach (Template::all() as $template) {
-            self::assertSame('₹449', $template->price_display);
-            self::assertSame('₹1,199', $template->list_price_display);
+            self::assertSame('₹999', $template->price_display);
+            self::assertSame('₹1,999', $template->list_price_display);
         }
         DB::table('templates')->update(['price_text' => '399']);
-        $migration = require database_path('migrations/2026_12_07_000027_add_template_list_prices.php');
-        $migration->down();
+        $migration = require database_path('migrations/2026_12_12_000034_price_animated_invitations.php');
         $migration->up();
-        self::assertSame(3, Template::where('price_text', '449')->count());
+        self::assertSame(7, Template::where('price_text', '999')->where('list_price', 1999)->count());
     }
 }

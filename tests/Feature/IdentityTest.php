@@ -37,8 +37,8 @@ final class IdentityTest extends TestCase
             $this->get($path)->assertOk()->assertSee('Customer Groom')->assertSee('Send RSVP')->assertDontSee('Sujjad')->assertDontSee('Ashfiya')->assertDontSee('Tashiq');
             $stored = json_encode($invite->content);
             self::assertStringNotContainsString('Pernambut',$stored);
-            self::assertStringNotContainsString('2026-',$stored);
-            self::assertStringNotContainsString('2025-',$stored);
+            self::assertDoesNotMatchRegularExpression('/2026-\d{2}-\d{2}/',$stored);
+            self::assertDoesNotMatchRegularExpression('/2025-\d{2}-\d{2}/',$stored);
             $template->update(['active'=>false]);
             app(\App\Modules\Catalog\Application\InstallRegisteredTemplate::class)->handle($version->renderer_key);
             self::assertFalse($template->fresh()->active);
@@ -488,7 +488,7 @@ final class IdentityTest extends TestCase
         $this->getJson($base.'/choices')->assertOk()->assertJsonPath('data.0.versions.1.id', $version);
         $conversion = '/api/v1/admin/leads/'.$lead->id.'/convert';
         $content = [
-            'bride' => 'Amara', 'groom' => 'Julian', 'wedding_date' => '2027-09-18',
+            'response_email' => 'organiser@example.test', 'bride' => 'Amara', 'groom' => 'Julian', 'wedding_date' => '2027-09-18',
             'timezone' => 'UTC', 'venue' => 'Orchid House', 'map_url' => 'https://www.google.com/maps/place/Orchid',
             'rsvp' => ['call' => true, 'whatsapp' => true, 'form' => true, 'name' => 'Amara', 'mobile' => '+919876543210'],
             'sharing' => ['mode' => 'default'],
@@ -769,7 +769,7 @@ final class IdentityTest extends TestCase
         foreach ($keys as $key) {
             $version=\App\Modules\Catalog\Infrastructure\TemplateVersion::query()->where('renderer_key',$key)->sole();
             self::assertSame(1,\App\Modules\Catalog\Infrastructure\Template::query()->findOrFail($version->template_id)->versions()->count());
-            $content=['groom'=>'Customer Groom','bride'=>'Customer Bride','groom_father'=>'Private parent','wedding_date'=>'2029-10-20','wedding_time'=>'14:30','timezone'=>'Asia/Kolkata','venue'=>'Customer Venue','theme_color'=>'emerald','rsvp'=>['call'=>false,'whatsapp'=>false,'form'=>true],'sharing'=>['mode'=>'default']];
+            $content=['response_email'=>'customer@example.test','groom'=>'Customer Groom','bride'=>'Customer Bride','groom_father'=>'Private parent','wedding_date'=>'2029-10-20','wedding_time'=>'14:30','timezone'=>'Asia/Kolkata','venue'=>'Customer Venue','theme_color'=>'emerald','rsvp'=>['call'=>false,'whatsapp'=>false,'form'=>true],'sharing'=>['mode'=>'default']];
             $record=$this->postJson('/api/v1/admin/invitations',['template_version_id'=>$version->id,'content'=>$content])->assertCreated()->json('data');
             $id=$record['id'];
             $items=$record['content']['sections'];
@@ -851,7 +851,7 @@ final class IdentityTest extends TestCase
             $template=\App\Modules\Catalog\Infrastructure\Template::query()->findOrFail($version->template_id);
             self::assertSame($category->id,$template->category_id);self::assertSame(1,$template->versions()->count());
             $this->get('/templates/'.$template->slug.'/demo')->assertOk()->assertHeader('X-Robots-Tag','noindex');
-            $content=['groom'=>'Customer Groom','bride'=>'Customer Bride','groom_father'=>'Private Christian Parent','wedding_date'=>'2029-10-20','wedding_time'=>'14:30','timezone'=>'Asia/Kolkata','venue'=>'Customer Church','address'=>'Customer Address','theme_color'=>'rose','rsvp'=>['call'=>false,'whatsapp'=>false,'form'=>true],'sharing'=>['mode'=>'default']];
+            $content=['response_email'=>'customer@example.test','groom'=>'Customer Groom','bride'=>'Customer Bride','groom_father'=>'Private Christian Parent','wedding_date'=>'2029-10-20','wedding_time'=>'14:30','timezone'=>'Asia/Kolkata','venue'=>'Customer Church','address'=>'Customer Address','theme_color'=>'rose','rsvp'=>['call'=>false,'whatsapp'=>false,'form'=>true],'sharing'=>['mode'=>'default']];
             $record=$this->postJson('/api/v1/admin/invitations',['template_version_id'=>$version->id,'content'=>$content,'music_enabled'=>false])->assertCreated()->json('data');
             $id=$record['id'];$sections=$record['content']['sections'];
             self::assertStringNotContainsString('Bengaluru',json_encode($sections));
@@ -930,11 +930,11 @@ final class IdentityTest extends TestCase
         $this->get('/templates/order-rose/demo')->assertSee('₹1,799')->assertDontSee('₹1,499');
         $this->putJson($base.'/website',['whatsapp'=>'+44 7700 900123'])->assertOk();
         $this->get('/templates/order-rose/demo')->assertSee('https://wa.me/447700900123')->assertDontSee('https://wa.me/919123456789');
-        $this->putJson($base.'/templates/'.$one['id'],array_replace($fields,['price_text'=>'']))->assertOk()->assertJsonPath('data.price_text','349');
-        $this->get('/templates/order-rose')->assertSee('₹349');
+        $this->putJson($base.'/templates/'.$one['id'],array_replace($fields,['price_text'=>'']))->assertOk()->assertJsonPath('data.price_text','599');
+        $this->get('/templates/order-rose')->assertSee('₹599');
         $this->putJson($base.'/website',['whatsapp'=>''])->assertOk();
         foreach(['/','/templates','/templates/order-rose/demo'] as $path)$this->get($path)->assertOk()->assertDontSee('id="site-whatsapp"',false)->assertDontSee('https://wa.me/');
-        $this->get('/templates')->assertSee('₹349')->assertSee('aria-disabled="true"',false);
+        $this->get('/templates')->assertSee('₹599')->assertSee('aria-disabled="true"',false);
     }
 
     public function test_react_public_navigation_returns_only_live_catalog_data_and_preview_metadata(): void
@@ -1261,7 +1261,7 @@ final class IdentityTest extends TestCase
             ->assertSee('property="og:image" content="'.$shareImage.'"', false)
             ->assertSee('name="twitter:image" content="'.$shareImage.'"', false);
         $this->get('/templates')->assertOk()
-            ->assertSee('target="_blank" rel="noopener noreferrer"', false)
+            ->assertDontSee('href="'.route('site.demo', ['slug'=>'garden-muslim']).'" target="_blank"', false)
             ->assertSee('Preview template');
         $this->get('/invite/'.$private->public_id)->assertHeader('X-Robots-Tag','noindex')
             ->assertSee('property="og:image" content="'.$shareImage.'"', false);

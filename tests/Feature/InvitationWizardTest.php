@@ -26,6 +26,18 @@ final class InvitationWizardTest extends TestCase
         return [$user,['template_version_id'=>$template->latestVersion->id,'content'=>['bride'=>'Example Bride','groom'=>'Example Groom','wedding_date'=>'2029-01-31','timezone'=>'Asia/Kolkata','rsvp'=>['call'=>false,'whatsapp'=>false,'form'=>false],'sharing'=>['mode'=>'default']]]];
     }
 
+    public function test_enabling_guest_responses_requires_a_customer_email_and_returns_a_separate_published_link(): void
+    {
+        [, $payload] = $this->setupEditor();
+        $payload['content']['rsvp']['form'] = true;
+        $base = '/api/v1/admin/invitations';
+        $this->postJson($base,$payload)->assertUnprocessable()->assertJsonValidationErrors('content.response_email');
+        $payload['content']['response_email'] = 'owner@example.test';
+        $draft = $this->postJson($base,$payload)->assertCreated()->assertJsonPath('data.response_url', null)->json('data');
+        $published = $this->putJson($base.'/'.$draft['id'].'/state',['status'=>'published','revision'=>$draft['revision']])->assertOk()->json('data');
+        self::assertStringEndsWith('/rsvp-responses/'.$draft['public_id'], $published['response_url']);
+    }
+
     public function test_optional_photos_are_validated_then_attached_atomically_on_final_submission():void
     {
         [, $payload]=$this->setupEditor();
@@ -65,7 +77,7 @@ final class InvitationWizardTest extends TestCase
 
     public function test_calendar_month_expiry_is_enforced_before_cleanup_and_clamps_short_months():void
     {
-        [, $payload]=$this->setupEditor();$payload['content']['rsvp']['form']=true;$payload['content']['sections']=[['id'=>(string)\Illuminate\Support\Str::uuid(),'type'=>'event','version'=>1,'enabled'=>true,'payload'=>['title'=>'Reception','date'=>'2029-02-28']]];
+        [, $payload]=$this->setupEditor();$payload['content']['rsvp']['form']=true;$payload['content']['response_email']='customer@example.test';$payload['content']['sections']=[['id'=>(string)\Illuminate\Support\Str::uuid(),'type'=>'event','version'=>1,'enabled'=>true,'payload'=>['title'=>'Reception','date'=>'2029-02-28']]];
         $id=$this->postJson('/api/v1/admin/invitations',$payload)->assertCreated()->json('data.id');$record=Invitation::findOrFail($id);$record->forceFill(['status'=>'published'])->save();
         self::assertSame('2029-05-28 23:59:59',app(WeddingRetention::class)->expires($record->content)->format('Y-m-d H:i:s'));
         self::assertSame('2029-04-30',app(WeddingRetention::class)->expires(['wedding_date'=>'2029-01-31'])->format('Y-m-d'));

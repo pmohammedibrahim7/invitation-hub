@@ -11,7 +11,7 @@ use Illuminate\Validation\Rule;
 
 final class PrivacyController
 {
-    public const PAGES = ['home','templates','template','categories','category','about','contact','privacy','terms','directory','demo'];
+    public const PAGES = ['home','templates','template','categories','category','about','contact','privacy','terms','directory','demo','cards','card'];
 
     private function current(Request $request): ?object
     {

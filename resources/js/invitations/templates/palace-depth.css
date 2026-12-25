@@ -1,0 +1,5 @@
+body:is([data-invitation-template="palace-hindu-v3"], [data-invitation-template="palace-muslim-v3"], [data-invitation-template="moonlit-pavilion-v2"]) > .invitation-page {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}

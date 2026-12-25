@@ -17,14 +17,16 @@ final class Template extends Model
 
     public function setPriceTextAttribute(?string $value):void
     {
-        $this->attributes['price_text']=trim($value??'')===''?'349':$value;
+        $value = trim($value ?? '');
+        $amount = Price::amount($value);
+        $this->attributes['price_text'] = $value === '' || ($amount !== null && $amount < 599) ? '599' : $value;
     }
 
     protected $appends = ['price_display', 'list_price_display'];
 
     public function getPriceDisplayAttribute(): string
     {
-        return Price::display(trim($this->price_text??'')===''?'349':$this->price_text);
+        return Price::display(trim($this->price_text??'')===''?'599':$this->price_text);
     }
 
     public function getListPriceDisplayAttribute(): ?string
@@ -35,7 +37,7 @@ final class Template extends Model
         return $final !== null && $list !== null && $list > $final ? '₹'.number_format($list) : null;
     }
 
-    protected $attributes = ['active' => false,'price_text'=>'349'];
+    protected $attributes = ['active' => false,'price_text'=>'599'];
 
     protected function casts(): array
     {

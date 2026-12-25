@@ -38,6 +38,10 @@ final class LeadRequest extends FormRequest
             'message' => ['nullable', 'string', 'max:4000'],
         ];
 
+        if ($this->routeIs('inquiries.contact')) {
+            $rules['mobile'] = ['required', ...$phone, 'regex:/^(?=(?:\D*\d){7,15}\D*$).+$/'];
+        }
+
         if ($this->routeIs('admin.leads.store', 'admin.leads.update')) {
             $rules['payment_status'] = ['sometimes', 'required', Rule::enum(PaymentStatus::class)];
             $rules['source'] = ['sometimes', 'nullable', Rule::in(['website', 'whatsapp', 'instagram', 'friends_relatives', 'other'])];

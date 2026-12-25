@@ -15,7 +15,7 @@ type Invitation = {
     occasion:string;
     id: number; revision: number; status: Status; content: InvitationContent & { sections?: InvitationSection[] };
     template_version: { defaults?:{excluded_features?:string[]}; version: number; renderer_key: string };
-    expires_at?:string|null;public_url: string; preview_url: string;
+    expires_at?:string|null;response_url?: string|null;public_url: string; preview_url: string;
 };
 type Lead = { reference:string; id: number; name: string; wedding_date: string | null; template_id: number | null; converted_invitation_id: number | null };
 type Rsvp = { id: number; guest_name: string; attending: boolean; guest_count: number; message: string | null; created_at: string };
@@ -223,7 +223,7 @@ export default function Invitations({can}:{can:(key:string)=>boolean}) {
         </section>}
         {editor?.mode === 'edit' && <section className="panel lead-state">
             <h2>Edit invitation</h2><p>Changes are saved only when you finish the final step. Existing photos remain attached; new photos are added unless you replace the social image.</p>
-            <InvitationForm key={editor.record.revision} creating={false} savedOccasion={editor.record.occasion} savedExclusions={editor.record.template_version.defaults?.excluded_features} canUpload={can('media.upload')&&can('media.manage')} busy={busy} choices={[]} content={editor.record.content} save={save}
+            <InvitationForm key={editor.record.revision} creating={false} savedOccasion={editor.record.occasion} savedRendererKey={editor.record.template_version.renderer_key} savedExclusions={editor.record.template_version.defaults?.excluded_features} canUpload={can('media.upload')&&can('media.manage')} busy={busy} choices={[]} content={editor.record.content} save={save}
                 close={() => setEditor({ mode: 'view', record: editor.record })} />
         </section>}
         {view && <section className="panel lead-state">
@@ -232,6 +232,7 @@ export default function Invitations({can}:{can:(key:string)=>boolean}) {
             {view.lead_reference && <p>Lead reference {can('leads.view') ? <a href={adminPath(`/leads?lead=${view.lead_id}`)}>{view.lead_reference}</a> : view.lead_reference}</p>}
             <p>{statuses[view.status]} · {view.template_version.renderer_key}</p>{view.expires_at&&<p>Guest access expires: {new Date(view.expires_at).toLocaleString()} (your browser time zone). Legal holds do not extend guest access.</p>}
             {view.status === 'published' && <label>Public invitation link<input readOnly value={view.public_url} onFocus={event => event.target.select()} /></label>}
+            {view.response_url && <label>Customer RSVP response link<input readOnly value={view.response_url} onFocus={event=>event.target.select()}/><button type="button" className="secondary" onClick={()=>void run(async()=>{await navigator.clipboard.writeText(view.response_url!);setNotice('Customer response link copied.')})}>Copy customer response link</button></label>}
             <div className="form-actions lead-state">
                 <a className="secondary" href={view.preview_url} target="_blank" rel="noreferrer">Preview invitation</a>
                 {view.status === 'published' && <button type="button" className="secondary" disabled={busy} onClick={() => void run(async () => {

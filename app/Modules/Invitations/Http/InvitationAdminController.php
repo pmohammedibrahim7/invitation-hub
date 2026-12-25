@@ -42,7 +42,7 @@ final class InvitationAdminController
             'id' => $template->id,
             'name' => $template->name,
             'versions' => $template->versions->map(fn ($version) => [
-                'id' => $version->id, 'version' => $version->version,
+                'id' => $version->id, 'version' => $version->version, 'renderer_key' => $version->renderer_key,
                 'occasion' => $version->occasion(),
                 'excluded_features' => $version->defaults['excluded_features'] ?? [],
                 'initial_sections' => $this->starterSections($version),
@@ -194,6 +194,8 @@ final class InvitationAdminController
             'lead_reference' => $invitation->lead?->reference,
             'occasion' => $invitation->templateVersion->occasion(),
             'expires_at'=>app(\App\Modules\Marketing\WeddingRetention::class)->expires($invitation->content)?->toIso8601String(),
+            'response_url' => $invitation->status === 'published' && filled($invitation->content['response_email'] ?? null) && ! $invitation->hasExpired() && $invitation->rsvpFormEnabled()
+                ? rtrim(config('app.url'), '/').route('customer.rsvp', $invitation->public_id, false) : null,
             'public_url' => $invitation->publicUrl(),
             'preview_url' => route('admin.invitations.preview', ['invitation' => $invitation->id]),
         ]], $status);

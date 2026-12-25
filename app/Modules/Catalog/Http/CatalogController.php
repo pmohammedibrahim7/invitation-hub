@@ -136,7 +136,11 @@ final class CatalogController
             'slug' => ['required', 'string', 'max:120', 'regex:/\A[a-z0-9]+(?:-[a-z0-9]+)*\z/', Rule::unique('templates')],
             'featured_order' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
             'showcase_url' => ['nullable', 'string', 'max:2048', 'url:https', new \App\Rules\PublicHttpsUrl],
-            'price_text' => ['nullable', 'string', 'max:80'],
+            'price_text' => ['nullable', 'string', 'max:80', function (string $attribute, mixed $value, \Closure $fail): void {
+                if (filled($value) && (($amount = \App\Modules\Catalog\Price::amount((string) $value)) === null || $amount < 599)) {
+                    $fail('The final template price must be at least ₹599.');
+                }
+            }],
             'list_price' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:99999999'],
         ]);
         $this->validateListPrice(new Template($fields));
@@ -154,7 +158,11 @@ final class CatalogController
             'slug' => ['prohibited'],
             'featured_order' => ['nullable', 'integer', 'min:0', 'max:2147483647'],
             'showcase_url' => ['nullable', 'string', 'max:2048', 'url:https', new \App\Rules\PublicHttpsUrl],
-            'price_text' => ['nullable', 'string', 'max:80'],
+            'price_text' => ['nullable', 'string', 'max:80', function (string $attribute, mixed $value, \Closure $fail): void {
+                if (filled($value) && (($amount = \App\Modules\Catalog\Price::amount((string) $value)) === null || $amount < 599)) {
+                    $fail('The final template price must be at least ₹599.');
+                }
+            }],
             'list_price' => ['sometimes', 'nullable', 'integer', 'min:1', 'max:99999999'],
             'active' => ['required', 'boolean'],
         ]);

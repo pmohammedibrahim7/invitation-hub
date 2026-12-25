@@ -88,3 +88,9 @@
     }
 }
 .business-logo-settings[data-light-logo=true]>img{background:#351425}
+
+.workspace .form-panel input.meta-pixel-id-input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.12em}
+
+
+.workspace .form-panel textarea.meta-pixel-id-input{display:block;width:100%;max-width:100%;min-width:0;min-height:7rem;box-sizing:border-box;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+

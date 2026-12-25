@@ -1,3 +1,4 @@
+import '../protectArtwork';
 import '../validation/forms';
 import {mountPrivacyControls} from '../privacy/PrivacyControls';
 import {mountLegacyFrames} from '../privacy/legacyFrames';

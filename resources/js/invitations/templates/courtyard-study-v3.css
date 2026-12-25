@@ -1,0 +1,96 @@
+[data-invitation-template="courtyard-study-v3"] > .invitation-page{width:100%;max-width:none;padding:0}
+.mughal-entry{height:100%;width:100%;position:relative;isolation:isolate;background:#201811;color:#fff4d9;overflow:hidden}
+.mughal-scene{position:absolute;left:50%;top:50%;width:max(100vw,149.0566svh);aspect-ratio:1264/848;transform:translate(-50%,-50%);perspective:1600px}
+.mughal-scene img{display:block;position:absolute;margin:0;max-width:none;pointer-events:none}
+.mughal-backdrop,.mughal-closed{inset:0;width:100%;height:100%}
+.mughal-leaf{width:17.16772%;height:79.24528%;top:8.01887%;backface-visibility:hidden;transition:transform 1.65s cubic-bezier(.35,0,.14,1),filter 1.65s}
+.mughal-leaf.left{left:32.83228%;transform-origin:left center}
+.mughal-leaf.right{left:50%;transform-origin:right center}
+.is-opening .mughal-closed{opacity:0}
+.is-opening .mughal-leaf.left{transform:rotateY(-96deg);filter:brightness(.63)}
+.is-opening .mughal-leaf.right{transform:rotateY(96deg);filter:brightness(.63)}
+.mughal-entry header{position:absolute;bottom:16%;left:5%;width:90%;text-align:center;pointer-events:none;text-shadow:0 2px 12px #201108,0 0 32px #201108;transition:opacity .45s}
+.mughal-entry h2{font:500 clamp(32px,5vw,70px)/1.08 'Cormorant Garamond',serif;margin:0;color:inherit;overflow-wrap:anywhere}
+.mughal-entry::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#130e0be0);pointer-events:none}
+.mughal-entry header,.mughal-enter,.mughal-skip{z-index:1}
+.mughal-enter{position:absolute;inset:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.mughal-enter span{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);border:1px solid #dac294;border-radius:3em;background:#292014ed;color:#fff2ce;padding:.9em 1.65em;white-space:nowrap;font:500 .85rem/1.3 'Tenor Sans',sans-serif}
+.mughal-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:18px;background:#231b14bb;border:1px solid #e8d2a988;color:#fff4dc;padding:.6rem 1rem;border-radius:2rem}
+.is-opening header{opacity:0}
+.courtyard-dawn-theme .pl-hero .pl-scene-tint::after,.courtyard-dawn-theme .pl-families::after{content:"";position:absolute;pointer-events:none;background:center/contain no-repeat}
+.courtyard-dawn-theme .pl-hero .pl-scene-tint::after{right:5%;top:0;width:clamp(33px,5vw,74px);height:clamp(130px,16vw,230px);background-image:url('/images/templates/courtyard-study-v2/ornament_hanging_brass_lantern.webp');background-position:top center;transform-origin:top center;animation:mughal-sway 6s ease-in-out infinite alternate}
+.courtyard-dawn-theme .pl-families{position:relative}
+.courtyard-dawn-theme .pl-families::after{bottom:4px;left:4px;width:clamp(42px,9vw,128px);aspect-ratio:1;background-image:url('/images/templates/courtyard-study-v2/ornament_jasmine_corner_spray.webp')}
+.courtyard-dawn-theme .pl-prayer .pl-ornament{display:block;width:min(210px,42vw);height:54px;margin:0 auto 22px;font-size:0;background:center/contain no-repeat url('/images/templates/courtyard-study-v2/ornament_brass_lotus_divider.webp')}
+@keyframes mughal-sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.courtyard-dawn-theme *{animation:none!important;transition:none!important}}
+
+/* The roof is 318px from the top of the original 1264 × 848 scene. */
+.courtyard-dawn-theme {
+    --inner-width: max(366vw, 310svh);
+    --sunlight: radial-gradient(ellipse at 50% 32%, #ffdb8d99, #f1933d55 10%, transparent 27%);
+}
+.mughal-entry.is-opening .mughal-scene {
+    animation: courtyard-approach 3.3s .42s cubic-bezier(.53,.02,.25,1) forwards;
+}
+@keyframes courtyard-approach {
+    to { width: var(--inner-width); transform: translate(-50%, -37.5%); }
+}
+.mughal-entry.is-opening .mughal-enter,
+.mughal-entry.is-opening::after { opacity: 0; transition: opacity .5s; }
+.courtyard-dawn {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(0 0 62.5%);
+    opacity: 0;
+    background: var(--sunlight);
+}
+.courtyard-dawn i {
+    position: absolute;
+    top: calc(37.5% + 4svh);
+    left: 50%;
+    width: min(2.2%, 8svh);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff9d7;
+    box-shadow: 0 0 12px #fff4bb, 0 0 38px 12px #ffc45c, 0 0 90px 36px #ff972daa;
+}
+.is-opening .courtyard-dawn {opacity: 1;transition: opacity 1.5s .6s}
+.is-opening .courtyard-dawn i {top: calc(37.5% - 12svh);transition: top 2.3s .7s ease-out}
+.is-opening .mughal-backdrop {filter: sepia(.86) saturate(1.25) brightness(1.23);transition: filter 2.6s .6s}
+.courtyard-dawn-theme .pl-gate::backdrop {background: transparent}
+.courtyard-dawn-theme .pl-gate.pl-lit {transition: opacity .8s 3.48s;opacity: 0}
+.courtyard-dawn-theme .palace-v2 .pl-hero {overflow:hidden;background:#40281d}
+.courtyard-dawn-theme .palace-v2 .pl-hero > img {
+    width:var(--inner-width);
+    height:auto;
+    max-width:none;
+    inset:50% auto auto 50%;
+    transform:translate(-50%,-37.5%);
+    filter:sepia(.86) saturate(1.25) brightness(1.23);
+}
+.courtyard-dawn-theme .palace-v2 .pl-hero .pl-scene-tint {
+    background:linear-gradient(0deg,#211108a6,transparent 66%);
+    opacity:1;
+    mix-blend-mode:normal;
+}
+.courtyard-dawn-theme .palace-v2.pl-muslim .pl-hero::after {
+    background:linear-gradient(90deg,#29160bcb,transparent 69%);
+}
+.courtyard-dawn-theme .pl-nav {background:#28150975}
+.courtyard-dawn-theme .pl-hero .pl-scene-tint::before {
+    content:"";
+    position:absolute;
+    left:50%;
+    top:38svh;
+    width:min(calc(var(--inner-width) * .022), 8svh);
+    aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:#fff9d7;
+    box-shadow:0 0 16px #fff4bb,0 0 38px 12px #ffc45c,0 0 90px 36px #ff972daa;
+}
+.courtyard-dawn-theme .pl-hero[data-parallax-active] .pl-scene-tint::before {position:fixed}
+.courtyard-dawn-theme .pl-story-palace {background-size:cover;filter:sepia(.44)}

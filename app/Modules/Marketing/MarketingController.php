@@ -10,6 +10,11 @@ use Symfony\Component\HttpFoundation\Response;
 
 final class MarketingController
 {
+    private const HIGH_MOTION_DESIGNS = [
+        'palace-muslim', 'moonlit-pavilion', 'palace-hindu', 'lantern-courtyard', 'magnolia-conservatory',
+        'moonlit-courtyard', 'sunrise-courtyard',
+    ];
+
     private const PAGES = [
         'cards'=>'Invitation cards', 'home' => 'Home', 'templates' => 'Templates', 'categories' => 'Categories',
         'directory' => 'Sitemap', 'contact' => 'Contact', 'about' => 'About', 'privacy' => 'Privacy policy', 'terms' => 'Terms and conditions',
@@ -17,8 +22,7 @@ final class MarketingController
 
     public function home(): Response
     {
-        $featured = $this->cards()->orderByRaw('CASE WHEN featured_order IS NULL THEN 1 ELSE 0 END')
-            ->orderBy('featured_order')->orderBy('name')->orderBy('id')->limit(6)->get();
+        $featured = $this->orderedWebsiteTemplates(featured: true)->limit(6)->get();
 
         return $this->page('home', 'Animated wedding invitations', 'Choose a digital wedding invitation, make it yours, and share it with your guests.', [], [
             'testimonials'=>Testimonial::query()->where('published',true)->orderBy('display_order')->orderByDesc('id')->limit(12)->get(['id','name','subtitle','quote','stars']),
@@ -173,8 +177,8 @@ final class MarketingController
     {
         $page = filter_var($request->query('page', '1'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 100000000]]);
         abort_if($page === false, 404);
-        $templates = $this->cards()->when($category, fn ($query) => $query->inWebsiteCategory($category->id))
-            ->orderBy('name')->orderBy('id')->paginate(24, ['*'], 'page', $page);
+        $templates = $this->orderedWebsiteTemplates()->when($category, fn ($query) => $query->inWebsiteCategory($category->id))
+            ->paginate(24, ['*'], 'page', $page);
         abort_if($page > $templates->lastPage(), 404);
         $route = $category ? 'category' : 'templates';
         $params = $category ? ['slug' => $category->slug] : [];
@@ -185,6 +189,25 @@ final class MarketingController
         return $this->page($route, $category?->name ?? 'Invitation website templates',
             $category ? 'Browse designs in '.$category->name.'.' : 'Browse animated wedding invitation templates and preview the designs.',
             $params, ['templates' => $templates, 'category' => $category, 'categories' => $this->categoryQuery()->where('parent_id', $category?->parent_id ?? $category?->id)->get()]);
+    }
+
+    private function orderedWebsiteTemplates(bool $featured = false): Builder
+    {
+        $places = implode(',', array_fill(0, count(self::HIGH_MOTION_DESIGNS), '?'));
+        $query = $this->cards()->orderByRaw(
+            "CASE WHEN templates.slug IN ($places) THEN 0 ELSE 1 END",
+            self::HIGH_MOTION_DESIGNS
+        );
+        if ($featured) {
+            $query->orderByRaw('CASE WHEN featured_order IS NULL THEN 1 ELSE 0 END')
+                ->orderBy('featured_order');
+        }
+
+        // A daily permutation keeps independently requested pages in the same order.
+        $day = now('Asia/Kolkata')->toDateString();
+        $stride = 10001 + hexdec(substr(hash('sha256', $day), 0, 6)) % 80000;
+        return $query->orderByRaw('((templates.id % 104729) * ?) % 104729', [$stride])
+            ->orderBy('templates.id');
     }
 
     private function cards(): Builder

@@ -21,6 +21,15 @@ final class AnalyticsController
             'pages'=>$range('visit_totals')->select('page')->selectRaw('SUM(views) as views')->groupBy('page')->orderByDesc('views')->get(),
             'interactions'=>$range('interaction_totals')->select('event')->selectRaw('SUM(total) as total')->groupBy('event')->orderByDesc('total')->get(),
             'top_templates'=>$range('interaction_totals')->leftJoin('templates','templates.id','=','interaction_totals.template_id')->select('interaction_totals.template_id','templates.name')->selectRaw('SUM(total) as total')->where('interaction_totals.template_id','>',0)->groupBy('interaction_totals.template_id','templates.name')->orderByDesc('total')->limit(20)->get(),
+            'template_views' => $range('interaction_totals')
+                ->leftJoin('templates', 'templates.id', '=', 'interaction_totals.template_id')
+                ->where('interaction_totals.template_id', '>', 0)
+                ->whereIn('event', ['design_view', 'preview_view'])
+                ->select('interaction_totals.template_id', 'templates.name')
+                ->selectRaw('SUM(CASE WHEN event = ? THEN total ELSE 0 END) AS detail_views', ['design_view'])
+                ->selectRaw('SUM(CASE WHEN event = ? THEN total ELSE 0 END) AS preview_views', ['preview_view'])
+                ->groupBy('interaction_totals.template_id', 'templates.name')
+                ->orderByDesc('preview_views')->orderByDesc('detail_views')->orderBy('interaction_totals.template_id')->get(),
             'operations'=>[], 'notes'=>['Visits and interactions include consenting browsers only; administrator and personal invitation visits are excluded.','Visitor-days add daily browsers, so they are not unique people over the selected period. Daily browser identifiers are retained only 31 days; older ranges have partial visitor-day coverage.','Operational counts use retained records and may fall after privacy cleanup. Interactions are not completed orders or revenue.'],
         ];
         $daily=collect($data['daily'])->keyBy('day');$points=[];

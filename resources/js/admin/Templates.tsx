@@ -135,9 +135,9 @@ export default function Templates({pathname,can}:{pathname:string;can:(key:strin
                 <label>Featured order<input name="featured_order" type="number" min={0} max={2147483647} defaultValue={record?.featured_order ?? ''} /></label>
                 <div className="template-price-fields">
                     <label>List price (₹)<input name="list_price" type="number" min={1} max={99999999} step={1} defaultValue={record?.list_price ?? ''} placeholder={record?.list_price_display ?? 'Automatic'}/></label>
-                    <label>Final price (₹)<input name="price_text" maxLength={80} defaultValue={record?.price_text ?? ''} placeholder="349" /></label>
+                    <label>Final price (₹)<input name="price_text" inputMode="numeric" maxLength={80} defaultValue={record?.price_text ?? ''} placeholder="599" /></label>
                 </div>
-                <p className="muted">Leave the list price blank to use the standard comparison price for ₹349, ₹399 or ₹449. A blank final price defaults to ₹349.</p>
+                <p className="muted">Final prices must be at least ₹599. Blank prices default to ₹599. Add a list price only when you want to show a higher comparison price.</p>
                 <label>External showcase URL (optional)<input name="showcase_url" type="url" placeholder="https://" maxLength={2048} defaultValue={record?.showcase_url ?? ''} /></label>
                 <p className="muted">Leave blank to use the built-in invitation demo. No separate website or deployment is needed.</p>
                 <p className="muted">Adding a URL lists this enabled design on the public homepage. Use a demo or an invitation approved for public display.</p>
